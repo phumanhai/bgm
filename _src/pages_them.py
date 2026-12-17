@@ -122,7 +122,7 @@ cs_body = f'''
 <section class="section section--white"><div class="container"><article class="prose">
   <p class="updated">Cập nhật ngày {UPDATED}</p>
   <h2>1. Phạm vi áp dụng</h2>
-  <p>Chính sách này áp dụng cho website bgm.com.vn và thông tin anh/chị gửi cho {ORG_NAME.replace("&", "&amp;")} (sau đây gọi là “BGM”) qua biểu mẫu đăng ký, email, Zalo hoặc điện thoại. Chính sách được xây dựng theo Luật Bảo vệ dữ liệu cá nhân số 91/2025/QH15 và Nghị định 356/2025/NĐ-CP.</p>
+  <p>Chính sách này áp dụng cho website bgm.com.vn và thông tin anh/chị gửi cho {LEGAL_NAME} (mã số thuế {TAX_ID}, trụ sở tại {HQ_ADDRESS}; thương hiệu {ORG_NAME.replace("&", "&amp;")}, sau đây gọi là “BGM”) qua biểu mẫu đăng ký, email, Zalo hoặc điện thoại. Chính sách được xây dựng theo Luật Bảo vệ dữ liệu cá nhân số 91/2025/QH15 và Nghị định 356/2025/NĐ-CP.</p>
   <h2>2. Thông tin BGM thu thập</h2>
   <ul>
     <li>Thông tin anh/chị tự điền vào biểu mẫu: họ và tên, chức danh, tên công ty, quy mô nhân sự, số điện thoại/Zalo, email, lĩnh vực quan tâm và nội dung cần trao đổi.</li>

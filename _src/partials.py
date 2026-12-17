@@ -21,8 +21,13 @@ FORM_ENDPOINT = ""
 GA_ID = ""
 
 PHONE = "093 498 3822"; TEL = "+84934983822"; ZALO = "https://zalo.me/0934983822"; EMAIL = "phumanhbgm@gmail.com"  # CEO chốt 17/12/2026
-ADDRESS = "Tầng 2, SD Building, số 6 Vũ Đức Thuận, phường Việt Hưng, Hà Nội"
-ORG_NAME = "BGM Management & AI Consulting"
+ORG_NAME = "BGM Management & AI Consulting"  # tên hiển thị (thương hiệu)
+# Thông tin pháp lý (CEO cung cấp 17/12/2026, đối chiếu masothue.com — MST 0110638243, hoạt động từ 04/03/2024)
+LEGAL_NAME = "Công ty TNHH Nhân lực và Tư vấn Quản trị BGM Việt Nam"
+INTL_NAME = "BGM Vietnam Human Resources and Management Consulting Company Limited"
+TAX_ID = "0110638243"
+HQ_ADDRESS = "Số 14A ngõ 145 đường Phúc Lợi, phường Phúc Lợi, thành phố Hà Nội"  # trụ sở đăng ký
+ADDRESS = "Tầng 2, SD Building, số 6 Vũ Đức Thuận, phường Việt Hưng, Hà Nội"  # văn phòng giao dịch
 
 SHOW_RECRUIT = RECRUIT_LICENSED
 PENDING = ""
@@ -202,6 +207,7 @@ def footer():
     <div><h2>BGM</h2><ul><li><a href="{GT_PAGE}">Giới thiệu</a></li><li><a href="{OS_PAGE}">Phương pháp BGM-OS</a></li>{news}<li><a href="#dang-ky">Liên hệ</a></li><li><a href="{CS_PAGE}">Chính sách bảo mật</a></li></ul></div>
     <div><h2>Liên hệ</h2><ul><li><a href="tel:{TEL}">Hotline {PHONE}</a></li><li><a href="{ZALO}" target="_blank" rel="noopener">Zalo {PHONE}</a></li><li><a href="mailto:{EMAIL}">{EMAIL}</a></li><li><span style="display:inline-block;padding:9px 0;line-height:1.5">{ADDRESS}</span></li></ul></div>
   </div>
+  <p class="footer-company">{LEGAL_NAME} · MST {TAX_ID} · Trụ sở: {HQ_ADDRESS}</p>
   <div class="footer-bottom"><span>© 2026 {ORG_NAME.replace("&", "&amp;")}</span><span>Hệ sinh thái: <a href="https://aibiz.com.vn" target="_blank" rel="noopener">aibiz.com.vn</a> · <a href="https://www.aihr.com.vn" target="_blank" rel="noopener">aihr.com.vn</a> · <a href="https://ngophumanh.com" target="_blank" rel="noopener">ngophumanh.com</a></span></div>
 </div></footer>'''
 
@@ -224,7 +230,7 @@ def csp():
             "object-src 'none'; upgrade-insecure-requests") % (" ".join(script), " ".join(img), " ".join(connect))
 
 ORG_LD = {
-    "@type": "ProfessionalService", "@id": SITE + "/#org", "name": ORG_NAME, "alternateName": "BGM",
+    "@type": "ProfessionalService", "@id": SITE + "/#org", "name": ORG_NAME, "alternateName": "BGM", "legalName": LEGAL_NAME, "taxID": TAX_ID,
     "url": SITE + "/", "logo": SITE + "/assets/brand/icon-512.png", "image": SITE + "/assets/brand/og-image-1200x630.png",
     "email": EMAIL, "telephone": TEL, "areaServed": "VN",
     "address": {"@type": "PostalAddress", "streetAddress": "Tầng 2, SD Building, số 6 Vũ Đức Thuận", "addressLocality": "Hà Nội", "addressCountry": "VN"},
