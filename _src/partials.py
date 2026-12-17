@@ -1,0 +1,286 @@
+# Các phần dùng chung của web thật bgm.com.vn: cấu hình, <head>, header, menu mobile, footer, thanh CTA, form.
+# Dựng từ mockup bản 4 (CEO duyệt 17/12/2026). Sửa cấu hình ở mục CẤU HÌNH rồi chạy: python _src/build.py
+import base64, hashlib, json, re
+
+# =============================================================================================
+# CẤU HÌNH
+# =============================================================================================
+SITE = "https://bgm.com.vn"
+# LAUNCH = False: web đang chạy thử → chặn công cụ tìm kiếm (meta noindex + robots.txt Disallow).
+# Ngày ra mắt (đã có tên miền, CEO duyệt): đặt True rồi build lại.
+LAUNCH = False
+# Chỉ đặt True khi CEO cung cấp số, ngày, nơi cấp Giấy phép hoạt động dịch vụ việc làm
+# (Luật Việc làm 74/2025/QH15, Nghị định 352/2025/NĐ-CP). False = ẩn mọi chỗ của lĩnh vực Tuyển dụng cấp cao.
+RECRUIT_LICENSED = False
+LICENSE_TEXT = ""  # ví dụ "Giấy phép hoạt động dịch vụ việc làm số …, cấp ngày …, nơi cấp …"
+# Tin tức: bật khi có bài đầu tiên được duyệt.
+SHOW_NEWS = False
+# Địa chỉ Web App của Google Apps Script (google-apps-script-bgm-leads.gs). Để trống = nút gửi mở email soạn sẵn.
+FORM_ENDPOINT = ""
+# Mã đo lường GA4 (dạng G-XXXXXXX). Để trống = không gắn Google Analytics.
+GA_ID = ""
+
+PHONE = "093 498 3822"; TEL = "+84934983822"; ZALO = "https://zalo.me/0934983822"; EMAIL = "phumanhbgm@gmail.com"  # CEO chốt 17/12/2026
+ADDRESS = "Tầng 2, SD Building, số 6 Vũ Đức Thuận, phường Việt Hưng, Hà Nội"
+ORG_NAME = "BGM Management & AI Consulting"
+
+SHOW_RECRUIT = RECRUIT_LICENSED
+PENDING = ""
+def pend(k): return ""
+def todo(kind, text=""):
+    """Bản thật không hiện nhãn chờ CEO. Danh sách việc còn chờ ở _review/KE-HOACH-DUNG-WEB.md."""
+    return ""
+
+# =============================================================================================
+# ICON
+# =============================================================================================
+def svg(path, extra=""):
+    return ('<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" '
+            'stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"%s>%s</svg>' % (extra, path))
+
+I = {
+ "phone": svg('<path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1 1 .4 1.9.7 2.8a2 2 0 0 1-.5 2.1L8 9.9a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.8.7a2 2 0 0 1 1.7 2z"/>'),
+ "chat": svg('<path d="M21 11.5a8.4 8.4 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.4 8.4 0 0 1-3.8-.9L3 21l1.9-5.7a8.4 8.4 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.4 8.4 0 0 1 3.8-.9h.5a8.5 8.5 0 0 1 8 8v.5z"/>'),
+ "mail": svg('<rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-10 6L2 7"/>'),
+ "pin": svg('<path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0z"/><circle cx="12" cy="10" r="3"/>'),
+ "arrow": svg('<path d="M5 12h14M13 6l6 6-6 6"/>'),
+ "check": svg('<path d="M20 6 9 17l-5-5"/>'),
+ "menu": svg('<path d="M4 6h16M4 12h16M4 18h16"/>'),
+ "x": svg('<path d="M18 6 6 18M6 6l12 12"/>'),
+ "plus": svg('<path d="M12 5v14M5 12h14"/>'),
+ "shield": svg('<path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="m9 12 2 2 4-4"/>'),
+ "target": svg('<circle cx="12" cy="12" r="10"/><circle cx="12" cy="12" r="6"/><circle cx="12" cy="12" r="2"/>'),
+ "ruler": svg('<path d="M3 3v18h18"/><path d="m7 15 4-4 3 3 5-6"/>'),
+ "transfer": svg('<path d="M17 3l4 4-4 4"/><path d="M3 7h18"/><path d="M7 21l-4-4 4-4"/><path d="M21 17H3"/>'),
+ "layers": svg('<path d="m12 2 10 5-10 5L2 7l10-5z"/><path d="m2 17 10 5 10-5"/><path d="m2 12 10 5 10-5"/>'),
+ "alert": svg('<circle cx="12" cy="12" r="10"/><path d="M12 8v4M12 16h.01"/>'),
+ "user": svg('<circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/>'),
+ "dot": svg('<circle cx="12" cy="12" r="3.5" fill="currentColor" stroke="none"/>'),
+ "file": svg('<path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6M9 13h6M9 17h6"/>'),
+ "eye": svg('<path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/>'),
+}
+
+# =============================================================================================
+# TRANG VÀ MENU
+# =============================================================================================
+# Bốn lĩnh vực (CEO chốt 14/12/2026): (khóa, tên đầy đủ, tên ngắn trên menu, đường dẫn)
+FIELDS_ALL = [
+ ("tvqt", "Tư vấn quản trị", "Tư vấn quản trị", "/tu-van-quan-tri/"),
+ ("dt", "Đào tạo quản lý, lãnh đạo và AI", "Đào tạo", "/dao-tao/"),
+ ("td", "Tuyển dụng nhân sự cấp cao", "Tuyển dụng cấp cao", "/tuyen-dung-cap-cao/"),
+ ("ai", "Giải pháp AI", "Giải pháp AI", "/giai-phap-ai/"),
+]
+FIELDS = [f for f in FIELDS_ALL if f[0] != "td" or SHOW_RECRUIT]
+OS_PAGE, GT_PAGE, TT_PAGE, CS_PAGE, THANKS = "/phuong-phap-bgm-os/", "/gioi-thieu/", "/tin-tuc/", "/chinh-sach-bao-mat/", "/cam-on/"
+NAV_LABEL = {"td": 'Tuyển dụng<span class="visually-hidden"> cấp cao</span>'}
+NAV = [("Giới thiệu", GT_PAGE, "gt"), ("BGM-OS", OS_PAGE, "os")] + [(NAV_LABEL.get(k, short), href, k) for k, _, short, href in FIELDS] + \
+      ([("Tin tức", TT_PAGE, "tt")] if SHOW_NEWS else []) + [("Liên hệ", "#dang-ky", "lh")]
+
+BRAND = "/assets/brand/"
+def brand(home="/", dark=False):
+    f = "logo-ngang-trang" if dark else "logo-ngang"
+    img = ('<img class="brand-logo" src="{b}{f}-320.png" srcset="{b}{f}-320.png 1x, {b}{f}-640.png 2x" '
+           'width="169" height="48" alt="BGM — Management &amp; AI Consulting">').format(b=BRAND, f=f)
+    return '<a class="brand" href="%s" aria-label="BGM — Trang chủ">%s</a>' % (home, img)
+
+def header(current="", cta=("Đăng ký tư vấn", "#dang-ky")):
+    cur = lambda k: ' aria-current="page"' if k == current else ""
+    items = "".join('<li><a href="%s"%s>%s</a></li>' % (h, cur(k), t) for t, h, k in NAV)
+    sm = I["arrow"].replace('<svg', '<svg width="20" height="20"')
+    mitems = "".join('<li><a href="%s"%s><span class="mm__t">%s</span>%s</a></li>' % (
+        h, cur(k), t, '<span class="mm__here">Đang xem</span>' if k == current else sm) for t, h, k in NAV)
+    return f'''<a class="skip-link" href="#noi-dung">Bỏ qua tới nội dung</a>
+<aside class="topbar on-dark" aria-label="Liên hệ nhanh"><div class="container">
+  <ul>
+    <li><a href="tel:{TEL}">{I["phone"]} Hotline {PHONE}</a></li>
+    <li><a href="{ZALO}" target="_blank" rel="noopener">{I["chat"]} Zalo</a></li>
+    <li><a href="mailto:{EMAIL}">{I["mail"]} {EMAIL}</a></li>
+  </ul>
+  <span>Management &amp; AI Consulting</span>
+</div></aside>
+<header class="site-header" id="site-header"><div class="container">
+  {brand()}
+  <nav class="nav" aria-label="Menu chính"><ul>{items}</ul></nav>
+  <div class="header-actions">
+    <a class="btn btn--primary" href="{cta[1]}">{cta[0]}</a>
+    <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="mobile-menu" data-menu-open>{I["menu"]}<span>Menu</span></button>
+  </div>
+  <span class="progress" aria-hidden="true"></span>
+</div></header>
+<div class="mobile-menu on-dark" id="mobile-menu" role="dialog" aria-modal="true" aria-label="Menu" hidden>
+  <div class="mobile-menu__top">{brand(dark=True)}<button class="menu-toggle" type="button" data-menu-close aria-label="Đóng menu">{I["x"]}</button></div>
+  <nav aria-label="Menu chính (điện thoại)"><ul>{mitems}</ul></nav>
+  <div class="mobile-menu__cta"><a class="btn btn--primary btn--block" href="{cta[1]}" data-menu-close>{cta[0]}</a>
+  <a class="btn btn--ghost btn--block" href="{ZALO}" target="_blank" rel="noopener">{I["chat"]} Nhắn Zalo</a></div>
+  <div class="mobile-menu__contact"><span>Hotline: {PHONE}</span><span>{EMAIL}</span></div>
+</div>'''
+
+def cta_bar(label="Đăng ký tư vấn", href="#dang-ky"):
+    return f'''<nav class="cta-bar" aria-label="Liên hệ nhanh">
+  <a href="tel:{TEL}">{I["phone"]}Gọi</a>
+  <a href="{ZALO}" target="_blank" rel="noopener">{I["chat"]}Zalo</a>
+  <a class="cta-bar__main" href="{href}">{label}</a>
+</nav>'''
+
+# =============================================================================================
+# FORM ĐĂNG KÝ
+# =============================================================================================
+ERR = I["alert"].replace('<svg', '<svg width="16" height="16"')
+def _field(fid, name, label, req=False, typ="text", ac="", full=False, err="", extra=""):
+    star = ' <span class="req" aria-hidden="true">*</span>' if req else ' <span class="hint">(không bắt buộc)</span>'
+    r = ' required aria-describedby="e-%s"' % fid if req else ""
+    e = '<p class="field__error" id="e-%s">%s%s</p>' % (fid, ERR, err) if req else ""
+    return '<div class="field%s"><label for="f-%s">%s%s</label><input id="f-%s" name="%s" type="%s" maxlength="120"%s%s%s>%s</div>' % (
+        " full" if full else "", fid, label, star, fid, name, typ, ' autocomplete="%s"' % ac if ac else "", r, extra, e)
+
+def consult(preselect="tvqt", heading="Trao~đổi về bài~toán của doanh~nghiệp",
+            sub="Anh/chị mô tả ngắn vấn đề doanh nghiệp đang gặp. BGM sẽ liên hệ để trao đổi và đề xuất hướng giải quyết phù hợp với nguồn lực.", variant="consult",
+            btn=None, eyebrow=None):
+    consent = f'''<div class="field full"><label class="consent"><input type="checkbox" name="consent" value="co" required aria-describedby="e-consent"><span>Tôi đồng ý để BGM dùng thông tin trên để liên hệ, theo <a href="{CS_PAGE}">Chính sách bảo mật</a>. <span class="req" aria-hidden="true">*</span></span></label><p class="field__error" id="e-consent">{ERR}Vui lòng tích ô đồng ý để gửi.</p></div>'''
+    name = _field("name", "name", "Họ và tên", True, ac="name", err="Vui lòng nhập họ tên.")
+    phone = _field("phone", "phone", "Số điện thoại / Zalo", True, "tel", "tel", err="Số điện thoại gồm 10 chữ số, ví dụ 0912 345 678.", extra=' inputmode="tel"')
+    email = _field("email", "email", "Email", typ="email", ac="email")
+    if variant == "recruit":
+        title, btn = "Yêu cầu tuyển dụng", btn or "Gửi yêu cầu"
+        levels = "".join('<option>%s</option>' % x for x in ["Quản lý cấp trung", "Quản lý cấp cao", "Ban điều hành"])
+        fields = name + _field("role", "role", "Chức danh", ac="organization-title") + \
+                 _field("company", "company", "Công ty", True, ac="organization", err="Vui lòng nhập tên công ty.") + phone + email + \
+                 _field("position", "position", "Vị trí cần tuyển", True, err="Vui lòng cho biết vị trí cần tuyển, ví dụ Giám đốc kinh doanh.") + \
+                 f'<div class="field"><label for="f-level">Cấp bậc <span class="hint">(không bắt buộc)</span></label><select id="f-level" name="level"><option value="">Chọn cấp bậc</option>{levels}</select></div>' + \
+                 _field("place", "place", "Địa điểm làm việc") + _field("when", "when", "Thời điểm cần người", full=True) + \
+                 '<div class="field full"><label for="f-msg">Mô tả ngắn <span class="hint">(không bắt buộc)</span></label><textarea id="f-msg" name="message" maxlength="1500" placeholder="Ví dụ: quy mô phòng, người báo cáo trực tiếp, lý do tuyển"></textarea></div>' + \
+                 '<div class="field full"><label class="consent"><input type="checkbox" name="confidential" value="co"><span>Đây là vị trí tuyển kín.</span></label></div>'
+        sideline = "Thông tin vị trí tuyển dụng được bảo mật, kể cả vị trí tuyển kín."
+    else:
+        title, btn = "Thông tin liên hệ", btn or "Gửi đăng ký"
+        opts = [("kham", "Khám sức khỏe doanh nghiệp")] + [(k, short) for k, _, short, _ in FIELDS] + [("khac", "Chưa rõ, cần tư vấn")]
+        chips = "".join('<label><input type="radio" name="mang" value="%s"%s><span>%s</span></label>' % (v, " checked" if v == preselect else "", t) for v, t in opts)
+        sizes = "".join('<option>%s</option>' % x for x in ["Dưới 20 người", "20–100 người", "100–300 người", "Trên 300 người"])
+        fields = name + _field("role", "role", "Chức danh", ac="organization-title") + _field("company", "company", "Công ty", ac="organization") + \
+                 f'<div class="field"><label for="f-size">Quy mô nhân sự <span class="hint">(không bắt buộc)</span></label><select id="f-size" name="size"><option value="">Chọn quy mô</option>{sizes}</select></div>' + \
+                 phone + email + \
+                 f'<fieldset class="field full chips-wrap" style="border:0;padding:0;margin:0"><legend>Lĩnh vực quan tâm</legend><div class="chips">{chips}</div></fieldset>' + \
+                 '<div class="field full"><label for="f-msg">Nội dung ngắn <span class="hint">(không bắt buộc)</span></label><textarea id="f-msg" name="message" maxlength="1500" placeholder="Ví dụ: mở chi nhánh thứ ba, quản lý chưa theo kịp, cần phân quyền lại"></textarea></div>'
+        sideline = "Khi đăng ký, doanh nghiệp không cần gửi tài liệu nội bộ."
+    return f'''<section class="section section--navy on-dark" id="dang-ky" aria-labelledby="dk-title"><div class="container consult">
+  <div class="consult__aside" data-reveal>
+    <p class="eyebrow">{eyebrow or ("Gửi yêu cầu tuyển dụng" if variant == "recruit" else "Đăng ký tư vấn")}</p>
+    <h2 id="dk-title">{heading}</h2>
+    <p class="lead">{sub}</p>
+    <ul class="consult__list">
+      <li>{I["check"]}<span>BGM trao đổi để hiểu nhu cầu trước khi đề xuất phạm vi và báo giá.</span></li>
+      <li>{I["check"]}<span>{sideline}</span></li>
+      <li>{I["check"]}<span>Thông tin đăng ký được xử lý theo <a href="{CS_PAGE}">Chính sách bảo mật</a>.</span></li>
+    </ul>
+    <div class="contact-lines">
+      <a href="{ZALO}" target="_blank" rel="noopener">{I["chat"]} Nhắn Zalo: {PHONE}</a>
+      <a href="tel:{TEL}">{I["phone"]} Gọi hotline: {PHONE}</a>
+      <a href="mailto:{EMAIL}">{I["mail"]} {EMAIL}</a>
+    </div>
+  </div>
+  <form class="form-card" novalidate data-reveal style="--i:1" aria-labelledby="form-title" data-lead-form data-kind="{variant}" data-thanks="{THANKS}">
+    <h3 id="form-title">{title}</h3>
+    <p>Mục có dấu <span class="req" aria-hidden="true">*</span> là bắt buộc.</p>
+    <div class="form-grid">{fields}
+      <div class="hp" aria-hidden="true"><label for="f-website">Website</label><input id="f-website" type="text" name="website" tabindex="-1" autocomplete="off"></div>
+      {consent}
+    </div>
+    <div class="form-foot"><button class="btn btn--primary btn--block btn--wrap" type="submit">{btn} {I["arrow"]}</button>
+    <small>Vui lòng không gửi dữ liệu nội bộ hoặc thông tin nhạy cảm qua biểu mẫu.</small>
+    <small role="status" aria-live="polite" data-status></small></div>
+  </form>
+</div></section>'''
+
+def footer():
+    fl = "".join('<li><a href="%s">%s</a></li>' % (href, full) for k, full, _, href in FIELDS)
+    news = f'<li><a href="{TT_PAGE}">Tin tức</a></li>' if SHOW_NEWS else ""
+    lic = f'<p class="footer-legal">{LICENSE_TEXT}</p>' if LICENSE_TEXT else ""
+    return f'''<footer class="site-footer on-dark"><div class="container">
+  <div class="footer-grid">
+    <div>{brand(dark=True)}<p>Tư vấn quản trị, đào tạo quản lý – lãnh đạo – AI{", tuyển dụng nhân sự cấp cao" if SHOW_RECRUIT else ""} và giải pháp AI cho doanh nghiệp Việt Nam.</p>{lic}</div>
+    <div><h2>Lĩnh vực</h2><ul>{fl}</ul></div>
+    <div><h2>BGM</h2><ul><li><a href="{GT_PAGE}">Giới thiệu</a></li><li><a href="{OS_PAGE}">Phương pháp BGM-OS</a></li>{news}<li><a href="#dang-ky">Liên hệ</a></li><li><a href="{CS_PAGE}">Chính sách bảo mật</a></li></ul></div>
+    <div><h2>Liên hệ</h2><ul><li><a href="tel:{TEL}">Hotline {PHONE}</a></li><li><a href="{ZALO}" target="_blank" rel="noopener">Zalo {PHONE}</a></li><li><a href="mailto:{EMAIL}">{EMAIL}</a></li><li><span style="display:inline-block;padding:9px 0;line-height:1.5">{ADDRESS}</span></li></ul></div>
+  </div>
+  <div class="footer-bottom"><span>© 2026 {ORG_NAME.replace("&", "&amp;")}</span><span>Hệ sinh thái: <a href="https://aibiz.com.vn" target="_blank" rel="noopener">aibiz.com.vn</a> · <a href="https://www.aihr.com.vn" target="_blank" rel="noopener">aihr.com.vn</a> · <a href="https://ngophumanh.com" target="_blank" rel="noopener">ngophumanh.com</a></span></div>
+</div></footer>'''
+
+# =============================================================================================
+# <head>: SEO, chia sẻ mạng xã hội, chính sách nội dung (CSP)
+# =============================================================================================
+JS_FLAG = "document.documentElement.classList.add('js')"
+JS_FLAG_HASH = "sha256-" + base64.b64encode(hashlib.sha256(JS_FLAG.encode()).digest()).decode()
+
+def csp():
+    script = ["'self'", "'%s'" % JS_FLAG_HASH]
+    connect = ["'self'", "https://script.google.com", "https://script.googleusercontent.com"]
+    img = ["'self'", "data:"]
+    if GA_ID:
+        script.append("https://www.googletagmanager.com")
+        connect += ["https://*.google-analytics.com", "https://*.analytics.google.com", "https://www.googletagmanager.com"]
+        img += ["https://*.google-analytics.com", "https://www.googletagmanager.com"]
+    return ("default-src 'self'; script-src %s; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; "
+            "font-src https://fonts.gstatic.com; img-src %s; connect-src %s; base-uri 'self'; form-action 'self'; "
+            "object-src 'none'; upgrade-insecure-requests") % (" ".join(script), " ".join(img), " ".join(connect))
+
+ORG_LD = {
+    "@type": "ProfessionalService", "@id": SITE + "/#org", "name": ORG_NAME, "alternateName": "BGM",
+    "url": SITE + "/", "logo": SITE + "/assets/brand/icon-512.png", "image": SITE + "/assets/brand/og-image-1200x630.png",
+    "email": EMAIL, "telephone": TEL, "areaServed": "VN",
+    "address": {"@type": "PostalAddress", "streetAddress": "Tầng 2, SD Building, số 6 Vũ Đức Thuận", "addressLocality": "Hà Nội", "addressCountry": "VN"},
+    "founder": {"@type": "Person", "name": "Ngô Phú Mạnh", "url": "https://ngophumanh.com"},
+    "sameAs": ["https://aibiz.com.vn", "https://www.aihr.com.vn"],
+}
+
+def _plain(s):
+    return re.sub(r"\s+", " ", re.sub(r"<[^>]+>", "", s).replace("&amp;", "&").replace("&nbsp;", " ").replace("~", " ")).strip()
+
+def head(title, desc, path, crumbs=None, faqs=None, noindex=False, css_ver="1", js_ver="1"):
+    url = SITE + path
+    robots = "noindex, nofollow" if (noindex or not LAUNCH) else "index, follow, max-image-preview:large"
+    graph = []
+    if path == "/":
+        graph += [ORG_LD, {"@type": "WebSite", "@id": SITE + "/#web", "url": SITE + "/", "name": ORG_NAME, "inLanguage": "vi", "publisher": {"@id": SITE + "/#org"}}]
+    if crumbs:
+        items = [{"@type": "ListItem", "position": 1, "name": "Trang chủ", "item": SITE + "/"}] + \
+                [{"@type": "ListItem", "position": i + 2, "name": n, "item": SITE + p} for i, (n, p) in enumerate(crumbs)]
+        graph.append({"@type": "BreadcrumbList", "itemListElement": items})
+    if faqs:
+        graph.append({"@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": _plain(q),
+                      "acceptedAnswer": {"@type": "Answer", "text": _plain(a)}} for q, a in faqs]})
+    ld = ('<script type="application/ld+json">%s</script>\n' % json.dumps({"@context": "https://schema.org", "@graph": graph}, ensure_ascii=False)) if graph else ""
+    ga = f' data-ga="{GA_ID}"' if GA_ID else ""
+    return f'''<!DOCTYPE html>
+<html lang="vi"{ga}>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="{csp()}">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<title>{title}</title>
+<meta name="description" content="{desc}">
+<meta name="robots" content="{robots}">
+<link rel="canonical" href="{url}">
+<meta name="theme-color" content="#0A2240">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="vi_VN">
+<meta property="og:site_name" content="BGM">
+<meta property="og:title" content="{title}">
+<meta property="og:description" content="{desc}">
+<meta property="og:url" content="{url}">
+<meta property="og:image" content="{SITE}/assets/brand/og-image-1200x630.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="/assets/brand/favicon.ico" sizes="any">
+<link rel="icon" type="image/png" sizes="32x32" href="/assets/brand/icon-32.png">
+<link rel="apple-touch-icon" href="/assets/brand/apple-touch-icon.png">
+<script>{JS_FLAG}</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800&amp;display=swap">
+<link rel="stylesheet" href="/assets/css/bgm.css?v={css_ver}">
+<script src="/assets/js/bgm.js?v={js_ver}" defer id="bgm-js" data-endpoint="{FORM_ENDPOINT}" data-email="{EMAIL}"></script>
+{ld}</head>
+<body>
+'''

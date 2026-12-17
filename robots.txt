@@ -1,0 +1,3 @@
+# Web đang chạy thử: chặn lập chỉ mục cho tới ngày ra mắt (LAUNCH = True trong _src/partials.py)
+User-agent: *
+Disallow: /

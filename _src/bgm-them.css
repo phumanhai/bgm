@@ -1,0 +1,39 @@
+
+/* ===== Bổ sung cho web thật (17/12/2026) ===== */
+/* Ảnh chân dung lớn chỉ hiện trên máy tính; điện thoại dùng ảnh nhỏ cạnh tên */
+@media (max-width:1023.98px){[data-desktop-photo]{display:none}}
+/* Năm giá trị cốt lõi: 5 cột trên màn rộng */
+@media (min-width:75em){.principles--5{grid-template-columns:repeat(5,1fr)}}
+/* Tầm nhìn, sứ mệnh */
+.vision{display:grid;gap:var(--sp-5)}
+@media (min-width:48em){.vision{grid-template-columns:1fr 1fr;gap:var(--sp-6)}}
+.vision article{border-top:2px solid var(--c-orange);padding-top:var(--sp-5)}
+.vision h3{font-size:var(--fs-h3);margin-bottom:var(--sp-3)}
+.vision p{font-size:var(--fs-lead);line-height:1.6;color:var(--c-on-dark)}
+/* Hướng chuyên môn của chuyên gia */
+.expertise{display:grid;gap:var(--sp-3);margin:var(--sp-5) 0}
+.expertise li{display:grid;grid-template-columns:24px 1fr;gap:12px}
+.expertise svg{width:22px;height:22px;color:var(--c-orange-ink);margin-top:2px}
+/* Văn bản dài: Chính sách bảo mật */
+.prose{max-width:46rem}
+.prose h2{font-size:clamp(1.25rem,1.1rem + .6vw,1.5rem);margin:var(--sp-7) 0 var(--sp-3)}
+.prose h2:first-child{margin-top:0}
+.prose p,.prose li{color:var(--c-body)}
+.prose p+p{margin-top:var(--sp-3)}
+.prose ul{list-style:disc;padding-left:1.25rem;display:grid;gap:var(--sp-2);margin-top:var(--sp-3)}
+.prose a{color:var(--c-orange-ink);font-weight:600}
+.prose .updated{font-size:var(--fs-small);color:var(--c-muted);margin-bottom:var(--sp-6)}
+/* Trang cảm ơn, 404 */
+.page-hero--center .hero-actions{margin-top:var(--sp-6)}
+.next-links{display:grid;gap:var(--sp-4);margin-top:var(--sp-7)}
+@media (min-width:48em){.next-links{grid-template-columns:repeat(3,1fr)}}
+.next-links a{display:block;padding:var(--sp-5);border:1px solid var(--c-line);border-radius:var(--r-lg);background:var(--c-white);text-decoration:none;color:var(--c-navy);font-weight:700;transition:border-color var(--dur-1),transform var(--dur-1)}
+.next-links a span{display:block;font-weight:500;font-size:var(--fs-small);color:var(--c-muted);margin-top:4px}
+.next-links a:hover{border-color:var(--c-orange);transform:translateY(-2px)}
+@media (prefers-reduced-motion:reduce){.next-links a:hover{transform:none}}
+.footer-legal{margin-top:var(--sp-3);font-size:.8125rem}
+/* Ô bẫy chống spam: ẩn khỏi người dùng và trình đọc màn hình */
+.hp{position:absolute!important;left:-9999px;width:1px;height:1px;overflow:hidden}
+/* Ba vấn đề (khi ẩn Tuyển dụng cấp cao): 3 cột đều */
+@media (min-width:48em){.probs--3{grid-template-columns:repeat(3,1fr);column-gap:var(--sp-6)}}
+.prose ul+p{margin-top:var(--sp-4)}
