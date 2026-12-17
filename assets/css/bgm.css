@@ -816,3 +816,134 @@ main[tabindex="-1"]:focus{outline:none}
 /* Dòng thông tin pháp lý ở chân trang */
 .footer-company{margin:var(--sp-7) 0 0;padding-top:var(--sp-5);border-top:1px solid var(--c-line-dark);font-size:.8125rem;line-height:1.6}
 .footer-company + .footer-bottom{margin-top:var(--sp-3);padding-top:0;border-top:0}
+
+/* =====================================================================================
+   NÂNG CẤP GIAO DIỆN 17/12/2026 (CEO góp ý: tiêu đề to, thiếu hiệu ứng, thiếu hình ảnh)
+   - Thang chữ gọn lại; hero hai cột có ảnh; ảnh cho 4 lĩnh vực và đầu các trang con
+   - Chuyển động: vào trang, cuộn (stagger), ảnh mở dần, thị sai nhẹ, đếm số, rê chuột
+   - Mọi chuyển động tắt khi người dùng bật "giảm chuyển động"
+   ===================================================================================== */
+:root{
+  --fs-h1:clamp(1.875rem,1.5rem + 1.6vw,2.75rem);
+  --fs-h2:clamp(1.5rem,1.25rem + 1.05vw,2.125rem);
+  --fs-h3:clamp(1.125rem,1.07rem + .25vw,1.25rem);
+  --fs-lead:clamp(1.0625rem,1rem + .2vw,1.1875rem);
+  --dur-3:600ms; --dur-max:800ms; --stagger:90ms;
+  --ease-out:cubic-bezier(.16,1,.3,1);
+}
+.field-row h3{font-size:clamp(1.25rem,1.1rem + .6vw,1.625rem)}
+
+/* ===== Hero trang chủ (hai cột: chữ + ảnh) ===== */
+.hero2{position:relative;background:var(--c-navy);color:var(--c-on-dark);overflow:hidden;isolation:isolate;padding-block:clamp(36px,5.5vw,84px) clamp(48px,6vw,88px)}
+.hero2::before{content:"";position:absolute;inset:0;z-index:-2;pointer-events:none;
+  background-image:linear-gradient(90deg,rgba(245,243,237,.04) 1px,transparent 1px);background-size:calc((min(var(--container),100vw - 2*var(--gutter)))/6) 100%;background-position:center top}
+.hero2__glow{position:absolute;z-index:-1;pointer-events:none;border-radius:50%;filter:blur(10px)}
+.hero2__glow--a{width:46vw;height:46vw;left:-14vw;bottom:-26vw;background:radial-gradient(closest-side,rgba(232,116,42,.22),transparent)}
+.hero2__glow--b{width:52vw;height:52vw;right:-16vw;top:-24vw;background:radial-gradient(closest-side,rgba(38,84,138,.55),transparent)}
+.hero2__grid{display:grid;gap:clamp(36px,5vw,64px);align-items:center}
+@media (min-width:64em){.hero2__grid{grid-template-columns:minmax(0,1.02fr) minmax(0,.98fr)}}
+.hero2__kicker{display:inline-flex;align-items:center;gap:10px;padding:7px 16px 7px 12px;border:1px solid var(--c-line-dark);border-radius:999px;background:rgba(245,243,237,.05);font-size:.875rem;font-weight:600;color:var(--c-on-dark);margin-bottom:var(--sp-5)}
+.hero2__kicker i{width:8px;height:8px;border-radius:50%;background:var(--c-orange);flex:none}
+.hero2 h1{font-size:var(--fs-h1);color:var(--c-on-dark);letter-spacing:-.025em;margin-bottom:var(--sp-4)}
+.hero2 h1 em{font-style:normal;color:var(--c-orange)}
+.hero2 .lead{color:var(--c-on-dark-muted);max-width:34rem}
+.hero2__cta{display:flex;flex-wrap:wrap;gap:12px;margin-top:var(--sp-6)}
+@media (max-width:29.9988em){.hero2__cta .btn{flex:1 1 100%}}
+.hero2__facts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:var(--sp-4) var(--sp-5);margin-top:var(--sp-7);padding-top:var(--sp-5);border-top:1px solid var(--c-line-dark)}
+@media (min-width:40em){.hero2__facts{grid-template-columns:repeat(4,minmax(0,1fr))}}
+.hero2__facts div{display:grid;gap:2px}
+.hero2__facts dt{order:2;font-size:.8125rem;line-height:1.4;color:var(--c-on-dark-muted)}
+.hero2__facts dd{order:1;margin:0;font-size:clamp(1.5rem,1.3rem + .8vw,2rem);font-weight:800;line-height:1.1;color:var(--c-on-dark);font-variant-numeric:tabular-nums;letter-spacing:-.02em}
+.hero2__facts dd span{color:var(--c-orange)}
+.hero2__media{position:relative;margin:0}
+.hero2__frame{position:relative;border-radius:var(--r-xl);overflow:hidden;aspect-ratio:4/3.1;background:var(--c-navy-700);box-shadow:0 48px 90px -48px rgba(0,0,0,.75)}
+.hero2__frame img{width:100%;height:100%;object-fit:cover;display:block}
+.hero2__frame::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,transparent 55%,rgba(6,24,48,.45));pointer-events:none}
+.hero2__card{position:absolute;display:flex;align-items:center;gap:12px;padding:12px 16px;border-radius:var(--r-lg);font-size:.875rem;line-height:1.35;box-shadow:0 22px 44px -22px rgba(0,0,0,.55)}
+.hero2__card b{display:block;font-weight:800}
+.hero2__card--a{left:12px;bottom:14px;background:var(--c-white);color:var(--c-navy);max-width:17rem}
+.hero2__card--a .hero2__badge{flex:none;display:grid;place-items:center;width:44px;height:44px;border-radius:12px;background:var(--c-navy);color:var(--c-orange);font-weight:800;font-size:1rem}
+.hero2__card--a small{color:var(--c-muted);font-size:.8125rem}
+.hero2__card--b{right:12px;top:14px;background:rgba(10,34,64,.88);color:var(--c-on-dark);border:1px solid var(--c-line-dark);backdrop-filter:blur(8px)}
+.hero2__card--b svg{width:20px;height:20px;color:var(--c-orange);flex:none}
+@media (min-width:64em){.hero2__card--a{left:-28px;bottom:36px}.hero2__card--b{right:-18px;top:30px}}
+@media (max-width:29.9988em){.hero2__card--b{display:none}}
+
+/* ===== Ảnh dùng chung: khung, phóng nhẹ khi rê chuột ===== */
+.pic{position:relative;margin:0;overflow:hidden;border-radius:var(--r-lg);background:var(--c-sand)}
+.pic img{display:block;width:100%;height:100%;object-fit:cover;transition:transform 900ms var(--ease-out)}
+a:hover .pic img,.pic:hover img,.field-row:hover .pic img{transform:scale(1.05)}
+
+/* ===== Bốn lĩnh vực: thêm ảnh ===== */
+.field-row{grid-template-columns:1fr}
+.field-row__img{aspect-ratio:16/10}
+.field-row__main{display:grid;gap:var(--sp-3)}
+@media (min-width:48em){.field-row{grid-template-columns:15rem minmax(0,1fr);gap:var(--sp-6);align-items:center}.field-row .link-arrow{grid-column:2}}
+@media (min-width:64em){.field-row{grid-template-columns:17rem minmax(0,1fr) 13rem;gap:var(--sp-7)}.field-row .link-arrow{grid-column:auto;justify-self:end}}
+
+/* ===== Vấn đề thường gặp: thẻ có số thứ tự ===== */
+.probs{gap:var(--sp-4);border-top:0}
+@media (min-width:48em){.probs{column-gap:var(--sp-4)}}
+@media (min-width:75em){.probs{column-gap:var(--sp-4)}}
+.prob{position:relative;padding:var(--sp-5);background:var(--c-white);border:1px solid var(--c-line);border-radius:var(--r-lg);border-bottom:1px solid var(--c-line);transition:transform var(--dur-2) var(--ease-out),box-shadow var(--dur-2) var(--ease-out),border-color var(--dur-2)}
+.prob::before{content:counter(prob,decimal-leading-zero);counter-increment:prob;display:block;margin-bottom:var(--sp-3);font-size:.8125rem;font-weight:800;color:var(--c-orange-ink);letter-spacing:.04em}
+.probs{counter-reset:prob}
+.prob::after{content:"";position:absolute;left:var(--sp-5);right:var(--sp-5);top:0;height:3px;border-radius:0 0 3px 3px;background:var(--c-orange);transform:scaleX(0);transform-origin:left;transition:transform var(--dur-3) var(--ease-out)}
+.prob:hover{transform:translateY(-4px);box-shadow:var(--sh-3);border-color:transparent}
+.prob:hover::after{transform:scaleX(1)}
+
+/* ===== Nguyên tắc: ảnh dưới tiêu đề ===== */
+.split__img{margin-top:var(--sp-6);aspect-ratio:4/5;max-width:26rem;display:none}
+@media (min-width:64em){.split__img{display:block}}
+
+/* ===== BGM-OS trang chủ: ảnh nền mờ ===== */
+.os-home{position:relative;isolation:isolate;overflow:hidden}
+.os-home__bg{position:absolute;inset:0;z-index:-1;pointer-events:none}
+.os-home__bg img{width:100%;height:120%;object-fit:cover;opacity:.12;filter:grayscale(.3)}
+.os-home__bg::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,var(--c-navy) 0%,rgba(10,34,64,.6) 40%,var(--c-navy) 100%)}
+
+/* ===== Đầu trang con: ảnh nền + lớp phủ navy ===== */
+.page-hero__bg{position:absolute;inset:0;z-index:-2;margin:0;pointer-events:none}
+.page-hero__bg img{width:100%;height:115%;object-fit:cover;object-position:center 35%}
+.page-hero--img::before{content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;
+  background:linear-gradient(90deg,rgba(10,34,64,.97) 0%,rgba(10,34,64,.9) 45%,rgba(10,34,64,.62) 100%)}
+@media (max-width:63.9988em){.page-hero--img::before{background:linear-gradient(180deg,rgba(10,34,64,.86),rgba(10,34,64,.95))}}
+.page-hero--img::after{display:none}
+
+/* ===== Nút và liên kết: phản hồi khi rê chuột ===== */
+.btn{transition:background-color var(--dur-1) var(--ease-out),color var(--dur-1) var(--ease-out),border-color var(--dur-1),transform var(--dur-2) var(--ease-out),box-shadow var(--dur-2) var(--ease-out)}
+.btn svg{transition:transform var(--dur-2) var(--ease-out)}
+.btn:hover svg{transform:translateX(3px)}
+.btn--primary{position:relative;overflow:hidden;isolation:isolate}
+.btn--primary::after{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(110deg,transparent 30%,rgba(255,255,255,.38) 50%,transparent 70%);transform:translateX(-120%);transition:transform 700ms var(--ease-out)}
+.btn--primary:hover::after{transform:translateX(120%)}
+@media (hover:hover){.btn--primary:hover{transform:translateY(-2px);box-shadow:0 14px 26px -14px rgba(232,116,42,.8)}}
+.eco-line,.program,.rule{transition:transform var(--dur-2) var(--ease-out)}
+
+/* ===== Chuyển động (chỉ khi KHÔNG bật giảm chuyển động) ===== */
+@media (prefers-reduced-motion:no-preference){
+  html.js [data-reveal]{transform:translateY(28px)}
+  html.js [data-reveal="left"]{transform:translateX(-32px)}
+  html.js [data-reveal="right"]{transform:translateX(32px)}
+  html.js [data-reveal="zoom"]{transform:scale(.94)}
+  html.js [data-reveal].is-in{transform:none}
+  /* Ảnh mở dần từ dưới lên */
+  /* (che ảnh bên trong, không che khung: IntersectionObserver bỏ qua phần tử bị che hoàn toàn) */
+  html.js [data-unveil] img{clip-path:inset(100% 0 0 0);transform:scale(1.15);transition:clip-path 1100ms var(--ease-out),transform 1400ms var(--ease-out)}
+  html.js [data-unveil].is-in img{clip-path:inset(0 0 0 0);transform:none}
+  html.js [data-unveil].is-in:hover img,html.js .field-row:hover [data-unveil].is-in img{transform:scale(1.05)}
+  /* Hero: vào trang */
+  html.js .hx{animation:hx-in 900ms var(--ease-out) both;animation-delay:calc(120ms + var(--i,0)*110ms)}
+  html.js .hero2__frame{animation:hx-unveil 1300ms var(--ease-out) both;animation-delay:200ms}
+  html.js .hero2__frame img{animation:hx-zoom 2200ms var(--ease-out) both;animation-delay:200ms}
+  html.js .hero2__card--a{animation:hx-in 900ms var(--ease-out) 900ms both,floaty 7s ease-in-out 1.8s infinite alternate}
+  html.js .hero2__card--b{animation:hx-in 900ms var(--ease-out) 1100ms both,floaty 8s ease-in-out 2s infinite alternate-reverse}
+  html.js .hero2__glow--a{animation:drift 16s ease-in-out infinite alternate}
+  html.js .hero2__kicker i{animation:ping 2.4s ease-out infinite}
+}
+@keyframes hx-in{from{opacity:0;transform:translateY(26px)}to{opacity:1;transform:none}}
+@keyframes hx-unveil{from{clip-path:inset(0 0 100% 0 round 24px)}to{clip-path:inset(0 0 0 0 round 24px)}}
+@keyframes hx-zoom{from{transform:scale(1.18)}to{transform:none}}
+@keyframes floaty{from{translate:0 0}to{translate:0 -10px}}
+@keyframes drift{from{translate:0 0}to{translate:6vw -4vw}}
+@keyframes ping{0%{box-shadow:0 0 0 0 rgba(232,116,42,.6)}80%,100%{box-shadow:0 0 0 10px rgba(232,116,42,0)}}

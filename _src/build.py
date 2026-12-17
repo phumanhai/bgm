@@ -7,10 +7,23 @@ from partials import *
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 OUT = os.path.dirname(HERE)
-CSS = open(os.path.join(HERE, "bgm.css"), encoding="utf-8").read() + open(os.path.join(HERE, "bgm-them.css"), encoding="utf-8").read()
+CSS = "".join(open(os.path.join(HERE, f), encoding="utf-8").read() for f in ("bgm.css", "bgm-them.css", "bgm-nang-cap.css"))
 JSRC = open(os.path.join(HERE, "bgm.js"), encoding="utf-8").read()
 CSS_V = hashlib.sha1(CSS.encode()).hexdigest()[:8]; JS_V = hashlib.sha1(JSRC.encode()).hexdigest()[:8]
 PHOTO = "/assets/img/chan-dung-trang-chu.webp"
+
+def pic_img(name, alt, w, h, sizes, lazy=True, prio=False, extra=""):
+    """Ảnh responsive: /assets/img/<name>-800.webp và -1600.webp (tạo bằng Canva AI, chỉ để minh họa)."""
+    load = ' loading="lazy" decoding="async"' if lazy else (' fetchpriority="high"' if prio else "")
+    return (f'<img src="/assets/img/{name}-1600.webp" srcset="/assets/img/{name}-800.webp 800w, /assets/img/{name}-1600.webp 1600w" '
+            f'sizes="{sizes}" width="{w}" height="{h}" alt="{alt}"{load}{extra}>')
+
+# Ảnh đầu trang con (ảnh minh họa) theo nhãn lĩnh vực
+HERO_IMG = {"Tư vấn quản trị": "tu-van-quan-tri", "Đào tạo quản lý, lãnh đạo và AI": "dao-tao", "Tuyển dụng nhân sự cấp cao": "tuyen-dung-cap-cao",
+            "Giải pháp AI": "giai-phap-ai", "Giới thiệu": "doi-ngu", "BGM-OS": "bgm-os"}
+def hero_bg(key):
+    n = HERO_IMG.get(key)
+    return f'<figure class="page-hero__bg" aria-hidden="true">{pic_img(n, "", 1600, 1067, "100vw", lazy=False, extra=" data-parallax")}</figure>' if n else ""
 # Số lĩnh vực đang hiện: 4 khi có giấy phép dịch vụ việc làm, 3 khi ẩn Tuyển dụng cấp cao.
 N = "bốn" if SHOW_RECRUIT else "ba"; NC = N.capitalize()
 NREST = "ba" if SHOW_RECRUIT else "hai"  # bộ chân dung của chuyên gia, CEO chốt 17/12/2026
@@ -61,6 +74,7 @@ def tidy(html):
     return re.sub(r'<p(?: class="[^"]*")?(?: style="[^"]*")?>\s*</p>\s*', "", html)
 
 PAGES = []  # (đường dẫn, html, đưa vào sitemap?)
+PAGE_META = {}  # đường dẫn → (title, mô tả), dùng cho llms.txt
 def page(title, desc, body, current="", cta=("Đăng ký tư vấn", "#dang-ky"), bar=None, path="/", crumbs=None, faqs=None, noindex=False, sitemap=True):
     bar = bar or (cta[0] if len(cta[0]) <= 16 else "Gửi yêu cầu")
     # "~" trong tiêu đề = khoảng trắng không ngắt giữa các âm tiết của MỘT từ tiếng Việt (vd "doanh~nghiệp"),
@@ -68,13 +82,14 @@ def page(title, desc, body, current="", cta=("Đăng ký tư vấn", "#dang-ky")
     body = bind_small_headings(body.replace("~", "&nbsp;"))
     html = head(title, desc, path, crumbs, faqs, noindex, CSS_V, JS_V) + header(current, cta) + body + footer() + cta_bar(bar, cta[1]) + "\n</body>\n</html>\n"
     html = relativize(tidy(html), path)
-    PAGES.append((path, html, sitemap and not noindex))
+    PAGES.append((path, html, sitemap and not noindex)); PAGE_META[path] = (title, desc)
     return html
 
 def page_hero(field_label, h1, lead, cta_label, toc_items, extra="", eyebrow=None, ghost=None):
     toc = "".join(f'<li><a href="#{a}"><b>{i+1:02d}</b>{t}</a></li>' for i, (a, t) in enumerate(toc_items))
     ghost = ghost or (ZALO, f'{I["chat"]} Nhắn Zalo', ' target="_blank" rel="noopener"')
-    return f'''<section class="page-hero"><div class="container">
+    bg = hero_bg(field_label)
+    return f'''<section class="page-hero{" page-hero--img" if bg else ""}">{bg}<div class="container">
   <nav class="breadcrumb" aria-label="Đường dẫn"><ol><li><a href="/">Trang chủ</a></li><li><span aria-current="page">{field_label}</span></li></ol></nav>
   <div class="page-hero__grid">
     <div>
@@ -173,9 +188,10 @@ if not SHOW_RECRUIT: fields_home = [f for f in fields_home if "tuyen-dung" not i
 rows = ""
 for i, (t, sub, href, prob, desc, tags, cta, flag) in enumerate(fields_home):
     s = f"<small>{sub}</small>" if sub else ""
+    imgname = href.strip("/")
     rows += f'''<article class="field-row" data-reveal style="--i:{i}">
-  <h3>{t}{s}{flag}</h3>
-  <div><p class="field-row__problem">{desc}</p><ul class="field-row__tags" aria-label="Nội dung chính">{"".join(f"<li>{x}</li>" for x in tags)}</ul></div>
+  <figure class="pic field-row__img" data-unveil>{pic_img(imgname, "", 1600, 1067, "(min-width:64em) 17rem, (min-width:48em) 15rem, 100vw")}</figure>
+  <div class="field-row__main"><h3>{t}{s}{flag}</h3><p class="field-row__problem">{desc}</p><ul class="field-row__tags" aria-label="Nội dung chính">{"".join(f"<li>{x}</li>" for x in tags)}</ul></div>
   <a class="link-arrow" href="{href}">{cta} {A}</a>
 </article>'''
 
@@ -218,24 +234,27 @@ NEWS_HTML = f'''<section class="section section--white" id="tin-tuc" aria-labell
 home_body = f'''
 <main id="noi-dung" tabindex="-1">
 
-<section class="hero-bgm on-dark" aria-labelledby="hero-title"><div class="container">
-  <p class="hero-bgm__kicker">BGM · Management &amp; AI Consulting</p>
-  <dl class="acro">
-    <div class="acro__row"><dt class="acro__word"><span style="--i:0">Management</span></dt><i class="acro__rule" style="--i:0" aria-hidden="true"></i><dd class="acro__note" style="--i:0">Quản trị bài bản, phù hợp với nguồn lực và giai đoạn phát triển của từng doanh nghiệp.</dd></div>
-    <div class="acro__row"><dt class="acro__word"><span style="--i:1">&amp; AI<i class="acro__node" aria-hidden="true"></i></span></dt><i class="acro__rule" style="--i:1" aria-hidden="true"></i><dd class="acro__note" style="--i:1">Ứng dụng AI gắn với bài toán quản trị cụ thể, đo bằng kết quả vận hành.</dd></div>
-    <div class="acro__row"><dt class="acro__word"><span style="--i:2">Consulting</span></dt><i class="acro__rule" style="--i:2" aria-hidden="true"></i><dd class="acro__note" style="--i:2">Tư vấn từ bước khám sức khỏe doanh nghiệp đến triển khai và bàn giao.</dd></div>
-  </dl>
-  <div class="hero-bgm__body">
-    <div>
-      <h1 id="hero-title"><span class="nw">Nền tảng vững,</span><br><span class="nw">tăng trưởng bền</span></h1>
-      <p class="lead">BGM tư vấn quản trị và ứng dụng AI cho doanh nghiệp. Mỗi giải pháp bắt đầu từ bước khám sức khỏe doanh nghiệp và được chọn theo giai đoạn phát triển.</p>
-    </div>
-    <div class="hero-bgm__cta">
+<section class="hero2 on-dark" aria-labelledby="hero-title"><i class="hero2__glow hero2__glow--a" aria-hidden="true"></i><i class="hero2__glow hero2__glow--b" aria-hidden="true"></i><div class="container hero2__grid">
+  <div>
+    <p class="hero2__kicker hx" style="--i:0"><i aria-hidden="true"></i>BGM · Management &amp; AI Consulting</p>
+    <h1 id="hero-title" class="hx" style="--i:1"><span class="nw">Nền tảng vững,</span> <br><em class="nw">tăng trưởng bền</em></h1>
+    <p class="lead hx" style="--i:2">BGM tư vấn quản trị, đào tạo đội ngũ quản lý và ứng dụng AI cho doanh nghiệp. Mỗi giải pháp bắt đầu từ bước khám sức khỏe doanh nghiệp và được chọn theo giai đoạn phát triển.</p>
+    <div class="hero2__cta hx" style="--i:3">
       <a class="btn btn--primary" href="#dang-ky">Đăng ký tư vấn {A}</a>
       <a class="btn btn--ghost" href="{ZALO}" target="_blank" rel="noopener">{I["chat"]} Nhắn Zalo</a>
-      <ul class="hero-bgm__fields" aria-label="{NC} lĩnh vực">{hero_fields}</ul>
     </div>
+    <dl class="hero2__facts hx" style="--i:4" aria-label="Phương pháp BGM-OS">
+      <div><dt>bước khám sức khỏe</dt><dd><span data-count="1">01</span></dd></div>
+      <div><dt>trụ quản trị</dt><dd><span data-count="5">05</span></dd></div>
+      <div><dt>công cụ triển khai</dt><dd><span data-count="10">10</span></dd></div>
+      <div><dt>giai đoạn phát triển</dt><dd><span data-count="4">04</span></dd></div>
+    </dl>
   </div>
+  <figure class="hero2__media">
+    <div class="hero2__frame">{pic_img("trang-chu", "Ban lãnh đạo doanh nghiệp họp chiến lược (ảnh minh họa)", 1600, 1067, "(min-width:64em) 50vw, 100vw", lazy=False, prio=True)}</div>
+    <div class="hero2__card hero2__card--a"><span class="hero2__badge" aria-hidden="true">G0</span><span><b>Khám sức khỏe doanh nghiệp</b><small>Điểm bắt đầu của mọi dự án</small></span></div>
+    <div class="hero2__card hero2__card--b">{I["spark"]}<span><b>AI ở mọi giai đoạn</b></span></div>
+  </figure>
 </div></section>
 
 <section class="section section--tight" id="van-de" aria-labelledby="vd-title"><div class="container">
@@ -248,7 +267,7 @@ home_body = f'''
   <div class="fields">{rows}</div>
 </div></section>
 
-<section class="section section--navy on-dark os-home" id="bgm-os" aria-labelledby="os-title"><div class="container">
+<section class="section section--navy on-dark os-home" id="bgm-os" aria-labelledby="os-title"><figure class="os-home__bg" aria-hidden="true">{pic_img("bgm-os", "", 1600, 900, "100vw", extra=" data-parallax")}</figure><div class="container">
   <div class="section-head section-head--split">
     <div data-reveal><p class="eyebrow">Phương pháp BGM-OS</p><h2 id="os-title">Khám trước, triển~khai theo~giai~đoạn</h2></div>
     <p class="lead" data-reveal style="--i:1">BGM-OS là phương pháp quản trị do BGM phát triển. Mỗi dự án bắt đầu bằng bước khám, sau đó tập trung vào năm trụ nền tảng.</p>
@@ -264,7 +283,8 @@ home_body = f'''
 </div></section>
 
 <section class="section" id="nguyen-tac" aria-labelledby="nt-title"><div class="container split">
-  <div class="section-head" data-reveal><p class="eyebrow">Nguyên tắc làm việc</p><h2 id="nt-title">Những điều BGM giữ trong mọi dự~án</h2></div>
+  <div class="section-head"><div data-reveal><p class="eyebrow">Nguyên tắc làm việc</p><h2 id="nt-title">Những điều BGM giữ trong mọi dự~án</h2></div>
+    <figure class="pic split__img" data-unveil>{pic_img("doi-ngu", "", 1280, 1600, "26rem")}</figure></div>
   <ul class="rules">{pr}</ul>
 </div></section>
 
@@ -293,7 +313,7 @@ home_body = f'''
 </main>
 '''
 home = page("BGM – Tư vấn quản trị, đào tạo quản lý và giải pháp AI",
-            "BGM – Management &amp; AI Consulting: tư vấn quản trị, đào tạo quản lý, lãnh đạo và AI, giải pháp AI cho doanh nghiệp theo phương pháp BGM-OS.", home_body)
+            "BGM tư vấn quản trị, đào tạo quản lý, lãnh đạo và AI, " + ("tuyển dụng nhân sự cấp cao " if SHOW_RECRUIT else "") + "và giải pháp AI cho doanh nghiệp theo phương pháp BGM-OS.", home_body)
 
 # =====================================================================
 # PHƯƠNG PHÁP BGM-OS (noi-dung/phuong-phap-bgm-os.md bản nháp 1)
@@ -381,7 +401,7 @@ os_toc_html = "".join(f'<li><a href="#{a}"><b>{i+1:02d}</b>{t}</a></li>' for i, 
 
 os_body = f'''
 <main id="noi-dung" tabindex="-1">
-<section class="page-hero os-hero"><div class="container">
+<section class="page-hero os-hero page-hero--img">{hero_bg("BGM-OS")}<div class="container">
   <nav class="breadcrumb" aria-label="Đường dẫn"><ol><li><a href="/">Trang chủ</a></li><li><span aria-current="page">Phương pháp BGM-OS</span></li></ol></nav>
   <div class="page-hero__grid">
     <div>

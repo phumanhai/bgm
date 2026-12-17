@@ -102,7 +102,7 @@ gt_body = f'''
 {consult("khac", "Bắt~đầu bằng một buổi trao~đổi", "Anh/chị chia sẻ mục tiêu và điều đang cản trở doanh nghiệp. BGM sẽ cùng xác định nên bắt đầu từ đâu.")}
 </main>
 '''
-page("Giới thiệu BGM Management &amp; AI Consulting", f"BGM Management &amp; AI Consulting: {fields_text}. Tầm nhìn, giá trị cốt lõi, phương pháp BGM-OS và chuyên gia sáng lập.",
+page("Giới thiệu BGM Management &amp; AI Consulting", "Tầm nhìn, giá trị cốt lõi, phương pháp BGM-OS và chuyên gia sáng lập của BGM, đơn vị tư vấn quản trị, đào tạo quản lý và giải pháp AI.",
      gt_body, "gt", path=GT_PAGE, crumbs=[("Giới thiệu", GT_PAGE)])
 
 # =====================================================================
@@ -241,6 +241,36 @@ open(os.path.join(OUT, "sitemap.xml"), "w", encoding="utf-8", newline="\n").writ
 robots = (f"User-agent: *\nAllow: /\nDisallow: /cam-on/\n\nSitemap: {SITE}/sitemap.xml\n" if LAUNCH
           else "# Web đang chạy thử: chặn lập chỉ mục cho tới ngày ra mắt (LAUNCH = True trong _src/partials.py)\nUser-agent: *\nDisallow: /\n")
 open(os.path.join(OUT, "robots.txt"), "w", encoding="utf-8", newline="\n").write(robots)
+# llms.txt: mô tả ngắn cho trợ lý AI, chỉ dùng thông tin đã có trên web (không thêm tuyên bố mới)
+import html as _h
+def _md(s): return _h.unescape(re.sub(r"<[^>]+>", "", s)).replace("~", " ")
+svc_lines = "".join(f"- [{name}]({SITE}{href}): {_md(PAGE_META[href][1])}\n" for _, name, _, href in FIELDS)
+llms = f"""# {ORG_NAME} (BGM)
+
+> {_md(PAGE_META["/"][1])}
+
+Pháp nhân: {LEGAL_NAME}. Thương hiệu: BGM, định vị Management & AI Consulting.
+Khách hàng: chủ doanh nghiệp và đội ngũ quản lý tại Việt Nam.
+Cách làm: mỗi dự án bắt đầu bằng bước khám sức khỏe doanh nghiệp; giải pháp được chọn theo giai đoạn phát triển (phương pháp BGM-OS).
+
+## Lĩnh vực
+{svc_lines}
+## Phương pháp
+- [Phương pháp BGM-OS]({SITE}{OS_PAGE}): {_md(PAGE_META[OS_PAGE][1])}
+
+## Về BGM
+- [Giới thiệu]({SITE}{GT_PAGE}): tầm nhìn, giá trị cốt lõi và chuyên gia sáng lập Ngô Phú Mạnh (https://ngophumanh.com).
+- Đơn vị trong hệ sinh thái: AIBIZ (https://aibiz.com.vn), AIHR (https://www.aihr.com.vn).
+
+## Liên hệ
+- Địa chỉ: {ADDRESS}
+- Hotline / Zalo: {PHONE}
+- Email: {EMAIL}
+- Đăng ký tư vấn: {SITE}/#dang-ky
+- Chi phí: báo giá theo nhu cầu và phạm vi; web không công bố bảng giá.
+"""
+open(os.path.join(OUT, "llms.txt"), "w", encoding="utf-8", newline="\n").write(llms)
+
 cname = os.path.join(OUT, "CNAME")
 if LAUNCH: open(cname, "w", encoding="utf-8", newline="\n").write("bgm.com.vn\n")
 elif os.path.exists(cname): os.remove(cname)

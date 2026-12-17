@@ -43,6 +43,7 @@ def svg(path, extra=""):
 
 I = {
  "phone": svg('<path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1 1 .4 1.9.7 2.8a2 2 0 0 1-.5 2.1L8 9.9a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.8.7a2 2 0 0 1 1.7 2z"/>'),
+ "spark": svg('<path d="M12 3l1.8 4.9L19 9.7l-5.2 1.8L12 16.4l-1.8-4.9L5 9.7l5.2-1.8z"/><path d="M19 15l.8 2.2L22 18l-2.2.8L19 21l-.8-2.2L16 18l2.2-.8z"/>'),
  "chat": svg('<path d="M21 11.5a8.4 8.4 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.4 8.4 0 0 1-3.8-.9L3 21l1.9-5.7a8.4 8.4 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.4 8.4 0 0 1 3.8-.9h.5a8.5 8.5 0 0 1 8 8v.5z"/>'),
  "mail": svg('<rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-10 6L2 7"/>'),
  "pin": svg('<path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0z"/><circle cx="12" cy="10" r="3"/>'),
@@ -232,6 +233,8 @@ ORG_LD = {
     "url": SITE + "/", "logo": SITE + "/assets/brand/icon-512.png", "image": SITE + "/assets/brand/og-image-1200x630.png",
     "email": EMAIL, "telephone": TEL, "areaServed": "VN",
     "address": {"@type": "PostalAddress", "streetAddress": "Khu đô thị Việt Hưng, Phường Việt Hưng", "addressLocality": "Hà Nội", "addressCountry": "VN"},
+    "description": "Tư vấn quản trị, đào tạo quản lý, lãnh đạo và AI, tuyển dụng nhân sự cấp cao và giải pháp AI cho doanh nghiệp Việt Nam, theo phương pháp BGM-OS.",
+    "knowsAbout": ["Tư vấn quản trị doanh nghiệp", "Đào tạo quản lý và lãnh đạo", "Ứng dụng AI trong doanh nghiệp", "Tuyển dụng nhân sự cấp cao", "KPI, OKR, BSC", "Lương 3P"],
     "founder": {"@type": "Person", "name": "Ngô Phú Mạnh", "url": "https://ngophumanh.com"},
     "sameAs": ["https://aibiz.com.vn", "https://www.aihr.com.vn"],
 }
@@ -249,6 +252,11 @@ def head(title, desc, path, crumbs=None, faqs=None, noindex=False, css_ver="1", 
         items = [{"@type": "ListItem", "position": 1, "name": "Trang chủ", "item": SITE + "/"}] + \
                 [{"@type": "ListItem", "position": i + 2, "name": n, "item": SITE + p} for i, (n, p) in enumerate(crumbs)]
         graph.append({"@type": "BreadcrumbList", "itemListElement": items})
+    svc = {href: name for _, name, _, href in FIELDS}.get(path)
+    if svc:
+        graph.append({"@type": "Service", "@id": url + "#dich-vu", "name": svc, "serviceType": svc, "url": url,
+                      "description": _plain(desc), "areaServed": {"@type": "Country", "name": "Việt Nam"}, "inLanguage": "vi",
+                      "provider": {"@type": "ProfessionalService", "@id": SITE + "/#org", "name": ORG_NAME, "url": SITE + "/"}})
     if faqs:
         graph.append({"@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": _plain(q),
                       "acceptedAnswer": {"@type": "Answer", "text": _plain(a)}} for q, a in faqs]})
@@ -264,7 +272,7 @@ def head(title, desc, path, crumbs=None, faqs=None, noindex=False, css_ver="1", 
 <title>{title}</title>
 <meta name="description" content="{desc}">
 <meta name="robots" content="{robots}">
-<link rel="canonical" href="{url}">
+{"" if path == "/404.html" else f'<link rel="canonical" href="{url}">'}
 <meta name="theme-color" content="#0A2240">
 <meta property="og:type" content="website">
 <meta property="og:locale" content="vi_VN">

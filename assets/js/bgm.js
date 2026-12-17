@@ -75,11 +75,37 @@
   }
 
   // Xuất hiện khi cuộn — mỗi phần tử một lần
-  var els = document.querySelectorAll('[data-reveal], .steps, .system-map, .osmap');
+  var els = document.querySelectorAll('[data-reveal], [data-unveil], .steps, .system-map, .osmap');
   if (reduce || !('IntersectionObserver' in window)) { els.forEach(function(el){ el.classList.add('is-in'); }); }
   else { var io = new IntersectionObserver(function(entries){ entries.forEach(function(en){
       if (en.isIntersecting){ en.target.classList.add('is-in'); io.unobserve(en.target); } }); }, {rootMargin:'0px 0px -8% 0px', threshold:.12});
     els.forEach(function(el){ io.observe(el); }); }
+
+  // Đếm số ở hero (01 → 05 → 10 → 04): chạy một lần khi vào trang
+  var counts = document.querySelectorAll('[data-count]');
+  if (!reduce && counts.length) {
+    counts.forEach(function(el, k){
+      var to = +el.getAttribute('data-count'), t0 = null, dur = 1100, delay = 600 + k * 120;
+      el.textContent = '00';
+      setTimeout(function(){ requestAnimationFrame(function step(ts){
+        if (!t0) t0 = ts; var p = Math.min(1, (ts - t0) / dur), e = 1 - Math.pow(1 - p, 3);
+        el.textContent = String(Math.round(to * e)).padStart(2, '0');
+        if (p < 1) requestAnimationFrame(step); }); }, delay);
+    });
+  }
+
+  // Thị sai nhẹ cho ảnh nền (chỉ transform, tối đa ~8% chiều cao khung)
+  var px = document.querySelectorAll('[data-parallax]');
+  if (!reduce && px.length) {
+    var ticking = false;
+    var paint = function(){ ticking = false; var vh = window.innerHeight;
+      px.forEach(function(img){ var box = img.parentElement.getBoundingClientRect();
+        if (box.bottom < 0 || box.top > vh) return;
+        var p = (vh - box.top) / (vh + box.height); // 0 → 1 khi khung đi qua màn hình
+        img.style.transform = 'translate3d(0,' + ((p - .5) * -box.height * .16).toFixed(1) + 'px,0)'; }); };
+    window.addEventListener('scroll', function(){ if (!ticking){ ticking = true; requestAnimationFrame(paint); } }, {passive:true});
+    paint();
+  }
 
   // Đo bấm gọi, Zalo, email (chỉ khi bật GA4)
   document.addEventListener('click', function(e){
