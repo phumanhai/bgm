@@ -213,6 +213,26 @@ nf_body = f'''
 '''
 page("Không tìm thấy trang | BGM", "Trang không tồn tại.", nf_body, "", cta=("Đăng ký tư vấn", "/#dang-ky"), path="/404.html", noindex=True)
 
+# Giữ các cụm tên riêng đi liền một dòng (chỉ sửa chữ hiển thị trong <body>,
+# không đụng thẻ, thuộc tính, <script>, <style>).
+_CUM = [
+    ("BGM-OS", '<span class="nw">BGM-OS</span>'),
+    ("Việt Nam", "Việt&nbsp;Nam"),
+    ("Hà Nội", "Hà&nbsp;Nội"),
+    ("Ngô Phú Mạnh", "Ngô&nbsp;Phú&nbsp;Mạnh"),
+    ("098 342 3822", "098&nbsp;342&nbsp;3822"),
+]
+_TACH = re.compile(r'(<script\b.*?</script>|<style\b.*?</style>|<textarea\b.*?</textarea>|<[^>]+>)', re.S | re.I)
+def giu_cum(html):
+    i = html.find("<body")
+    if i < 0: return html
+    dau, than = html[:i], html[i:]
+    phan = _TACH.split(than)
+    for k in range(0, len(phan), 2):
+        for a, b in _CUM:
+            if a in phan[k]: phan[k] = phan[k].replace(a, b)
+    return dau + "".join(phan)
+
 # =====================================================================
 # XUẤT FILE
 # =====================================================================
@@ -230,6 +250,7 @@ for path, html in [(pth, h) for pth, h, _ in PAGES]:
         html = re.sub(r'(\s(?:href|src))="\./', r'\1="/', html)
         html = re.sub(r'(\s(?:href|src))="(?!https?:|mailto:|tel:|#|/)([^"]+)"', r'\1="/\2"', html)
         html = re.sub(r'srcset="([^"]*)"', lambda m: 'srcset="%s"' % ", ".join(("/" + x if not x.startswith("/") else x) for x in m.group(1).split(", ")), html)
+    html = giu_cum(html)
     t = target(path); os.makedirs(os.path.dirname(t), exist_ok=True)
     open(t, "w", encoding="utf-8", newline="\n").write(html)
     print("wrote", os.path.relpath(t, OUT), len(html))

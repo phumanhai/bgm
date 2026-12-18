@@ -346,3 +346,8 @@ a:hover .pic img,.pic:hover img,.field-row:hover .pic img{transform:scale(1.05)}
 .field-row{padding-block:clamp(20px,2.2vw,30px)}
 .field-row__tags{margin-top:var(--sp-3)}
 @media (min-width:48em){.rule{padding-block:20px}}
+
+/* ===== Không để chữ mồ côi, giữ tên riêng đi liền (18/12/2026) ===== */
+.nw{white-space:nowrap}
+p,li,dd,figcaption,.lead{text-wrap:pretty}
+.footer-company{text-wrap:balance}
