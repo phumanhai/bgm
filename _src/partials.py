@@ -23,12 +23,11 @@ GA_ID = ""
 # Gói mở đầu "Khám sức khỏe doanh nghiệp". Chỉ ghi điều CEO đã xác nhận; ô để trống thì web không hiện dòng đó
 # (thay bằng câu "BGM báo cụ thể khi trao đổi ban đầu").
 KHAM_DURATION = ""   # thời lượng, ví dụ "2 tuần"
-KHAM_FORMAT = ""     # hình thức, ví dụ "1 buổi phỏng vấn Ban điều hành tại doanh nghiệp, phiếu khám trực tuyến"
-KHAM_PRICE = ""      # chi phí, ví dụ "Miễn phí cho doanh nghiệp đăng ký trong tháng" hoặc "... triệu đồng, khấu trừ khi ký hợp đồng tư vấn"
+KHAM_FORMAT = "Một buổi làm việc với Ban điều hành, kèm phiếu khám theo năm trụ."  # CEO chốt 18/12/2026; hình thức, ví dụ "1 buổi phỏng vấn Ban điều hành tại doanh nghiệp, phiếu khám trực tuyến"
+KHAM_PRICE = "Miễn phí."  # CEO chốt 18/12/2026; chi phí, ví dụ "Miễn phí cho doanh nghiệp đăng ký trong tháng" hoặc "... triệu đồng, khấu trừ khi ký hợp đồng tư vấn"
 KHAM_FOR = "Chủ doanh nghiệp và Ban điều hành muốn biết doanh nghiệp nên bắt đầu từ đâu."
 KHAM_STEPS = ["Phiếu khám theo năm trụ.", "Phỏng vấn Ban điều hành.", "Chấm điểm từng trụ theo thang 1–5.", "Bản đồ ưu tiên: việc nào làm trước, việc nào để sau."]
 KHAM_GETS = ["Điểm của doanh nghiệp ở từng trụ trong năm trụ BGM-OS, theo thang 1–5.",
-             "Báo cáo chẩn đoán hiện trạng, chỉ ra nguyên nhân gốc thay vì triệu chứng.",
              "Bản đồ ưu tiên: việc nào làm trước, việc nào để sau, theo giai đoạn phát triển."]
 
 PHONE = "098 342 3822"; TEL = "+84983423822"; ZALO = "https://zalo.me/0983423822"; EMAIL = "phumanhbgm@gmail.com"  # CEO đổi số 18/12/2026
@@ -229,7 +228,7 @@ def kham_offer(cta_href="#dang-ky", more_href=None, heading_tag="h3"):
     if KHAM_PRICE: rows.append(("Chi phí", KHAM_PRICE))
     missing = [t for t, v in [("thời lượng", KHAM_DURATION), ("hình thức", KHAM_FORMAT), ("chi phí", KHAM_PRICE)] if not v]
     if missing:
-        rows.append(((", ".join(missing)).capitalize(), "BGM báo cụ thể khi trao đổi ban đầu, trước khi doanh nghiệp quyết định khám."))
+        rows.append(((", ".join(missing)).capitalize(), "BGM thống nhất với anh/chị khi hẹn lịch khám."))
     dl = "".join(f'<div><dt>{t}</dt><dd>{v}</dd></div>' for t, v in rows)
     gets = "".join(f'<li>{I["check"]}<span>{x}</span></li>' for x in KHAM_GETS)
     more = f'<a class="link-arrow" href="{more_href}">Xem cách khám {I["arrow"]}</a>' if more_href else ""
