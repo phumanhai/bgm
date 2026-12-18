@@ -1,0 +1,9 @@
+<!doctype html><meta charset="utf-8"><meta name="robots" content="noindex"><title>kiem tam</title>
+<style>body{margin:0;display:flex;gap:12px;padding:8px;background:#ccc;font:12px sans-serif}div b{display:block}iframe{border:0;background:#fff}</style>
+<div><b>360</b><iframe data-w="360" width="360" height="820"></iframe></div>
+<div><b>390</b><iframe data-w="390" width="390" height="820"></iframe></div>
+<div><b>412</b><iframe data-w="412" width="412" height="820"></iframe></div>
+<script>
+var q=new URLSearchParams(location.search),v=q.get('v')||Date.now(),p=q.get('p')||'./';
+document.querySelectorAll('iframe').forEach(function(f){f.src=p+'?t='+v;f.onload=function(){try{var d=f.contentWindow;d.scrollTo(0,q.get('y')?+q.get('y'):d.document.body.scrollHeight)}catch(e){}}});
+</script>
