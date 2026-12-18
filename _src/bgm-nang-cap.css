@@ -43,12 +43,15 @@
 .hero2__frame::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,transparent 55%,rgba(6,24,48,.45));pointer-events:none}
 .hero2__card{position:absolute;display:flex;align-items:center;gap:12px;padding:12px 16px;border-radius:var(--r-lg);font-size:.875rem;line-height:1.35;box-shadow:0 22px 44px -22px rgba(0,0,0,.55)}
 .hero2__card b{display:block;font-weight:800}
-.hero2__card--a{left:12px;bottom:14px;background:var(--c-white);color:var(--c-navy);max-width:17rem}
+.hero2__card--a{left:12px;bottom:14px;background:var(--c-white);color:var(--c-navy)}
+@media (min-width:48em){.hero2__card--a b,.hero2__card--a small{white-space:nowrap}}  /* mỗi dòng của thẻ nằm trọn một hàng */
 .hero2__card--a .hero2__badge{flex:none;display:grid;place-items:center;width:44px;height:44px;border-radius:12px;background:var(--c-navy);color:var(--c-orange);font-weight:800;font-size:1rem}
 .hero2__card--a small{color:var(--c-muted);font-size:.8125rem}
 .hero2__card--b{right:12px;top:14px;background:rgba(10,34,64,.88);color:var(--c-on-dark);border:1px solid var(--c-line-dark);backdrop-filter:blur(8px)}
 .hero2__card--b svg{width:20px;height:20px;color:var(--c-orange);flex:none}
-@media (min-width:64em){.hero2__card--a{left:-28px;bottom:36px}.hero2__card--b{right:-18px;top:30px}}
+/* Thẻ trái nhô sang khoảng trống giữa hai cột; thẻ phải nằm gọn trong ảnh để không sát mép màn hình */
+@media (min-width:64em){.hero2__card--a{left:-28px;bottom:36px}.hero2__card--b{right:16px;top:16px}}
+.hero2 .lead,.hero2__facts dt{text-wrap:pretty}.hero2__card>span{text-wrap:balance}  /* tránh một chữ lẻ rơi xuống dòng cuối */
 @media (max-width:29.9988em){.hero2__card--b{display:none}}
 
 /* ===== Ảnh dùng chung: khung, phóng nhẹ khi rê chuột ===== */
