@@ -51,7 +51,8 @@
       btns.forEach(function(x){ x.setAttribute('aria-pressed', x === b ? 'true' : 'false'); });
       var g = b.getAttribute('data-value'), n = 0;
       items.forEach(function(it){ var show = g === 'all' || it.getAttribute('data-group') === g; it.hidden = !show; if (show) n++; });
-      var st = document.querySelector('[data-filter-status]'); if (st) st.textContent = 'Đang hiện ' + n + ' chương trình.';
+      var st = document.querySelector('[data-filter-status]'); if (st) st.textContent = n ? 'Đang hiện ' + n + ' ' + (st.getAttribute('data-noun') || 'chương trình') + '.' : (st.getAttribute('data-empty') || 'Chưa có mục nào.');
+      var em = document.querySelector('[data-blog-empty]'); if (em) em.hidden = n > 0;
     }); });
   });
 

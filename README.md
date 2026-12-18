@@ -17,6 +17,7 @@ Trong `_src/`:
 - `partials.py`: **cấu hình** (mục CẤU HÌNH ở đầu file), header, footer, form, thẻ `<head>` (SEO, CSP).
 - `build.py`: nội dung trang chủ, BGM-OS, Tư vấn quản trị, Đào tạo, Tuyển dụng cấp cao, Giải pháp AI.
 - `pages_them.py`: Giới thiệu, Chính sách bảo mật, Cảm ơn, 404, và phần xuất file.
+- `goc_quan_tri.py` và thư mục `goc-quan-tri/`: mục Góc quản trị (blog). Mỗi bài là một file `.md`; cách thêm bài ở `_src/goc-quan-tri/HUONG-DAN.md`.
 - `bgm.css` (hệ thống thiết kế), `bgm-them.css` (bổ sung), `bgm.js`.
 - `google-apps-script-bgm-leads.gs`: Apps Script nhận đăng ký (không đăng lên web).
 
@@ -41,6 +42,7 @@ rồi mở http://localhost:8080.
 | `LAUNCH` | `False`: chạy thử, chặn công cụ tìm kiếm, không có CNAME. `True` khi ra mắt trên bgm.com.vn |
 | `RECRUIT_LICENSED`, `LICENSE_TEXT` | Bật lĩnh vực Tuyển dụng nhân sự cấp cao khi có Giấy phép hoạt động dịch vụ việc làm |
 | `SHOW_NEWS` | Bật mục Tin tức khi có bài đầu tiên |
+| `SHOW_BLOG` | Bật mục Góc quản trị (blog) trên menu, chân trang, trang chủ |
 | `FORM_ENDPOINT` | URL Web App của Apps Script. Để trống thì form **không gửi được**: bấm gửi chỉ hiện khung hướng dẫn sao chép thông tin và gửi qua Zalo, gọi điện hoặc email. Phải điền trước khi ra mắt |
 | `KHAM_DURATION`, `KHAM_FORMAT`, `KHAM_PRICE` | Thời lượng, hình thức, chi phí của gói mở đầu Khám sức khỏe doanh nghiệp. Ô trống thì web không hiện dòng đó |
 | `GA_ID` | Mã Google Analytics 4. Để trống thì không gắn |

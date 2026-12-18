@@ -15,6 +15,8 @@ RECRUIT_LICENSED = True  # CEO quyết 17/12/2026: hiện Tuyển dụng nhân s
 LICENSE_TEXT = ""  # ví dụ "Giấy phép hoạt động dịch vụ việc làm số …, cấp ngày …, nơi cấp …"
 # Tin tức: bật khi có bài đầu tiên được duyệt.
 SHOW_NEWS = False
+# Góc quản trị (blog): bài viết đặt ở _src/goc-quan-tri/*.md, hướng dẫn ở _src/goc-quan-tri/HUONG-DAN.md.
+SHOW_BLOG = True
 # Địa chỉ Web App của Google Apps Script (google-apps-script-bgm-leads.gs). Để trống = nút gửi mở email soạn sẵn.
 FORM_ENDPOINT = ""
 # Mã đo lường GA4 (dạng G-XXXXXXX). Để trống = không gắn Google Analytics.
@@ -88,9 +90,10 @@ FIELDS_ALL = [
 ]
 FIELDS = [f for f in FIELDS_ALL if f[0] != "td" or SHOW_RECRUIT]
 OS_PAGE, GT_PAGE, TT_PAGE, CS_PAGE, THANKS = "/phuong-phap-bgm-os/", "/gioi-thieu/", "/tin-tuc/", "/chinh-sach-bao-mat/", "/cam-on/"
+BLOG_PAGE = "/goc-quan-tri/"; BLOG_NAME = "Góc quản trị"
 NAV_LABEL = {"td": 'Tuyển dụng<span class="visually-hidden"> cấp cao</span>'}
 NAV = [("Giới thiệu", GT_PAGE, "gt"), ("BGM-OS", OS_PAGE, "os")] + [(NAV_LABEL.get(k, short), href, k) for k, _, short, href in FIELDS] + \
-      ([("Tin tức", TT_PAGE, "tt")] if SHOW_NEWS else []) + [("Liên hệ", "#dang-ky", "lh")]
+      ([("Tin tức", TT_PAGE, "tt")] if SHOW_NEWS else []) + ([(BLOG_NAME, BLOG_PAGE, "gqt")] if SHOW_BLOG else []) + [("Liên hệ", "#dang-ky", "lh")]
 
 BRAND = "/assets/brand/"
 def brand(home="/", dark=False):
@@ -245,7 +248,7 @@ def kham_offer(cta_href="#dang-ky", more_href=None, heading_tag="h3"):
 
 def footer():
     fl = "".join('<li><a href="%s">%s</a></li>' % (href, full) for k, full, _, href in FIELDS)
-    news = f'<li><a href="{TT_PAGE}">Tin tức</a></li>' if SHOW_NEWS else ""
+    news = (f'<li><a href="{TT_PAGE}">Tin tức</a></li>' if SHOW_NEWS else "") + (f'<li><a href="{BLOG_PAGE}">{BLOG_NAME}</a></li>' if SHOW_BLOG else "")
     lic = f'<p class="footer-legal">{LICENSE_TEXT}</p>' if LICENSE_TEXT else ""
     return f'''<footer class="site-footer on-dark"><div class="container">
   <div class="footer-grid">
@@ -290,7 +293,7 @@ ORG_LD = {
 def _plain(s):
     return re.sub(r"\s+", " ", re.sub(r"<[^>]+>", "", s).replace("&amp;", "&").replace("&nbsp;", " ").replace("~", " ")).strip()
 
-def head(title, desc, path, crumbs=None, faqs=None, noindex=False, css_ver="1", js_ver="1"):
+def head(title, desc, path, crumbs=None, faqs=None, noindex=False, css_ver="1", js_ver="1", ld=None, og_type="website", og_image=None, extra_meta=""):
     url = SITE + path
     robots = "noindex, nofollow" if (noindex or not LAUNCH) else "index, follow, max-image-preview:large"
     graph = []
@@ -305,6 +308,7 @@ def head(title, desc, path, crumbs=None, faqs=None, noindex=False, css_ver="1", 
         graph.append({"@type": "Service", "@id": url + "#dich-vu", "name": svc, "serviceType": svc, "url": url,
                       "description": _plain(desc), "areaServed": {"@type": "Country", "name": "Việt Nam"}, "inLanguage": "vi",
                       "provider": {"@type": "ProfessionalService", "@id": SITE + "/#org", "name": ORG_NAME, "url": SITE + "/"}})
+    graph += ld or []
     if faqs:
         graph.append({"@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": _plain(q),
                       "acceptedAnswer": {"@type": "Answer", "text": _plain(a)}} for q, a in faqs]})
@@ -322,19 +326,21 @@ def head(title, desc, path, crumbs=None, faqs=None, noindex=False, css_ver="1", 
 <meta name="robots" content="{robots}">
 {"" if path == "/404.html" else f'<link rel="canonical" href="{url}">'}
 <meta name="theme-color" content="#0A2240">
-<meta property="og:type" content="website">
+<meta property="og:type" content="{og_type}">
 <meta property="og:locale" content="vi_VN">
 <meta property="og:site_name" content="BGM">
 <meta property="og:title" content="{title}">
 <meta property="og:description" content="{desc}">
 <meta property="og:url" content="{url}">
-<meta property="og:image" content="{SITE}/assets/brand/og-image-1200x630.png">
-<meta property="og:image:width" content="1200">
-<meta property="og:image:height" content="630">
+<meta property="og:image" content="{(og_image or (SITE + "/assets/brand/og-image-1200x630.png", 1200, 630))[0]}">
+<meta property="og:image:width" content="{(og_image or ("", 1200, 630))[1]}">
+<meta property="og:image:height" content="{(og_image or ("", 1200, 630))[2]}">
+{extra_meta}
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="/assets/brand/favicon.ico" sizes="any">
 <link rel="icon" type="image/png" sizes="32x32" href="/assets/brand/icon-32.png">
 <link rel="apple-touch-icon" href="/assets/brand/apple-touch-icon.png">
+{f'<link rel="alternate" type="application/rss+xml" title="{BLOG_NAME} – BGM" href="{BLOG_PAGE}rss.xml">' if SHOW_BLOG else ""}
 <script>{JS_FLAG}</script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>

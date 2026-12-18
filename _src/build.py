@@ -77,14 +77,17 @@ def tidy(html):
 
 PAGES = []  # (đường dẫn, html, đưa vào sitemap?)
 PAGE_META = {}  # đường dẫn → (title, mô tả), dùng cho llms.txt
-def page(title, desc, body, current="", cta=("Đăng ký tư vấn", "#dang-ky"), bar=None, path="/", crumbs=None, faqs=None, noindex=False, sitemap=True):
+LASTMOD = {}  # đường dẫn → ngày cập nhật (YYYY-MM-DD) cho sitemap; trang không có thì lấy ngày build
+def page(title, desc, body, current="", cta=("Đăng ký tư vấn", "#dang-ky"), bar=None, path="/", crumbs=None, faqs=None, noindex=False, sitemap=True,
+         ld=None, og_type="website", og_image=None, extra_meta="", lastmod=None):
     bar = bar or (cta[0] if len(cta[0]) <= 16 else "Gửi yêu cầu")
     # "~" trong tiêu đề = khoảng trắng không ngắt giữa các âm tiết của MỘT từ tiếng Việt (vd "doanh~nghiệp"),
     # để trình duyệt chỉ xuống dòng giữa các từ. Cụm ngắn nên không gây tràn ngang ở 320px.
     body = bind_small_headings(body.replace("~", "&nbsp;"))
-    html = head(title, desc, path, crumbs, faqs, noindex, CSS_V, JS_V) + header(current, cta) + body + footer() + cta_bar(bar, cta[1]) + "\n</body>\n</html>\n"
+    html = head(title, desc, path, crumbs, faqs, noindex, CSS_V, JS_V, ld, og_type, og_image, extra_meta) + header(current, cta) + body + footer() + cta_bar(bar, cta[1]) + "\n</body>\n</html>\n"
     html = relativize(tidy(html), path)
     PAGES.append((path, html, sitemap and not noindex)); PAGE_META[path] = (title, desc)
+    if lastmod: LASTMOD[path] = lastmod
     return html
 
 def page_hero(field_label, h1, lead, cta_label, toc_items, extra="", eyebrow=None, ghost=None):
@@ -230,6 +233,9 @@ problems = [("Kế hoạch chưa chuyển thành kết quả", "Mục tiêu đã
             ("Ứng dụng AI chưa tạo ra kết quả", "Doanh nghiệp đã thử nhiều công cụ, nhưng chưa gắn với bài toán kinh doanh, dữ liệu, quy trình và tiêu chí đo lường.", "ai")]
 probs_html = "".join(f'<li class="prob" data-reveal style="--i:{i}"><h3>{t}</h3><p>{b}</p></li>' for i, (t, b, k) in enumerate(problems) if k != "td" or SHOW_RECRUIT)
 
+# Góc quản trị (blog): đọc bài ở _src/goc-quan-tri/, sinh trang danh sách, trang bài, RSS và khối "Bài viết mới"
+exec(open(os.path.join(HERE, "goc_quan_tri.py"), encoding="utf-8").read())
+
 NEWS_HTML = f'''<section class="section section--white" id="tin-tuc" aria-labelledby="tt-title"><div class="container">
   <div class="section-head section-head--split">
     <div data-reveal><p class="eyebrow">Kiến thức mới</p><h2 id="tt-title">Góc nhìn quản~trị từ BGM</h2></div>
@@ -324,6 +330,7 @@ home_body = f'''
 </div></section>
 
 {NEWS_HTML}
+{BLOG_HOME_HTML}
 
 {consult("tvqt")}
 </main>

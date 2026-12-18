@@ -243,7 +243,7 @@ open(os.path.join(OUT, "assets", "js", "bgm.js"), "w", encoding="utf-8", newline
 shutil.copyfile(os.path.join(OUT, "assets", "brand", "favicon.ico"), os.path.join(OUT, "favicon.ico"))
 
 today = datetime.date.today().isoformat()
-urls = "".join(f"  <url><loc>{SITE}{pth}</loc><lastmod>{today}</lastmod></url>\n" for pth, _, sm in PAGES if sm)
+urls = "".join(f"  <url><loc>{SITE}{pth}</loc><lastmod>{LASTMOD.get(pth, today)}</lastmod></url>\n" for pth, _, sm in sorted(PAGES, key=lambda x: x[0].startswith(BLOG_PAGE)) if sm)
 open(os.path.join(OUT, "sitemap.xml"), "w", encoding="utf-8", newline="\n").write(
     f'<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n{urls}</urlset>\n')
 robots = (f"User-agent: *\nAllow: /\nDisallow: /cam-on/\n\nSitemap: {SITE}/sitemap.xml\n" if LAUNCH
@@ -266,7 +266,7 @@ Cách làm: mỗi dự án bắt đầu bằng bước khám sức khỏe doanh 
 ## Phương pháp
 - [Phương pháp BGM-OS]({SITE}{OS_PAGE}): {_md(PAGE_META[OS_PAGE][1])}
 
-## Về BGM
+{BLOG_LLMS}## Về BGM
 - [Giới thiệu]({SITE}{GT_PAGE}): tầm nhìn, giá trị cốt lõi và chuyên gia sáng lập Ngô Phú Mạnh (https://ngophumanh.com).
 - Đơn vị trong hệ sinh thái: AIBIZ (https://aibiz.com.vn), AIHR (https://www.aihr.com.vn).
 

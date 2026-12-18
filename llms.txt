@@ -15,6 +15,9 @@ Cách làm: mỗi dự án bắt đầu bằng bước khám sức khỏe doanh 
 ## Phương pháp
 - [Phương pháp BGM-OS](https://bgm.com.vn/phuong-phap-bgm-os/): BGM-OS gồm bước khám sức khỏe doanh nghiệp, 5 trụ quản trị và 10 công cụ, áp dụng theo giai đoạn phát triển. AI có mặt ở mọi giai đoạn.
 
+## Góc quản trị
+- [Góc quản trị](https://bgm.com.vn/goc-quan-tri/): bài viết của chuyên gia sáng lập về quản trị nhân sự, lương 3P và KPI, đào tạo lãnh đạo, AI cho doanh nghiệp, tái cấu trúc tổ chức.
+
 ## Về BGM
 - [Giới thiệu](https://bgm.com.vn/gioi-thieu/): tầm nhìn, giá trị cốt lõi và chuyên gia sáng lập Ngô Phú Mạnh (https://ngophumanh.com).
 - Đơn vị trong hệ sinh thái: AIBIZ (https://aibiz.com.vn), AIHR (https://www.aihr.com.vn).

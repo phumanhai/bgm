@@ -853,6 +853,71 @@ main[tabindex="-1"]:focus{outline:none}
 @media (min-width:64em){.offer-home{grid-template-columns:1fr 1.1fr;gap:var(--sp-8)}.offer-home .offer{margin-top:0}}
 .offer-home .section-head{margin-bottom:0}
 
+/* ===== Góc quản trị: danh sách bài và trang bài viết (18/12/2026) ===== */
+.post-card__thumb{padding:0;display:block}
+.post-card__thumb::after{display:none}
+.post-card__thumb img{width:100%;height:100%;object-fit:cover;display:block}
+.news-card__body{flex:1}
+.post-card h2{font-size:1.125rem;line-height:1.35}
+.post-card h2 a{text-decoration:none}
+.post-card h2 a::before{content:"";position:absolute;inset:0}
+.post-card__sum{font-size:var(--fs-small);color:var(--c-body);display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
+.post-card__date{margin-top:auto;padding-top:var(--sp-2);font-size:.875rem;color:var(--c-muted)}
+.post-tag{display:inline-block;margin-left:6px;padding:1px 8px;border-radius:999px;background:#FFF1C2;color:#5B4300;font-size:.75rem;font-weight:700;vertical-align:1px}
+.post-empty{padding:var(--sp-6);border:1px dashed var(--c-line);border-radius:var(--r-lg);color:var(--c-muted);text-align:center}
+.post-grid + .post-empty{margin-top:0}
+.post-meta{font-size:var(--fs-small);color:var(--c-on-dark-muted)}
+.post-meta a{color:var(--c-on-dark)}
+.post-hero h1{max-width:28ch}
+.post-hero .lead{max-width:46rem;margin-bottom:var(--sp-4)}
+.post-layout{display:grid;gap:var(--sp-7)}
+@media (min-width:64em){.post-layout{grid-template-columns:minmax(0,46rem) 18rem;justify-content:space-between;align-items:start}}
+.post-side{display:none}
+@media (min-width:64em){.post-side{display:block;position:sticky;top:calc(var(--header-h) + 24px)}.post-toc-m{display:none}}
+.post-toc ol{counter-reset:none}
+.post-toc a{font-size:.9375rem;line-height:1.35;padding-block:8px}
+.post-body{max-width:46rem}
+.post-body > h2{scroll-margin-top:calc(var(--header-h) + 16px)}
+.post-body h3{font-size:var(--fs-h3);margin:var(--sp-6) 0 var(--sp-2);scroll-margin-top:calc(var(--header-h) + 16px)}
+.post-body ol{list-style:decimal;padding-left:1.25rem;display:grid;gap:var(--sp-2);margin-top:var(--sp-3)}
+.post-body ul + p,.post-body ol + p,.post-body h3 + p{margin-top:var(--sp-3)}
+.post-body p + ul,.post-body p + ol{margin-top:var(--sp-3)}
+.post-cover{margin:0 0 var(--sp-6);border-radius:var(--r-lg);overflow:hidden;aspect-ratio:16/9;background:var(--c-sand)}
+.post-cover img{width:100%;height:100%;object-fit:cover;display:block}
+.post-sample{display:flex;gap:10px;align-items:flex-start;margin-bottom:var(--sp-5);padding:12px 16px;border-radius:var(--r-md);background:#FFF1C2;color:#5B4300;font-size:var(--fs-small)}
+.post-sample svg{width:20px;height:20px;flex:none;margin-top:2px}
+.post-sample strong{color:#3D2D00}
+.post-summary{margin-bottom:var(--sp-6);padding:clamp(20px,3vw,28px);border:1px solid var(--c-line);border-left:4px solid var(--c-orange);border-radius:var(--r-lg);background:var(--c-ivory)}
+.prose .post-summary h2,.post-summary h2{margin:0 0 var(--sp-3);font-size:1.0625rem}
+.prose .post-summary ul{list-style:none;padding:0;margin:0}
+.post-summary li{display:grid;grid-template-columns:22px 1fr;gap:10px;color:var(--c-navy)}
+.post-summary svg{width:20px;height:20px;color:var(--c-orange-ink);margin-top:3px}
+.post-toc-m{margin-bottom:var(--sp-6);border:1px solid var(--c-line);border-radius:var(--r-lg);padding:0 var(--sp-4)}
+.post-toc-m summary{display:flex;justify-content:space-between;align-items:center;min-height:52px;font-weight:700;color:var(--c-navy);cursor:pointer;list-style:none}
+.post-toc-m summary::-webkit-details-marker{display:none}
+.post-toc-m summary svg{width:20px;height:20px;transition:transform var(--dur-2)}
+.post-toc-m[open] summary svg{transform:rotate(45deg)}
+.prose .post-toc-m ol,.post-toc-m ol{list-style:none;padding:0 0 var(--sp-3);margin:0;display:grid}
+.post-toc-m a{display:flex;gap:12px;align-items:center;min-height:44px;color:var(--c-navy);text-decoration:none;font-weight:500;border-top:1px solid var(--c-line)}
+.post-toc-m a b{color:var(--c-orange-ink);font-size:.8125rem;width:24px}
+.post-quote{margin:var(--sp-6) 0;padding:4px 0 4px clamp(20px,3vw,28px);border-left:3px solid var(--c-orange)}
+.post-quote p{font-size:var(--fs-lead);font-weight:700;line-height:1.5;color:var(--c-navy)}
+.post-faq{margin-top:var(--sp-7)}
+.prose .post-faq h2{margin-top:0}
+.post-author{display:grid;grid-template-columns:72px 1fr;gap:var(--sp-4);margin-top:var(--sp-7);padding:var(--sp-5);border:1px solid var(--c-line);border-radius:var(--r-lg);background:var(--c-white)}
+.post-author img{width:72px;height:72px;border-radius:50%;object-fit:cover;object-position:center 15%}
+.post-author p{font-size:var(--fs-small)}
+.prose .post-author p + p{margin-top:var(--sp-2)}
+.post-author__name{font-weight:800;font-size:1.0625rem!important}
+.prose .post-author__name a{color:var(--c-navy);text-decoration:none}
+.post-author__role{color:var(--c-orange-ink);font-weight:600}
+.prose .post-author .link-arrow{color:var(--c-navy)}
+.post-cta{margin-top:var(--sp-6);padding:clamp(20px,3vw,28px);border-radius:var(--r-lg);background:var(--c-navy);color:var(--c-on-dark-muted)}
+.post-cta__t{font-weight:800;font-size:1.125rem;color:var(--c-on-dark)!important}
+.prose .post-cta p{color:var(--c-on-dark-muted)}
+.post-cta .btn{margin-top:var(--sp-4)}
+.prose .post-cta .btn{color:var(--c-navy)}
+
 /* =====================================================================================
    NÂNG CẤP GIAO DIỆN 17/12/2026 (CEO góp ý: tiêu đề to, thiếu hiệu ứng, thiếu hình ảnh)
    - Thang chữ gọn lại; hero hai cột có ảnh; ảnh cho 4 lĩnh vực và đầu các trang con

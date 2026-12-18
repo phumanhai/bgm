@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom" xmlns:dc="http://purl.org/dc/elements/1.1/">
+<channel>
+  <title>Góc quản trị – BGM</title>
+  <link>https://bgm.com.vn/goc-quan-tri/</link>
+  <atom:link href="https://bgm.com.vn/goc-quan-tri/rss.xml" rel="self" type="application/rss+xml"/>
+  <description>Bài viết về quản trị nhân sự, lương 3P và KPI, đào tạo lãnh đạo, AI cho doanh nghiệp và tái cấu trúc tổ chức.</description>
+  <language>vi</language>
+</channel>
+</rss>
