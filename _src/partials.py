@@ -18,7 +18,7 @@ SHOW_NEWS = False
 # Góc quản trị (blog): bài viết đặt ở _src/goc-quan-tri/*.md, hướng dẫn ở _src/goc-quan-tri/HUONG-DAN.md.
 SHOW_BLOG = True
 # Địa chỉ Web App của Google Apps Script (google-apps-script-bgm-leads.gs). Để trống = nút gửi mở email soạn sẵn.
-FORM_ENDPOINT = ""
+FORM_ENDPOINT = "https://script.google.com/macros/s/AKfycbwYrL4wMA1SpMCtmHU4a7hspbnn-8Lar-ONPA84QPIS1WJ_D9LM1r8n2u1DxdQwvr6MbA/exec"
 # Mã đo lường GA4 (dạng G-XXXXXXX). Để trống = không gắn Google Analytics.
 GA_ID = ""
 

@@ -31,6 +31,10 @@ function clean_(v, max) {
   return v.slice(0, max || 200);
 }
 
+function asText_(v) {                         // giữ số 0 đầu của số điện thoại
+  return (v && v.charAt(0) !== "'") ? "'" + v : v;
+}
+
 function json_(obj) {
   return ContentService.createTextOutput(JSON.stringify(obj)).setMimeType(ContentService.MimeType.JSON);
 }
@@ -63,7 +67,7 @@ function doPost(e) {
     var sheet = ss.getSheetByName(SHEET_NAME) || ss.insertSheet(SHEET_NAME);
     if (sheet.getLastRow() === 0) { sheet.getRange(1, 1, 1, HEADERS.length).setValues([HEADERS]); sheet.setFrozenRows(1); }
     var row = [
-      new Date(), name, clean_(data.role, 100), clean_(data.company, 150), clean_(data.size, 40), phone, email,
+      new Date(), name, clean_(data.role, 100), clean_(data.company, 150), clean_(data.size, 40), asText_(phone), email,
       clean_(data.mang_label, 60), clean_(data.message, 1500), clean_(data.kind, 20), clean_(data.position, 120),
       clean_(data.level, 40), clean_(data.place, 120), clean_(data.when, 120), data.confidential === 'co' ? 'Có' : '',
       clean_(data.page, 120), 'Có', clean_(data.utm_source, 100), clean_(data.utm_medium, 100), clean_(data.utm_campaign, 100),
