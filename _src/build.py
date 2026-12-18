@@ -20,10 +20,12 @@ def pic_img(name, alt, w, h, sizes, lazy=True, prio=False, extra=""):
 
 # Ảnh đầu trang con (ảnh minh họa) theo nhãn lĩnh vực
 HERO_IMG = {"Tư vấn quản trị": "tu-van-quan-tri", "Đào tạo quản lý, lãnh đạo và AI": "dao-tao", "Tuyển dụng nhân sự cấp cao": "tuyen-dung-cap-cao",
-            "Giải pháp AI": "giai-phap-ai", "Giới thiệu": "doi-ngu", "BGM-OS": "bgm-os"}
-HERO_TOP = {"tu-van-quan-tri", "tu-van-ke-hoach", "tu-van-chi-so", "ai-trao-doi"}  # ảnh có đầu người sát mép trên: canh theo mép trên để không cắt đầu
+            "Giải pháp AI": "giai-phap-ai", "Giới thiệu": "gioi-thieu-doi-ngu", "BGM-OS": "bgm-os"}
+HERO_TOP = {"tu-van-quan-tri", "tu-van-ke-hoach", "tu-van-chi-so", "ai-trao-doi", "gioi-thieu-doi-ngu", "co-cau-to-chuc", "khung-nang-luc-hop", "quy-trinh-nha-may", "tuyen-dung-trao-doi", "tuyen-dung-bat-tay"}  # ảnh có đầu người sát mép trên: canh theo mép trên để không cắt đầu
 # Ảnh đầu trang riêng cho một số trang con (ảnh CEO cung cấp 18/12/2026), để không lặp ảnh của trang mẹ
-SUB_HERO = {"chien-luoc-ke-hoach-nam": "tu-van-ke-hoach", "bsc-kpi-okr": "tu-van-chi-so", "dashboard-kho-tri-thuc": "ai-trao-doi"}
+SUB_HERO = {"chien-luoc-ke-hoach-nam": "tu-van-ke-hoach", "bsc-kpi-okr": "tu-van-chi-so", "dashboard-kho-tri-thuc": "ai-trao-doi",
+            "co-cau-to-chuc-phan-quyen": "co-cau-to-chuc", "khung-nang-luc": "khung-nang-luc-hop", "quy-trinh-van-hanh": "quy-trinh-nha-may",
+            "quan-ly-cap-trung": "tuyen-dung-trao-doi", "quan-ly-cap-cao": "tuyen-dung-bat-tay"}
 def hero_bg(key, img=None):
     n = img or HERO_IMG.get(key)
     cls = "page-hero__bg page-hero__bg--top" if n in HERO_TOP else "page-hero__bg"
