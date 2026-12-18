@@ -28,7 +28,7 @@ expertise = ["Tư vấn chiến lược, mô hình tổ chức và tái cấu tr
              "Thiết kế hệ thống quản trị hiệu suất: BSC/KPI, OKR, lương 3P.",
              "Kiến trúc giải pháp AI cho doanh nghiệp: AI Agent, AI Automation.",
              "Ứng dụng AI vào quản trị con người và vận hành.",
-             "Chuyển đổi số và quản trị thay đổi: ERP, Sale, CRM, HRM.",
+             "Chuyển đổi số và quản trị thay đổi: ERP, CRM, HRM.",
              "Đào tạo năng lực điều hành và AI cho CEO, nhà quản lý."]
 education = ["Thạc sỹ Quản trị kinh doanh.",
              "Cử nhân Luật Kinh tế.",

@@ -20,7 +20,7 @@ AUTHOR = {"name": "Ngô Phú Mạnh", "role": "Chuyên gia Tư vấn Quản tr�
           "bio": "Chuyên gia sáng lập BGM, 20 năm kinh nghiệm trong quản trị nhân sự, đào tạo và phát triển tổ chức, trong đó 18 năm ở các vị trí quản lý tại doanh nghiệp, tập đoàn đa ngành."}
 PERSON_LD = {"@type": "Person", "@id": SITE + "/#ngo-phu-manh", "name": AUTHOR["name"], "jobTitle": "Chuyên gia Tư vấn Quản trị, AI Architect",
              "url": SITE + GT_PAGE + "#chuyen-gia", "image": SITE + PHOTO, "sameAs": ["https://ngophumanh.com"], "worksFor": {"@id": SITE + "/#org"},
-             "knowsAbout": ["Tư vấn chiến lược, mô hình tổ chức và tái cấu trúc doanh nghiệp", "Thiết kế hệ thống quản trị hiệu suất: BSC/KPI, OKR, lương 3P", "Kiến trúc giải pháp AI cho doanh nghiệp: AI Agent, AI Automation", "Ứng dụng AI vào quản trị con người và vận hành", "Chuyển đổi số và quản trị thay đổi: ERP, Sale, CRM, HRM", "Đào tạo năng lực điều hành và AI cho CEO, nhà quản lý"]}
+             "knowsAbout": ["Tư vấn chiến lược, mô hình tổ chức và tái cấu trúc doanh nghiệp", "Thiết kế hệ thống quản trị hiệu suất: BSC/KPI, OKR, lương 3P", "Kiến trúc giải pháp AI cho doanh nghiệp: AI Agent, AI Automation", "Ứng dụng AI vào quản trị con người và vận hành", "Chuyển đổi số và quản trị thay đổi: ERP, CRM, HRM", "Đào tạo năng lực điều hành và AI cho CEO, nhà quản lý"]}
 
 def slugify(t):
     t = _ud.normalize("NFD", t.replace("đ", "d").replace("Đ", "D"))
