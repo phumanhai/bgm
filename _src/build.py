@@ -336,7 +336,7 @@ home_body = f'''
       <p class="eyebrow">Chuyên gia sáng lập</p>
       <div class="founder-id"><div class="founder-id__img"><img src="{PHOTO}" alt="" width="88" height="88" loading="lazy"></div>
         <div><h2 id="cg-title">Ngô~Phú~Mạnh</h2><p class="founder__role">Chuyên gia Tư vấn Quản trị · AI Architect</p></div></div>
-      <p class="lead">BGM được sáng lập bởi Ngô Phú Mạnh, chuyên gia quản trị nhân sự và tổ chức, đồng thời là AI Architect, với 20 năm kinh nghiệm thực chiến. Ông tiếp cận bài toán doanh nghiệp từ góc nhìn của người từng trực tiếp quản lý và điều hành.</p>
+      <p class="lead">BGM được sáng lập bởi Ngô Phú Mạnh, chuyên gia tư vấn quản trị doanh nghiệp, đồng thời là AI Architect, với 20 năm kinh nghiệm thực chiến. Ông tiếp cận bài toán doanh nghiệp từ góc nhìn của người từng trực tiếp quản lý và điều hành.</p>
       {FOUNDER_EXP}
       <p style="margin-top:var(--sp-5)"><a class="link-arrow" href="https://ngophumanh.com" target="_blank" rel="noopener">Xem hồ sơ chuyên gia tại ngophumanh.com {A}<span class="visually-hidden">(mở tab mới)</span></a></p>
     </div>
