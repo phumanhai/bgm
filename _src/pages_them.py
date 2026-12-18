@@ -52,7 +52,7 @@ gt_body = f'''
 
 <section class="section" id="vi-sao" aria-labelledby="vs-title"><div class="container split split--fill">
   <div class="section-head"><div data-reveal><p class="eyebrow">Vì sao BGM ra đời</p><h2 id="vs-title">Khi doanh~nghiệp lớn nhanh hơn bộ~máy</h2></div>
-    <figure class="pic split__img" data-unveil>{pic_img("vi-sao-ra-doi", "", 1600, 1067, "(min-width:64em) 36rem, 100vw")}</figure></div>
+    <figure class="pic split__img split__img--wide" data-unveil>{pic_img("vi-sao-ra-doi", "", 1600, 800, "(min-width:64em) 36rem, 100vw")}</figure></div>
   <div data-reveal style="--i:1">
     <p class="lead">Nhiều doanh nghiệp vừa và nhỏ tăng trưởng nhờ sự nhạy bén và sức làm việc của người chủ. Đến một quy mô nhất định, cách vận hành ấy chạm giới hạn: quyết định tập trung ở một người, phối hợp giữa các phòng ban chưa thông suốt, quản lý giỏi chuyên môn nhưng thiếu công cụ điều hành đội ngũ.</p>
     <p class="lead" style="margin-top:var(--sp-4)">Các mô hình quản trị của tập đoàn lớn có sẵn, nhưng hiếm khi vừa với nguồn lực của doanh nghiệp vừa và nhỏ. Một giải pháp thành công ở tập đoàn chưa chắc phù hợp với doanh nghiệp đang tăng trưởng.</p>
@@ -83,7 +83,7 @@ gt_body = f'''
 
 <section class="section section--white" id="cam-ket" aria-labelledby="ck-title"><div class="container split split--fill">
   <div class="section-head"><div data-reveal><p class="eyebrow">Cam kết cách làm</p><h2 id="ck-title">BGM cam~kết với doanh~nghiệp</h2></div>
-    <figure class="pic split__img" data-unveil>{pic_img("cam-ket", "", 1600, 1067, "(min-width:64em) 36rem, 100vw")}</figure></div>
+    <figure class="pic split__img split__img--square" data-unveil>{pic_img("cam-ket-vuong", "", 1024, 1024, "(min-width:64em) 36rem, 100vw")}</figure></div>
   <ul class="rules">{com_html}</ul>
 </div></section>
 

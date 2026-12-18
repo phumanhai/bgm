@@ -23,7 +23,7 @@ HERO_IMG = {"Tư vấn quản trị": "tu-van-quan-tri", "Đào tạo quản lý
             "Giải pháp AI": "giai-phap-ai", "Giới thiệu": "gioi-thieu-doi-ngu", "BGM-OS": "bgm-os"}
 HERO_TOP = {"tu-van-quan-tri", "tu-van-ke-hoach", "tu-van-chi-so", "ai-trao-doi", "gioi-thieu-doi-ngu", "co-cau-to-chuc", "khung-nang-luc-hop", "quy-trinh-nha-may", "tuyen-dung-trao-doi", "tuyen-dung-bat-tay"}  # ảnh có đầu người sát mép trên: canh theo mép trên để không cắt đầu
 # Ảnh đầu trang riêng cho một số trang con (ảnh CEO cung cấp 18/12/2026), để không lặp ảnh của trang mẹ
-SUB_HERO = {"chien-luoc-ke-hoach-nam": "tu-van-ke-hoach", "bsc-kpi-okr": "tu-van-chi-so", "dashboard-kho-tri-thuc": "ai-trao-doi",
+SUB_HERO = {"chien-luoc-ke-hoach-nam": "tu-van-ke-hoach", "bsc-kpi-okr": "tu-van-chi-so", "dashboard-kho-tri-thuc": "ai-mang-du-lieu",
             "co-cau-to-chuc-phan-quyen": "co-cau-to-chuc", "khung-nang-luc": "khung-nang-luc-hop", "quy-trinh-van-hanh": "quy-trinh-nha-may",
             "quan-ly-cap-trung": "tuyen-dung-trao-doi", "quan-ly-cap-cao": "tuyen-dung-bat-tay"}
 def hero_bg(key, img=None):
@@ -325,7 +325,7 @@ home_body = f'''
 
 <section class="section" id="nguyen-tac" aria-labelledby="nt-title"><div class="container split split--fill">
   <div class="section-head"><div data-reveal><p class="eyebrow">Nguyên tắc làm việc</p><h2 id="nt-title">Những điều BGM giữ trong mọi dự~án</h2></div>
-    <figure class="pic split__img" data-unveil>{pic_img("doi-ngu", "", 1600, 1067, "(min-width:64em) 36rem, 100vw")}</figure></div>
+    <figure class="pic split__img split__img--square" data-unveil>{pic_img("nguyen-tac-vuong", "", 1122, 1122, "(min-width:64em) 36rem, 100vw")}</figure></div>
   <ul class="rules">{pr}</ul>
 </div></section>
 
