@@ -17,6 +17,11 @@ Cách làm: mỗi dự án bắt đầu bằng bước khám sức khỏe doanh 
 
 ## Góc quản trị
 - [Góc quản trị](https://bgm.com.vn/goc-quan-tri/): bài viết của chuyên gia sáng lập về quản trị nhân sự, lương 3P và KPI, đào tạo lãnh đạo, AI cho doanh nghiệp, tái cấu trúc tổ chức.
+- [Khi nào cần tái cấu trúc tổ chức và làm sao cho an toàn?](https://bgm.com.vn/goc-quan-tri/tai-cau-truc-to-chuc-khi-nao-va-lam-the-nao/): Tái cấu trúc không phải là vẽ lại sơ đồ. Bài viết giúp nhận ra lúc cần thay đổi cơ cấu, phân biệt điều chỉnh nhỏ với tái cấu trúc, và lộ trình năm bước để thay đổi mà không làm xáo trộn vận hành.
+- [Ứng dụng AI trong quản trị nhân sự cho SME: bắt đầu từ đâu?](https://bgm.com.vn/goc-quan-tri/ung-dung-ai-trong-quan-tri-nhan-su/): AI có thể giúp bộ phận nhân sự tuyển dụng nhanh hơn, trả lời nhân viên kịp hơn và có báo cáo tốt hơn. Bài viết chỉ ra việc nên làm trước, việc nên để sau và những rủi ro cần kiểm soát.
+- [Phát triển quản lý cấp trung: vì sao đào tạo xong vẫn không đổi?](https://bgm.com.vn/goc-quan-tri/phat-trien-quan-ly-cap-trung/): Nhiều doanh nghiệp gửi quản lý đi học kỹ năng nhưng cách quản lý hằng ngày gần như giữ nguyên. Bài viết chỉ ra nguyên nhân và cách thiết kế chương trình để thay đổi thật.
+- [Lương 3P cho doanh nghiệp vừa và nhỏ: bắt đầu từ đâu?](https://bgm.com.vn/goc-quan-tri/luong-3p-cho-doanh-nghiep-vua-va-nho/): Lương 3P trả lương theo vị trí, năng lực và kết quả. Bài viết giải thích từng phần, dấu hiệu nên áp dụng, năm bước triển khai vừa sức và những lỗi hay gặp.
+- [Khi nào doanh nghiệp cần chuẩn hóa hệ thống nhân sự?](https://bgm.com.vn/goc-quan-tri/dau-hieu-can-chuan-hoa-he-thong-nhan-su/): Bảy dấu hiệu cho thấy cách quản lý con người theo kiểu "người quen, việc quen" đã không còn đủ, và thứ tự chuẩn hóa vừa sức cho doanh nghiệp vừa và nhỏ.
 
 ## Về BGM
 - [Giới thiệu](https://bgm.com.vn/gioi-thieu/): tầm nhìn, giá trị cốt lõi và chuyên gia sáng lập Ngô Phú Mạnh (https://ngophumanh.com).

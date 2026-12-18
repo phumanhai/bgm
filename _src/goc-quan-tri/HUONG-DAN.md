@@ -4,12 +4,12 @@ Mỗi bài viết là **một file `.md`** trong thư mục `_src/goc-quan-tri/`
 
 ## Các bước
 
-1. Sao chép file bài mẫu `luong-3p-cho-doanh-nghiep-vua-va-nho.md`, đổi tên theo nội dung, viết không dấu, nối bằng gạch ngang. Tên file là đường dẫn của bài, ví dụ `ke-hoach-kinh-doanh-nam.md` thành `bgm.com.vn/goc-quan-tri/ke-hoach-kinh-doanh-nam/`.
+1. Sao chép một bài có sẵn, ví dụ `luong-3p-cho-doanh-nghiep-vua-va-nho.md`, đổi tên theo nội dung, viết không dấu, nối bằng gạch ngang. Tên file là đường dẫn của bài, ví dụ `ke-hoach-kinh-doanh-nam.md` thành `bgm.com.vn/goc-quan-tri/ke-hoach-kinh-doanh-nam/`.
 2. Sửa phần khai báo ở đầu file (giữa hai dòng `---`) và viết nội dung.
 3. Chạy `python _src/build.py` ở thư mục repo, xem thử bằng `python -m http.server 8080`.
 4. Commit và push lên `main`. GitHub Pages cập nhật sau khoảng 1 phút.
 
-Khi đã có bài thật đầu tiên: **xóa file bài mẫu** rồi build lại. Web tự gỡ trang của bài đã xóa.
+Xóa một bài: xóa file `.md` rồi build lại. Web tự gỡ trang của bài đã xóa.
 
 ## Phần khai báo đầu bài
 

@@ -6,5 +6,50 @@
   <atom:link href="https://bgm.com.vn/goc-quan-tri/rss.xml" rel="self" type="application/rss+xml"/>
   <description>Bài viết về quản trị nhân sự, lương 3P và KPI, đào tạo lãnh đạo, AI cho doanh nghiệp và tái cấu trúc tổ chức.</description>
   <language>vi</language>
+  <item>
+    <title>Khi nào cần tái cấu trúc tổ chức và làm sao cho an toàn?</title>
+    <link>https://bgm.com.vn/goc-quan-tri/tai-cau-truc-to-chuc-khi-nao-va-lam-the-nao/</link>
+    <guid isPermaLink="true">https://bgm.com.vn/goc-quan-tri/tai-cau-truc-to-chuc-khi-nao-va-lam-the-nao/</guid>
+    <pubDate>Fri, 18 Dec 2026 08:00:00 +0700</pubDate>
+    <category>Tái cấu trúc tổ chức</category>
+    <dc:creator>Ngô Phú Mạnh</dc:creator>
+    <description>Tái cấu trúc không phải là vẽ lại sơ đồ. Bài viết giúp nhận ra lúc cần thay đổi cơ cấu, phân biệt điều chỉnh nhỏ với tái cấu trúc, và lộ trình năm bước để thay đổi mà không làm xáo trộn vận hành.</description>
+  </item>
+  <item>
+    <title>Ứng dụng AI trong quản trị nhân sự cho SME: bắt đầu từ đâu?</title>
+    <link>https://bgm.com.vn/goc-quan-tri/ung-dung-ai-trong-quan-tri-nhan-su/</link>
+    <guid isPermaLink="true">https://bgm.com.vn/goc-quan-tri/ung-dung-ai-trong-quan-tri-nhan-su/</guid>
+    <pubDate>Thu, 17 Dec 2026 08:00:00 +0700</pubDate>
+    <category>AI cho doanh nghiệp</category>
+    <dc:creator>Ngô Phú Mạnh</dc:creator>
+    <description>AI có thể giúp bộ phận nhân sự tuyển dụng nhanh hơn, trả lời nhân viên kịp hơn và có báo cáo tốt hơn. Bài viết chỉ ra việc nên làm trước, việc nên để sau và những rủi ro cần kiểm soát.</description>
+  </item>
+  <item>
+    <title>Phát triển quản lý cấp trung: vì sao đào tạo xong vẫn không đổi?</title>
+    <link>https://bgm.com.vn/goc-quan-tri/phat-trien-quan-ly-cap-trung/</link>
+    <guid isPermaLink="true">https://bgm.com.vn/goc-quan-tri/phat-trien-quan-ly-cap-trung/</guid>
+    <pubDate>Wed, 16 Dec 2026 08:00:00 +0700</pubDate>
+    <category>Đào tạo lãnh đạo</category>
+    <dc:creator>Ngô Phú Mạnh</dc:creator>
+    <description>Nhiều doanh nghiệp gửi quản lý đi học kỹ năng nhưng cách quản lý hằng ngày gần như giữ nguyên. Bài viết chỉ ra nguyên nhân và cách thiết kế chương trình để thay đổi thật.</description>
+  </item>
+  <item>
+    <title>Lương 3P cho doanh nghiệp vừa và nhỏ: bắt đầu từ đâu?</title>
+    <link>https://bgm.com.vn/goc-quan-tri/luong-3p-cho-doanh-nghiep-vua-va-nho/</link>
+    <guid isPermaLink="true">https://bgm.com.vn/goc-quan-tri/luong-3p-cho-doanh-nghiep-vua-va-nho/</guid>
+    <pubDate>Tue, 15 Dec 2026 08:00:00 +0700</pubDate>
+    <category>Lương 3P &amp; KPI</category>
+    <dc:creator>Ngô Phú Mạnh</dc:creator>
+    <description>Lương 3P trả lương theo vị trí, năng lực và kết quả. Bài viết giải thích từng phần, dấu hiệu nên áp dụng, năm bước triển khai vừa sức và những lỗi hay gặp.</description>
+  </item>
+  <item>
+    <title>Khi nào doanh nghiệp cần chuẩn hóa hệ thống nhân sự?</title>
+    <link>https://bgm.com.vn/goc-quan-tri/dau-hieu-can-chuan-hoa-he-thong-nhan-su/</link>
+    <guid isPermaLink="true">https://bgm.com.vn/goc-quan-tri/dau-hieu-can-chuan-hoa-he-thong-nhan-su/</guid>
+    <pubDate>Mon, 14 Dec 2026 08:00:00 +0700</pubDate>
+    <category>Quản trị nhân sự</category>
+    <dc:creator>Ngô Phú Mạnh</dc:creator>
+    <description>Bảy dấu hiệu cho thấy cách quản lý con người theo kiểu &quot;người quen, việc quen&quot; đã không còn đủ, và thứ tự chuẩn hóa vừa sức cho doanh nghiệp vừa và nhỏ.</description>
+  </item>
 </channel>
 </rss>
