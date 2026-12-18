@@ -1072,13 +1072,13 @@ a:hover .pic img,.pic:hover img,.field-row:hover .pic img{transform:scale(1.05)}
 @media (min-width:48em){.exp dl div{grid-template-columns:170px 1fr}}
 
 /* ===== Menu thả xuống (máy tính) và menu con (điện thoại) ===== */
-.nav li.has-sub{position:relative;display:flex;align-items:center}
-.nav .has-sub>a{padding-right:2px}
-.nav .has-sub>a::after{right:2px}
+.nav li.has-sub{position:relative}
+.nav .has-sub>a{padding-right:calc(var(--nav-x,10px) + 8px)}
+.nav .has-sub>a::after{right:calc(var(--nav-x,10px) + 8px)}
 .nav a.is-active{font-weight:700}
 .nav a.is-active::after{transform:scaleX(1)}
-.nav__toggle{display:inline-flex;align-items:center;justify-content:center;width:22px;min-height:44px;margin-right:calc(var(--nav-x,10px) - 4px);padding:0;border:0;border-radius:6px;background:none;color:var(--c-navy);cursor:pointer}
-.nav__toggle svg{width:15px;height:15px;transition:transform var(--dur-1) var(--ease-out)}
+.nav__toggle{position:absolute;top:50%;right:0;transform:translateY(-50%);display:inline-flex;align-items:center;justify-content:center;width:calc(var(--nav-x,10px) + 12px);height:44px;padding:0;border:0;border-radius:6px;background:none;color:var(--c-navy);cursor:pointer}
+.nav__toggle svg{width:14px;height:14px;transition:transform var(--dur-1) var(--ease-out)}
 .nav__toggle[aria-expanded="true"] svg{transform:rotate(180deg)}
 .nav__toggle:focus-visible{outline:2px solid var(--c-orange);outline-offset:1px}
 .nav__sub{display:none;position:absolute;top:100%;left:0;padding-top:10px;z-index:5}
