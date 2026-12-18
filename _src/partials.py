@@ -91,9 +91,31 @@ FIELDS_ALL = [
 FIELDS = [f for f in FIELDS_ALL if f[0] != "td" or SHOW_RECRUIT]
 OS_PAGE, GT_PAGE, TT_PAGE, CS_PAGE, THANKS = "/phuong-phap-bgm-os/", "/gioi-thieu/", "/tin-tuc/", "/chinh-sach-bao-mat/", "/cam-on/"
 BLOG_PAGE = "/goc-quan-tri/"; BLOG_NAME = "Góc quản trị"
+LH_PAGE, FAQ_PAGE, TN_PAGE = "/lien-he/", "/cau-hoi-thuong-gap/", "/tai-nguyen/"
+# Trang con theo gói dịch vụ: lấy đúng các nhóm việc/chương trình đã liệt kê ở 4 trang lĩnh vực (không thêm gói mới).
+# (đuôi đường dẫn, tên trên menu, một câu mô tả cho thẻ ở trang tổng quan)
+SUBNAV = {
+ "tvqt": [("chien-luoc-ke-hoach-nam", "Chiến lược và kế hoạch năm (AOP)", "Đưa định hướng của chủ doanh nghiệp thành mục tiêu, kế hoạch hành động và ngân sách cho cả năm."),
+          ("bsc-kpi-okr", "Hệ thống mục tiêu BSC/KPI, OKR", "Phân bổ mục tiêu từ cấp doanh nghiệp xuống từng đơn vị, có chỉ số đo và nhịp theo dõi."),
+          ("co-cau-to-chuc-phan-quyen", "Cơ cấu tổ chức và phân quyền", "Thiết kế mới hoặc tái cấu trúc bộ máy, chức năng nhiệm vụ, ma trận RACI và phân cấp phê duyệt."),
+          ("luong-3p", "Lương 3P và đánh giá hiệu suất", "Trả lương theo vị trí, năng lực và kết quả, gắn với đánh giá hiệu suất cá nhân."),
+          ("khung-nang-luc", "Khung năng lực, nhân tài và kế nhiệm", "Xác định năng lực cho từng vị trí, nhận diện nhân tài và chuẩn bị người kế nhiệm."),
+          ("quy-trinh-van-hanh", "Quy trình và hiệu quả vận hành", "Chuẩn hóa quy trình, điểm bàn giao giữa các bộ phận và chỉ số vận hành.")],
+ "dt":   [("quan-ly", "Đào tạo quản lý", "Giao việc, dẫn dắt đội ngũ, quản trị hiệu suất và xây hệ thống nhân sự."),
+          ("lanh-dao", "Đào tạo lãnh đạo", "Quản trị điều hành, phân quyền và xây dựng đội ngũ kế cận cho CEO, Ban điều hành."),
+          ("ung-dung-ai", "Đào tạo ứng dụng AI", "Năm chương trình AI theo vai trò: CEO, quản lý, nhân sự, marketing, sales.")],
+ "td":   [("quan-ly-cap-trung", "Tuyển quản lý cấp trung", "Trưởng, phó phòng, quản lý bộ phận cho đơn vị đang mở rộng hoặc cần thay người."),
+          ("quan-ly-cap-cao", "Tuyển quản lý cấp cao và Ban điều hành", "Giám đốc khối, giám đốc chức năng, giám đốc chi nhánh và vị trí trong Ban giám đốc.")],
+ "ai":   [("audit-lo-trinh-ai", "AI Business Audit và lộ trình", "Đánh giá mức sẵn sàng, chọn bài toán ưu tiên và lập lộ trình ứng dụng AI."),
+          ("ai-agent-tu-dong-hoa", "AI Agent và tự động hóa", "Thiết kế AI Agent theo chức năng, tự động hóa việc lặp lại và kết nối với phần mềm đang dùng."),
+          ("dashboard-kho-tri-thuc", "Dashboard và kho tri thức", "Dashboard quản trị từ dữ liệu sẵn có và kho tri thức nội bộ có phân quyền.")],
+}
+if not SHOW_RECRUIT: SUBNAV.pop("td")
+FIELD_HREF = {k: h for k, _, _, h in FIELDS_ALL}
+def sub_href(k, slug): return FIELD_HREF[k] + slug + "/"
 NAV_LABEL = {"td": 'Tuyển dụng<span class="visually-hidden"> cấp cao</span>'}
 NAV = [("Giới thiệu", GT_PAGE, "gt"), ("BGM-OS", OS_PAGE, "os")] + [(NAV_LABEL.get(k, short), href, k) for k, _, short, href in FIELDS] + \
-      ([("Tin tức", TT_PAGE, "tt")] if SHOW_NEWS else []) + ([(BLOG_NAME, BLOG_PAGE, "gqt")] if SHOW_BLOG else []) + [("Liên hệ", "#dang-ky", "lh")]
+      ([("Tin tức", TT_PAGE, "tt")] if SHOW_NEWS else []) + ([(BLOG_NAME, BLOG_PAGE, "gqt")] if SHOW_BLOG else []) + [("Liên hệ", "/lien-he/", "lh")]
 
 BRAND = "/assets/brand/"
 def brand(home="/", dark=False):
@@ -102,12 +124,32 @@ def brand(home="/", dark=False):
            'width="169" height="48" alt="BGM — Management &amp; AI Consulting">').format(b=BRAND, f=f)
     return '<a class="brand" href="%s" aria-label="BGM — Trang chủ">%s</a>' % (home, img)
 
-def header(current="", cta=("Đăng ký tư vấn", "#dang-ky")):
-    cur = lambda k: ' aria-current="page"' if k == current else ""
-    items = "".join('<li><a href="%s"%s>%s</a></li>' % (h, cur(k), t) for t, h, k in NAV)
+def header(current="", cta=("Đăng ký tư vấn", "#dang-ky"), path=""):
+    def cur(k, h):
+        if k != current: return ""
+        return ' aria-current="page"' if (not path or path == h) else ' class="is-active"'
+    chev = svg('<path d="m6 9 6 6 6-6"/>')
     sm = I["arrow"].replace('<svg', '<svg width="20" height="20"')
-    mitems = "".join('<li><a href="%s"%s><span class="mm__t">%s</span>%s</a></li>' % (
-        h, cur(k), t, '<span class="mm__here">Đang xem</span>' if k == current else sm) for t, h, k in NAV)
+    items = mitems = ""
+    for t, h, k in NAV:
+        subs = SUBNAV.get(k)
+        name = re.sub(r"<[^>]+>", "", t.replace('<span class="visually-hidden">', " ")).strip()
+        if not subs:
+            items += '<li><a href="%s"%s>%s</a></li>' % (h, cur(k, h), t)
+            mitems += '<li><a href="%s"%s><span class="mm__t">%s</span>%s</a></li>' % (
+                h, cur(k, h), t, '<span class="mm__here">Đang xem</span>' if k == current and (not path or path == h) else sm)
+            continue
+        ac = lambda u: ' aria-current="page"' if u == path else ""
+        links = '<li><a href="%s"%s><b>Tổng quan %s</b></a></li>' % (h, ac(h), name) + "".join(
+            '<li><a href="%s"%s>%s</a></li>' % (sub_href(k, sl), ac(sub_href(k, sl)), lb) for sl, lb, _ in subs)
+        items += ('<li class="has-sub"><a href="%s"%s>%s</a><button class="nav__toggle" type="button" aria-expanded="false" aria-controls="nav-sub-%s">'
+                  '%s<span class="visually-hidden">Danh mục %s</span></button><div class="nav__sub" id="nav-sub-%s"><ul>%s</ul></div></li>') % (
+                  h, cur(k, h), t, k, chev, name, k, links)
+        opened = k == current
+        mitems += ('<li class="mm__parent"><div class="mm__row"><a href="%s"%s><span class="mm__t">%s</span></a>'
+                   '<button class="mm__toggle" type="button" aria-expanded="%s" aria-controls="mm-sub-%s">%s<span class="visually-hidden">Danh mục %s</span></button></div>'
+                   '<ul class="mm__sub" id="mm-sub-%s"%s>%s</ul></li>') % (
+                   h, cur(k, h), t, "true" if opened else "false", k, chev, name, k, "" if opened else " hidden", links)
     return f'''<a class="skip-link" href="#noi-dung">Bỏ qua tới nội dung</a>
 <aside class="topbar on-dark" aria-label="Liên hệ nhanh"><div class="container">
   <ul>
@@ -154,7 +196,7 @@ def _field(fid, name, label, req=False, typ="text", ac="", full=False, err="", e
 
 def consult(preselect="tvqt", heading="Trao~đổi về bài~toán của doanh~nghiệp",
             sub="Anh/chị mô tả ngắn vấn đề doanh nghiệp đang gặp. BGM sẽ liên hệ để trao đổi và đề xuất hướng giải quyết phù hợp với nguồn lực.", variant="consult",
-            btn=None, eyebrow=None):
+            btn=None, eyebrow=None, docs=None):
     consent = f'''<div class="field full"><label class="consent"><input type="checkbox" name="consent" value="co" required aria-describedby="e-consent"><span>Tôi đồng ý để BGM dùng thông tin trên để liên hệ, theo <a href="{CS_PAGE}">Chính sách bảo mật</a>. <span class="req" aria-hidden="true">*</span></span></label><p class="field__error" id="e-consent">{ERR}Vui lòng tích ô đồng ý để gửi.</p></div>'''
     name = _field("name", "name", "Họ và tên", True, ac="name", err="Vui lòng nhập họ tên.")
     phone = _field("phone", "phone", "Số điện thoại / Zalo", True, "tel", "tel", err="Số điện thoại gồm 10 chữ số, ví dụ 0912 345 678.", extra=' inputmode="tel"')
@@ -170,6 +212,15 @@ def consult(preselect="tvqt", heading="Trao~đổi về bài~toán của doanh~n
                  '<div class="field full"><label for="f-msg">Mô tả ngắn <span class="hint">(không bắt buộc)</span></label><textarea id="f-msg" name="message" maxlength="1500" placeholder="Ví dụ: quy mô phòng, người báo cáo trực tiếp, lý do tuyển"></textarea></div>' + \
                  '<div class="field full"><label class="consent"><input type="checkbox" name="confidential" value="co"><span>Đây là vị trí tuyển kín.</span></label></div>'
         sideline = "Thông tin vị trí tuyển dụng được bảo mật, kể cả vị trí tuyển kín."
+    elif variant == "resource":
+        title, btn = "Thông tin nhận tài liệu", btn or "Nhận tài liệu"
+        opts = "".join('<option value="%s" data-url="%s">%s</option>' % (k, u, n) for k, n, u in (docs or []))
+        sizes = "".join('<option>%s</option>' % x for x in ["Dưới 20 người", "20–100 người", "100–300 người", "Trên 300 người"])
+        fields = f'<div class="field full"><label for="f-doc">Tài liệu cần nhận <span class="req" aria-hidden="true">*</span></label><select id="f-doc" name="tai_lieu" required aria-describedby="e-doc"><option value="">Chọn tài liệu</option>{opts}</select><p class="field__error" id="e-doc">{ERR}Vui lòng chọn tài liệu.</p></div>' + \
+                 name + _field("role", "role", "Chức danh", ac="organization-title") + _field("company", "company", "Công ty", ac="organization") + \
+                 f'<div class="field"><label for="f-size">Quy mô nhân sự <span class="hint">(không bắt buộc)</span></label><select id="f-size" name="size"><option value="">Chọn quy mô</option>{sizes}</select></div>' + \
+                 phone + email
+        sideline = "Tài liệu mở ngay sau khi thông tin được gửi thành công; anh/chị có thể in hoặc lưu thành PDF."
     else:
         title, btn = "Thông tin liên hệ", btn or "Gửi đăng ký"
         opts = [("kham", "Khám sức khỏe doanh nghiệp")] + [(k, short) for k, _, short, _ in FIELDS] + [("khac", "Chưa rõ, cần tư vấn")]
@@ -183,11 +234,11 @@ def consult(preselect="tvqt", heading="Trao~đổi về bài~toán của doanh~n
         sideline = "Khi đăng ký, doanh nghiệp không cần gửi tài liệu nội bộ."
     return f'''<section class="section section--navy on-dark" id="dang-ky" aria-labelledby="dk-title"><div class="container consult">
   <div class="consult__aside" data-reveal>
-    <p class="eyebrow">{eyebrow or ("Gửi yêu cầu tuyển dụng" if variant == "recruit" else "Đăng ký tư vấn")}</p>
+    <p class="eyebrow">{eyebrow or {"recruit": "Gửi yêu cầu tuyển dụng", "resource": "Nhận tài liệu"}.get(variant, "Đăng ký tư vấn")}</p>
     <h2 id="dk-title">{heading}</h2>
     <p class="lead">{sub}</p>
     <ul class="consult__list">
-      <li>{I["check"]}<span>BGM trao đổi để hiểu nhu cầu trước khi đề xuất phạm vi và báo giá.</span></li>
+      <li>{I["check"]}<span>{"BGM có thể liên hệ để hỏi anh/chị cần hỗ trợ gì thêm; anh/chị không có nghĩa vụ sử dụng dịch vụ." if variant == "resource" else "BGM trao đổi để hiểu nhu cầu trước khi đề xuất phạm vi và báo giá."}</span></li>
       <li>{I["check"]}<span>{sideline}</span></li>
       <li>{I["check"]}<span>Thông tin đăng ký được xử lý theo <a href="{CS_PAGE}">Chính sách bảo mật</a>.</span></li>
     </ul>
@@ -254,7 +305,7 @@ def footer():
   <div class="footer-grid">
     <div>{brand(dark=True)}<p>Tư vấn quản trị, đào tạo quản lý – lãnh đạo – AI{", tuyển dụng nhân sự cấp cao" if SHOW_RECRUIT else ""} và giải pháp AI cho doanh nghiệp Việt Nam.</p>{lic}</div>
     <div><h2>Lĩnh vực</h2><ul>{fl}</ul></div>
-    <div><h2>BGM</h2><ul><li><a href="{GT_PAGE}">Giới thiệu</a></li><li><a href="{OS_PAGE}">Phương pháp BGM-OS</a></li>{news}<li><a href="#dang-ky">Liên hệ</a></li><li><a href="{CS_PAGE}">Chính sách bảo mật</a></li></ul></div>
+    <div><h2>BGM</h2><ul><li><a href="{GT_PAGE}">Giới thiệu</a></li><li><a href="{OS_PAGE}">Phương pháp BGM-OS</a></li>{news}<li><a href="{FAQ_PAGE}">Câu hỏi thường gặp</a></li><li><a href="{TN_PAGE}">Tài nguyên</a></li><li><a href="{LH_PAGE}">Liên hệ</a></li><li><a href="{CS_PAGE}">Chính sách bảo mật</a></li></ul></div>
     <div><h2>Liên hệ</h2><ul class="footer-contact"><li><span class="footer-contact__k">Hotline:</span><a href="tel:{TEL}">{PHONE}</a></li><li><span class="footer-contact__k">Zalo:</span><a href="{ZALO}" target="_blank" rel="noopener">{PHONE}</a></li><li><span class="footer-contact__k">Email:</span><a href="mailto:{EMAIL}">{EMAIL}</a></li><li><span class="footer-contact__k">Địa chỉ:</span><span class="footer-contact__v">{ADDRESS}</span></li></ul></div>
   </div>
   <p class="footer-company">{LEGAL_NAME}</p>
@@ -276,7 +327,7 @@ def csp():
         connect += ["https://*.google-analytics.com", "https://*.analytics.google.com", "https://www.googletagmanager.com"]
         img += ["https://*.google-analytics.com", "https://www.googletagmanager.com"]
     return ("default-src 'self'; script-src %s; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; "
-            "font-src https://fonts.gstatic.com; img-src %s; connect-src %s; base-uri 'self'; form-action 'self'; "
+            "font-src https://fonts.gstatic.com; img-src %s; connect-src %s; frame-src https://www.google.com; base-uri 'self'; form-action 'self'; "
             "object-src 'none'; upgrade-insecure-requests") % (" ".join(script), " ".join(img), " ".join(connect))
 
 ORG_LD = {

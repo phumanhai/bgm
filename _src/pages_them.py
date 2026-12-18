@@ -252,7 +252,9 @@ open(os.path.join(OUT, "robots.txt"), "w", encoding="utf-8", newline="\n").write
 # llms.txt: mô tả ngắn cho trợ lý AI, chỉ dùng thông tin đã có trên web (không thêm tuyên bố mới)
 import html as _h
 def _md(s): return _h.unescape(re.sub(r"<[^>]+>", "", s)).replace("~", " ")
-svc_lines = "".join(f"- [{name}]({SITE}{href}): {_md(PAGE_META[href][1])}\n" for _, name, _, href in FIELDS)
+svc_lines = "".join(f"- [{name}]({SITE}{href}): {_md(PAGE_META[href][1])}\n" + "".join(
+    f"  - [{lb}]({SITE}{sub_href(k, sl)}): {_md(PAGE_META[sub_href(k, sl)][1])}\n" for sl, lb, _ in SUBNAV.get(k, []) if sub_href(k, sl) in PAGE_META)
+    for k, name, _, href in FIELDS)
 llms = f"""# {ORG_NAME} (BGM)
 
 > {_md(PAGE_META["/"][1])}
@@ -274,6 +276,9 @@ Cách làm: mỗi dự án bắt đầu bằng bước khám sức khỏe doanh 
 - Địa chỉ: {ADDRESS}
 - Hotline / Zalo: {PHONE}
 - Email: {EMAIL}
+- [Trang liên hệ]({SITE}{LH_PAGE}): hotline, Zalo, email, bản đồ khu vực và biểu mẫu.
+- [Câu hỏi thường gặp]({SITE}{FAQ_PAGE}): cách làm việc, chi phí, bảo mật thông tin và từng mảng dịch vụ.
+- [Tài nguyên]({SITE}{TN_PAGE}): bảng kiểm, biểu mẫu, công cụ quản trị nhận qua biểu mẫu.
 - Đăng ký tư vấn: {SITE}/#dang-ky
 - Chi phí: báo giá theo nhu cầu và phạm vi; web không công bố bảng giá.
 """

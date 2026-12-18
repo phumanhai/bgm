@@ -66,7 +66,7 @@ def relativize(html, path):
         u = u[1:]
         if u == "" or u.startswith("#"): return (pre or "./") + u
         return pre + u
-    html = re.sub(r'(\s(?:href|src|data-thanks))="([^"]*)"', lambda m: '%s="%s"' % (m.group(1), one(m.group(2))), html)
+    html = re.sub(r'(\s(?:href|src|data-thanks|data-url))="([^"]*)"', lambda m: '%s="%s"' % (m.group(1), one(m.group(2))), html)
     html = re.sub(r'srcset="([^"]*)"', lambda m: 'srcset="%s"' % ", ".join(
         " ".join([one(part.split()[0])] + part.split()[1:]) for part in m.group(1).split(", ")), html)
     return html
@@ -84,18 +84,20 @@ def page(title, desc, body, current="", cta=("Đăng ký tư vấn", "#dang-ky")
     # "~" trong tiêu đề = khoảng trắng không ngắt giữa các âm tiết của MỘT từ tiếng Việt (vd "doanh~nghiệp"),
     # để trình duyệt chỉ xuống dòng giữa các từ. Cụm ngắn nên không gây tràn ngang ở 320px.
     body = bind_small_headings(body.replace("~", "&nbsp;"))
-    html = head(title, desc, path, crumbs, faqs, noindex, CSS_V, JS_V, ld, og_type, og_image, extra_meta) + header(current, cta) + body + footer() + cta_bar(bar, cta[1]) + "\n</body>\n</html>\n"
+    html = head(title, desc, path, crumbs, faqs, noindex, CSS_V, JS_V, ld, og_type, og_image, extra_meta) + header(current, cta, path) + body + footer() + cta_bar(bar, cta[1]) + "\n</body>\n</html>\n"
     html = relativize(tidy(html), path)
     PAGES.append((path, html, sitemap and not noindex)); PAGE_META[path] = (title, desc)
     if lastmod: LASTMOD[path] = lastmod
     return html
 
-def page_hero(field_label, h1, lead, cta_label, toc_items, extra="", eyebrow=None, ghost=None):
+def page_hero(field_label, h1, lead, cta_label, toc_items, extra="", eyebrow=None, ghost=None, parent=None):
+    """parent=(nhãn, đường dẫn) cho trang con: đường dẫn Trang chủ / Lĩnh vực / Gói; ảnh nền lấy theo lĩnh vực."""
     toc = "".join(f'<li><a href="#{a}"><b>{i+1:02d}</b>{t}</a></li>' for i, (a, t) in enumerate(toc_items))
     ghost = ghost or (ZALO, f'{I["chat"]} Nhắn Zalo', ' target="_blank" rel="noopener"')
-    bg = hero_bg(field_label)
+    bg = hero_bg(parent[0] if parent else field_label)
+    mid = f'<li><a href="{parent[1]}">{parent[0]}</a></li>' if parent else ""
     return f'''<section class="page-hero{" page-hero--img" if bg else ""}">{bg}<div class="container">
-  <nav class="breadcrumb" aria-label="Đường dẫn"><ol><li><a href="/">Trang chủ</a></li><li><span aria-current="page">{field_label}</span></li></ol></nav>
+  <nav class="breadcrumb" aria-label="Đường dẫn"><ol><li><a href="/">Trang chủ</a></li>{mid}<li><span aria-current="page">{field_label}</span></li></ol></nav>
   <div class="page-hero__grid">
     <div>
       <p class="eyebrow" data-reveal>{eyebrow or field_label}</p>
@@ -116,6 +118,19 @@ def os_link(codes, text):
   <p><strong>Trong phương pháp BGM-OS:</strong> {text}</p>
   <a class="link-arrow" href="{OS_PAGE}">Tìm hiểu BGM-OS {A}</a>
 </aside>'''
+
+def pkg_section(k, h2, lead):
+    """Khối "Các gói dịch vụ" ở trang lĩnh vực: thẻ dẫn vào từng trang con (SUBNAV trong partials.py)."""
+    subs = SUBNAV.get(k, [])
+    cards = "".join(f'<a class="pkg" href="{sub_href(k, sl)}" data-reveal style="--i:{i % 3}"><span class="pkg__no">{i+1:02d}</span><h3>{lb}</h3><p>{d}</p><span class="link-arrow">Xem chi tiết {A}</span></a>' for i, (sl, lb, d) in enumerate(subs))
+    return f'''<section class="section" id="goi-dich-vu" aria-labelledby="goi-title"><div class="container">
+  <div class="section-head" data-reveal><p class="eyebrow">Các gói dịch vụ</p><h2 id="goi-title">{h2}</h2><p class="lead">{lead}</p></div>
+  <div class="pkgs{" pkgs--3" if len(subs) % 3 == 0 else ""}">{cards}</div>
+</div></section>'''
+
+def sub_links(k, slugs):
+    names = {sl: lb for sl, lb, _ in SUBNAV.get(k, [])}
+    return "".join(f'<a class="link-arrow" href="{sub_href(k, sl)}">{names[sl]} {A}</a>' for sl in slugs if sl in names)
 
 def founder_exp(title=True, intro="18 năm ở các vị trí quản lý tại doanh nghiệp, tập đoàn đa ngành quy mô từ 500 đến 24.000 nhân sự."):
     t = '<div class="exp__title"><h3>Kinh nghiệm của chuyên gia sáng lập</h3></div>' if title else ""
@@ -529,7 +544,8 @@ groups = [
  ("G5", "nhan-luc", "Quản trị nguồn nhân lực và phát triển năng lực tổ chức", ["Hệ thống quản trị nhân sự: chính sách, đánh giá hiệu suất cá nhân, lương 3P và đãi ngộ.", "Khung năng lực cho các vị trí.", "Quản trị nhân tài và kế hoạch kế nhiệm.", "Hệ thống đào tạo theo năng lực: khảo sát nhu cầu, eLearning, đánh giá sau đào tạo."]),
  ("G8", "van-hanh", "Nâng cao hiệu quả vận hành", ["Quy trình, phối hợp liên phòng ban và cơ chế kiểm soát.", "Chuỗi giá trị và các điểm bàn giao giữa bộ phận.", "Chỉ số vận hành và cải tiến liên tục."]),
 ]
-sc = "".join(f'<article class="scope" id="{a}" data-reveal style="--i:{i}"><span class="scope__code">{c}</span><h3>{t}</h3><ul>{li(it)}</ul></article>' for i, (c, a, t, it) in enumerate(groups))
+SCOPE_SUB = {"chien-luoc": ["chien-luoc-ke-hoach-nam", "bsc-kpi-okr"], "to-chuc": ["co-cau-to-chuc-phan-quyen"], "nhan-luc": ["luong-3p", "khung-nang-luc"], "van-hanh": ["quy-trinh-van-hanh"]}
+sc = "".join(f'<article class="scope" id="{a}" data-reveal style="--i:{i}"><span class="scope__code">{c}</span><h3>{t}</h3><ul>{li(it)}</ul><div class="scope__more">{sub_links("tvqt", SCOPE_SUB[a])}</div></article>' for i, (c, a, t, it) in enumerate(groups))
 s4 = [("Trao đổi ban đầu", "BGM lắng nghe mục tiêu kinh doanh, vấn đề đang gặp, mức ảnh hưởng tới kết quả và những cách doanh nghiệp đã thử."),
       ("Khám sức khỏe doanh nghiệp", "Đánh giá hiện trạng theo năm trụ của BGM-OS: thu thập dữ liệu, phỏng vấn các cấp, chấm điểm và tìm nguyên nhân gốc thay vì xử lý triệu chứng."),
       ("Xây dựng phương án", "Đề xuất giải pháp khớp với chiến lược, nguồn lực và năng lực đội ngũ; thống nhất phần làm trước, phần làm sau."),
@@ -552,7 +568,9 @@ tv_body = f'''
 <main id="noi-dung" tabindex="-1">
 {page_hero("Tư vấn quản trị", "Tư~vấn quản~trị bài~bản, vừa~với sức~khỏe doanh~nghiệp",
   "BGM không áp dụng mô hình có sẵn. Mỗi dự án bắt đầu từ việc phân tích mô hình kinh doanh, nguồn lợi nhuận và những yếu tố đang cản trở mục tiêu. Trên cơ sở đó, BGM xác định nội dung cần điều chỉnh: chiến lược, cơ cấu tổ chức, quy trình, phân quyền hay năng lực đội ngũ.",
-  "Gửi yêu cầu tư vấn", [("dau-hieu", "Dấu hiệu cần tư vấn"), ("cach-nhin", "Cách BGM nhìn doanh nghiệp"), ("pham-vi", "Bốn nhóm việc"), ("quy-trinh", "Quy trình"), ("ban-giao", "Sản phẩm bàn giao"), ("hoi-dap", "Câu hỏi thường gặp")])}
+  "Gửi yêu cầu tư vấn", [("goi-dich-vu", "Sáu gói tư vấn"), ("dau-hieu", "Dấu hiệu cần tư vấn"), ("cach-nhin", "Cách BGM nhìn doanh nghiệp"), ("pham-vi", "Bốn nhóm việc"), ("quy-trinh", "Quy trình"), ("ban-giao", "Sản phẩm bàn giao"), ("hoi-dap", "Câu hỏi thường gặp")])}
+
+{pkg_section("tvqt", "Sáu gói tư~vấn quản~trị", "Mỗi gói giải quyết một nhóm vấn đề và có thể làm riêng hoặc nối tiếp nhau. Doanh nghiệp chưa rõ nên bắt đầu từ đâu có thể đăng ký Khám sức khỏe doanh nghiệp.")}
 
 <section class="section section--white" id="dau-hieu" aria-labelledby="dh-title"><div class="container signs">
   <div data-reveal>
@@ -669,8 +687,10 @@ dt_body = f'''
 <main id="noi-dung" tabindex="-1">
 {page_hero("Đào tạo quản lý, lãnh đạo và AI", "Đào~tạo quản~lý, lãnh~đạo và~AI gắn~với thực~tế công~việc",
   "Chương trình của BGM không xuất phát từ giáo trình có sẵn. BGM khảo sát trước để xác định đối tượng học viên, năng lực cần bổ sung và kết quả doanh nghiệp mong đợi sau khóa học. Nội dung được thiết kế theo ngành nghề, công việc và trình độ thực tế của học viên.",
-  "Gửi yêu cầu đào tạo", [("danh-cho-ai", "Dành cho ai"), ("chuong-trinh", "Ba nhóm chương trình"), ("cach-to-chuc", "Hình thức và quy trình"), ("kinh-nghiem", "Kinh nghiệm chuyên gia sáng lập"), ("hoi-dap", "Câu hỏi thường gặp")],
+  "Gửi yêu cầu đào tạo", [("goi-dich-vu", "Ba nhóm đào tạo"), ("danh-cho-ai", "Dành cho ai"), ("chuong-trinh", "Ba nhóm chương trình"), ("cach-to-chuc", "Hình thức và quy trình"), ("kinh-nghiem", "Kinh nghiệm chuyên gia sáng lập"), ("hoi-dap", "Câu hỏi thường gặp")],
   ghost=("#chuong-trinh", "Xem danh mục chương trình", ""))}
+
+{pkg_section("dt", "Ba nhóm chương~trình đào~tạo", "Mỗi nhóm có trang riêng mô tả vấn đề, chương trình, cách tổ chức và câu hỏi thường gặp. Danh mục đầy đủ ở phần Danh mục chương trình bên dưới.")}
 
 <section class="section section--white" id="danh-cho-ai" aria-labelledby="dca-title"><div class="container split">
   <div class="section-head" data-reveal><p class="eyebrow">Dành cho ai</p><h2 id="dca-title">Đội~ngũ dẫn~dắt doanh~nghiệp</h2></div>
@@ -759,7 +779,9 @@ td_body = f'''
 <main id="noi-dung" tabindex="-1">
 {page_hero("Tuyển dụng nhân sự cấp cao", "Tuyển~dụng nhân~sự~cấp~cao cho~doanh~nghiệp",
   "Ở vị trí quản lý, người phù hợp có thể nâng hiệu quả của cả bộ phận; lựa chọn chưa phù hợp khiến doanh nghiệp tốn thời gian và bỏ lỡ cơ hội. BGM tìm kiếm và giới thiệu ứng viên quản lý cấp trung trở lên, phù hợp với chiến lược, mô hình quản trị và văn hóa của doanh nghiệp.",
-  "Gửi yêu cầu tuyển dụng", [("khi-nao", "Khi nào nên dùng"), ("cach-lam", "Cách BGM làm"), ("vi-tri", "Nhóm vị trí"), ("quy-trinh", "Quy trình"), ("hoi-dap", "Câu hỏi thường gặp")])}
+  "Gửi yêu cầu tuyển dụng", [("goi-dich-vu", "Hai nhóm vị trí"), ("khi-nao", "Khi nào nên dùng"), ("cach-lam", "Cách BGM làm"), ("vi-tri", "Nhóm vị trí"), ("quy-trinh", "Quy trình"), ("hoi-dap", "Câu hỏi thường gặp")])}
+
+{pkg_section("td", "Hai nhóm vị~trí BGM tìm~kiếm", "Cách làm giống nhau ở nguyên tắc, khác nhau ở mức độ phân tích vị trí và yêu cầu bảo mật.")}
 
 <section class="section section--white" id="khi-nao" aria-labelledby="kn2-title"><div class="container split">
   <div class="section-head" data-reveal><p class="eyebrow">Khi nào doanh nghiệp nên dùng</p><h2 id="kn2-title">Các trường~hợp nên sử~dụng dịch~vụ</h2></div>
@@ -820,7 +842,8 @@ ai_groups = [
  ("Hệ thống AI cho kinh doanh và quản trị", "Sắp xếp quy trình, tài liệu, chính sách và dữ liệu thành kho tri thức tra cứu được, có phân quyền; dashboard giúp lãnh đạo theo dõi kinh doanh, marketing, bán hàng, tài chính, nhân sự và vận hành từ dữ liệu sẵn có.",
   ["Dashboard, kho tri thức hoặc ứng dụng nghiệp vụ", "MVP, tài liệu hướng dẫn, tiêu chí nghiệm thu"]),
 ]
-aig = "".join(f'<article class="ai-group" data-reveal style="--i:{i}"><h3>{t}</h3><p>{b}</p><p class="ai-group__out">Đầu ra</p><ul aria-label="Đầu ra">{"".join(f"<li>{o}</li>" for o in outs)}</ul></article>' for i, (t, b, outs) in enumerate(ai_groups))
+AI_SUB = ["audit-lo-trinh-ai", "ai-agent-tu-dong-hoa", "dashboard-kho-tri-thuc"]
+aig = "".join(f'<article class="ai-group" data-reveal style="--i:{i}"><h3>{t}</h3><p>{b}</p><p class="ai-group__out">Đầu ra</p><ul aria-label="Đầu ra">{"".join(f"<li>{o}</li>" for o in outs)}</ul><div class="scope__more">{sub_links("ai", [AI_SUB[i]])}</div></article>' for i, (t, b, outs) in enumerate(ai_groups))
 ai_steps = [("AI Business Audit", "Tìm hiểu mục tiêu, quy trình, dữ liệu, công cụ hiện có và những việc có thể ứng dụng AI."),
             ("AI Business Roadmap", "Chọn bài toán ưu tiên, đề xuất lộ trình 30–90 ngày tùy điều kiện, dự kiến nguồn lực, chi phí và tiêu chí đánh giá."),
             ("Thiết kế giải pháp", "Kiến trúc AI, luồng công việc, AI Agent, tự động hóa, kho tri thức hoặc dashboard theo bài toán đã chọn."),
@@ -844,7 +867,9 @@ ai_body = f'''
 <main id="noi-dung" tabindex="-1">
 {page_hero("Giải pháp AI", "Ứng~dụng AI bắt~đầu từ bài~toán kinh~doanh",
   "AI giúp doanh nghiệp mở rộng năng lực mà không cần tăng tương ứng quy mô bộ máy. Tuy nhiên, AI chỉ tạo hiệu quả khi gắn với một bài toán cụ thể, có dữ liệu, quy trình, người chịu trách nhiệm và tiêu chí đo kết quả. BGM hỗ trợ doanh nghiệp triển khai theo trình tự đó.",
-  "Gửi yêu cầu tư vấn", [("van-de", "Vấn đề thường gặp"), ("cach-nhin", "Cách BGM nhìn AI"), ("dich-vu", "Ba nhóm dịch vụ"), ("quy-trinh", "Quy trình"), ("he-sinh-thai", "AIBIZ và AIHR"), ("hoi-dap", "Câu hỏi thường gặp")])}
+  "Gửi yêu cầu tư vấn", [("goi-dich-vu", "Ba gói giải pháp AI"), ("van-de", "Vấn đề thường gặp"), ("cach-nhin", "Cách BGM nhìn AI"), ("dich-vu", "Ba nhóm dịch vụ"), ("quy-trinh", "Quy trình"), ("he-sinh-thai", "AIBIZ và AIHR"), ("hoi-dap", "Câu hỏi thường gặp")])}
+
+{pkg_section("ai", "Ba gói giải~pháp AI", "Doanh nghiệp chưa có định hướng nên bắt đầu từ AI Business Audit; doanh nghiệp đã rõ bài toán có thể đi thẳng vào gói triển khai.")}
 
 <section class="section section--white" id="van-de" aria-labelledby="vd-title"><div class="container split">
   <div class="section-head" data-reveal><p class="eyebrow">Vấn đề thường gặp</p><h2 id="vd-title">Vấn đề doanh~nghiệp thường gặp khi ứng~dụng AI</h2></div>
@@ -900,4 +925,6 @@ ai_body = f'''
 '''
 ai = page("Giải pháp AI cho quản trị và kinh doanh SME | BGM", "BGM ứng dụng AI từ bài toán kinh doanh: AI Business Audit, lộ trình, AI Agent và tự động hóa, dashboard, kho tri thức; kết nối AIBIZ và AIHR chuyên sâu.", ai_body, "ai", ("Đăng ký tư vấn", "#dang-ky"), "Gửi yêu cầu", path="/giai-phap-ai/", crumbs=[("Giải pháp AI", "/giai-phap-ai/")], faqs=faqs_ai)
 
+exec(open(os.path.join(HERE, "dich_vu_con.py"), encoding="utf-8").read())
+exec(open(os.path.join(HERE, "trang_moi.py"), encoding="utf-8").read())
 exec(open(os.path.join(HERE, "pages_them.py"), encoding="utf-8").read())

@@ -75,6 +75,31 @@
     });
   }
 
+  // Menu thả xuống (máy tính): rê chuột để xem, bấm mũi tên để mở bằng chạm/bàn phím, Esc hoặc bấm ra ngoài để đóng
+  var subBtns = document.querySelectorAll('.nav__toggle');
+  var closeSubs = function(except){ subBtns.forEach(function(b){ if (b !== except) b.setAttribute('aria-expanded', 'false'); }); };
+  subBtns.forEach(function(b){ b.addEventListener('click', function(e){ e.stopPropagation();
+    var open = b.getAttribute('aria-expanded') !== 'true'; closeSubs(b); b.setAttribute('aria-expanded', open ? 'true' : 'false');
+    if (open) { var f = document.getElementById(b.getAttribute('aria-controls')).querySelector('a'); if (f) f.focus(); } }); });
+  document.addEventListener('click', function(e){ if (!e.target.closest || !e.target.closest('.has-sub')) closeSubs(); });
+  document.addEventListener('keydown', function(e){ if (e.key !== 'Escape') return;
+    var open = document.querySelector('.nav__toggle[aria-expanded="true"]'); if (open){ closeSubs(); open.focus(); } });
+  document.querySelectorAll('.has-sub').forEach(function(li){ li.addEventListener('focusout', function(e){
+    if (!li.contains(e.relatedTarget)) { var b = li.querySelector('.nav__toggle'); if (b) b.setAttribute('aria-expanded', 'false'); } }); });
+  // Menu điện thoại: mở/đóng danh mục con của từng lĩnh vực
+  document.querySelectorAll('.mm__toggle').forEach(function(b){ b.addEventListener('click', function(){
+    var open = b.getAttribute('aria-expanded') !== 'true', ul = document.getElementById(b.getAttribute('aria-controls'));
+    b.setAttribute('aria-expanded', open ? 'true' : 'false'); if (ul) ul.hidden = !open; }); });
+
+  // Trang tài liệu: nút in / lưu PDF
+  document.querySelectorAll('[data-print]').forEach(function(b){ b.addEventListener('click', function(){ window.print(); }); });
+
+  // Tài nguyên: nút "Nhận tài liệu" chọn sẵn tài liệu trong form
+  document.addEventListener('click', function(e){
+    var a = e.target.closest && e.target.closest('[data-doc]'); if (!a) return;
+    var sel = document.querySelector('[data-lead-form] select[name=tai_lieu]'); if (sel) sel.value = a.getAttribute('data-doc');
+  });
+
   // Xuất hiện khi cuộn — mỗi phần tử một lần
   var els = document.querySelectorAll('[data-reveal], [data-unveil], .steps, .system-map, .osmap');
   if (reduce || !('IntersectionObserver' in window)) { els.forEach(function(el){ el.classList.add('is-in'); }); }
@@ -150,6 +175,8 @@
       fd.forEach(function(v, k){ d[k] = String(v).trim().slice(0, k === 'message' ? 1500 : 200); });
       var mang = form.querySelector('[name=mang]:checked');
       d.mang_label = mang ? mang.parentNode.textContent.trim() : '';
+      var doc = form.querySelector('select[name=tai_lieu]');
+      if (doc && doc.selectedIndex > 0) d.mang_label = 'Tài liệu: ' + doc.options[doc.selectedIndex].text;
       d.kind = form.getAttribute('data-kind'); d.page = location.pathname; d.sid = sid;
       d.utm_source = utm.utm_source || ''; d.utm_medium = utm.utm_medium || ''; d.utm_campaign = utm.utm_campaign || ''; d.referrer = utm.referrer || '';
       return d;
@@ -157,7 +184,7 @@
     function summary(d){
       return ['Đăng ký từ website BGM',
         'Họ và tên: ' + d.name, d.role ? 'Chức danh: ' + d.role : '', d.company ? 'Công ty: ' + d.company : '', d.size ? 'Quy mô: ' + d.size : '',
-        'Điện thoại/Zalo: ' + d.phone, d.email ? 'Email: ' + d.email : '', d.mang_label ? 'Lĩnh vực quan tâm: ' + d.mang_label : '',
+        'Điện thoại/Zalo: ' + d.phone, d.email ? 'Email: ' + d.email : '', d.mang_label ? (d.kind === 'resource' ? d.mang_label : 'Lĩnh vực quan tâm: ' + d.mang_label) : '',
         d.position ? 'Vị trí cần tuyển: ' + d.position : '', d.level ? 'Cấp bậc: ' + d.level : '', d.place ? 'Địa điểm: ' + d.place : '',
         d.when ? 'Thời điểm cần người: ' + d.when : '', d.confidential === 'co' ? 'Tuyển kín: Có' : '',
         d.message ? 'Nội dung: ' + d.message : ''].filter(Boolean).join('\n');
@@ -179,7 +206,8 @@
       try { alt.focus({ preventScroll: true }); } catch (_) { alt.focus(); }
       track('lead_fallback', { form: form.getAttribute('data-kind'), reason: ENDPOINT ? 'error' : 'no_endpoint' });
     }
-    function done(){ var t = form.getAttribute('data-thanks'); track('generate_lead', { form: form.getAttribute('data-kind') });
+    function done(){ var t = form.getAttribute('data-thanks'), doc = form.querySelector('select[name=tai_lieu]');
+      if (doc && doc.selectedIndex > 0) t = doc.options[doc.selectedIndex].getAttribute('data-url') || t; track('generate_lead', { form: form.getAttribute('data-kind') });
       status.textContent = 'Đã gửi thành công. BGM sẽ liên hệ lại với anh/chị.'; if (t) location.href = t; }
     function unlock(){ btn.disabled = false; btn.removeAttribute('aria-busy'); }
     var MSG = {
@@ -196,7 +224,9 @@
       if (d.website) { done(); return; }  // ô bẫy: máy gửi tự động
       alt.hidden = true;
       if (!ENDPOINT) {
-        showAlt('Biểu mẫu trực tuyến chưa nhận được thông tin', 'Thông tin anh/chị điền CHƯA được gửi tới BGM. Anh/chị vui lòng bấm “Sao chép thông tin đã điền” rồi dán vào Zalo hoặc email, hoặc gọi trực tiếp cho BGM.', d);
+        showAlt('Biểu mẫu trực tuyến chưa nhận được thông tin', d.kind === 'resource'
+          ? 'Biểu mẫu trực tuyến chưa hoạt động nên tài liệu chưa mở được và thông tin anh/chị điền CHƯA tới BGM. Anh/chị vui lòng bấm “Sao chép thông tin đã điền” rồi gửi qua Zalo hoặc email, BGM sẽ gửi tài liệu cho anh/chị.'
+          : 'Thông tin anh/chị điền CHƯA được gửi tới BGM. Anh/chị vui lòng bấm “Sao chép thông tin đã điền” rồi dán vào Zalo hoặc email, hoặc gọi trực tiếp cho BGM.', d);
         return;
       }
       btn.disabled = true; btn.setAttribute('aria-busy', 'true');  // khóa nút để không gửi trùng

@@ -8,9 +8,23 @@ Cách làm: mỗi dự án bắt đầu bằng bước khám sức khỏe doanh 
 
 ## Lĩnh vực
 - [Tư vấn quản trị](https://bgm.com.vn/tu-van-quan-tri/): BGM tư vấn quản trị theo sức khỏe doanh nghiệp: chẩn đoán, chiến lược và AOP, cơ cấu, phân quyền, quy trình, KPI/OKR, hệ thống nhân sự và vận hành.
+  - [Chiến lược và kế hoạch năm (AOP)](https://bgm.com.vn/tu-van-quan-tri/chien-luoc-ke-hoach-nam/): BGM cùng Ban điều hành xác định mục tiêu, chọn ưu tiên và lập kế hoạch kinh doanh năm (AOP) có ngân sách, người chịu trách nhiệm và nhịp theo dõi.
+  - [Hệ thống mục tiêu BSC/KPI, OKR](https://bgm.com.vn/tu-van-quan-tri/bsc-kpi-okr/): BGM thiết kế hệ thống mục tiêu BSC/KPI hoặc OKR: phân bổ mục tiêu từ cấp doanh nghiệp xuống từng đơn vị, chọn chỉ số đo được và nhịp theo dõi gắn với điều hành.
+  - [Cơ cấu tổ chức và phân quyền](https://bgm.com.vn/tu-van-quan-tri/co-cau-to-chuc-phan-quyen/): BGM thiết kế mới hoặc tái cấu trúc cơ cấu tổ chức: sơ đồ tổ chức, chức năng nhiệm vụ, ma trận trách nhiệm RACI, phân cấp phê duyệt DOA và cơ chế ra quyết định.
+  - [Lương 3P và đánh giá hiệu suất](https://bgm.com.vn/tu-van-quan-tri/luong-3p/): BGM thiết kế hệ thống lương 3P cho doanh nghiệp: đánh giá giá trị công việc, thang bảng lương theo vị trí, năng lực và kết quả, gắn với đánh giá hiệu suất cá nhân.
+  - [Khung năng lực, nhân tài và kế nhiệm](https://bgm.com.vn/tu-van-quan-tri/khung-nang-luc/): BGM xây dựng khung năng lực cho các vị trí, tiêu chí nhận diện nhân tài, kế hoạch kế nhiệm và khung hệ thống đào tạo theo năng lực.
+  - [Quy trình và hiệu quả vận hành](https://bgm.com.vn/tu-van-quan-tri/quy-trinh-van-hanh/): BGM chuẩn hóa quy trình, phối hợp liên phòng ban, điểm bàn giao trong chuỗi giá trị, cơ chế kiểm soát và chỉ số vận hành để doanh nghiệp tự cải tiến.
 - [Đào tạo quản lý, lãnh đạo và AI](https://bgm.com.vn/dao-tao/): Chương trình đào tạo in-house cho doanh nghiệp: năng lực quản lý cấp trung, quản trị điều hành cho CEO và ứng dụng AI Agent theo từng vai trò.
+  - [Đào tạo quản lý](https://bgm.com.vn/dao-tao/quan-ly/): Chương trình đào tạo quản lý của BGM: năng lực quản lý cấp trung (giao việc, dẫn dắt, quản trị hiệu suất) và xây dựng hệ thống quản trị nhân sự cho SME.
+  - [Đào tạo lãnh đạo](https://bgm.com.vn/dao-tao/lanh-dao/): Chương trình đào tạo lãnh đạo của BGM cho CEO và Ban điều hành: thiết kế tổ chức, phân quyền, xây dựng đội ngũ kế cận và các chuyên đề lãnh đạo.
+  - [Đào tạo ứng dụng AI](https://bgm.com.vn/dao-tao/ung-dung-ai/): Năm chương trình đào tạo ứng dụng AI và AI Agent của BGM theo vai trò: AI For CEO, AI cho nhà quản lý, AI HR Thực chiến, AI cho Marketing, AI cho Sales.
 - [Tuyển dụng nhân sự cấp cao](https://bgm.com.vn/tuyen-dung-cap-cao/): BGM tìm kiếm quản lý cấp trung, cấp cao cho doanh nghiệp: phân tích vị trí từ góc nhìn tổ chức, đánh giá theo năng lực, bảo mật thông tin hai phía.
+  - [Tuyển quản lý cấp trung](https://bgm.com.vn/tuyen-dung-cap-cao/quan-ly-cap-trung/): BGM tìm kiếm trưởng phòng, phó phòng, quản lý bộ phận: phân tích vị trí trước khi tìm người, đánh giá theo năng lực và hỗ trợ giai đoạn đầu nhận việc.
+  - [Tuyển quản lý cấp cao và Ban điều hành](https://bgm.com.vn/tuyen-dung-cap-cao/quan-ly-cap-cao/): BGM tìm kiếm giám đốc khối, giám đốc chức năng, giám đốc chi nhánh và vị trí trong Ban giám đốc; nhận tuyển kín, bảo mật thông tin hai phía.
 - [Giải pháp AI](https://bgm.com.vn/giai-phap-ai/): BGM ứng dụng AI từ bài toán kinh doanh: AI Business Audit, lộ trình, AI Agent và tự động hóa, dashboard, kho tri thức; kết nối AIBIZ và AIHR chuyên sâu.
+  - [AI Business Audit và lộ trình](https://bgm.com.vn/giai-phap-ai/audit-lo-trinh-ai/): BGM khảo sát hiện trạng, đánh giá mức sẵn sàng, tìm cơ hội ứng dụng AI, chọn bài toán ưu tiên và lập AI Business Roadmap khớp với chiến lược, nguồn lực.
+  - [AI Agent và tự động hóa](https://bgm.com.vn/giai-phap-ai/ai-agent-tu-dong-hoa/): BGM thiết kế AI Agent theo chức năng, tự động hóa việc phù hợp và kết nối AI với phần mềm, dữ liệu, quy trình đang dùng; có bản thử nghiệm và tiêu chí nghiệm thu.
+  - [Dashboard và kho tri thức](https://bgm.com.vn/giai-phap-ai/dashboard-kho-tri-thuc/): BGM xây dashboard giúp lãnh đạo theo dõi kinh doanh, nhân sự, vận hành từ dữ liệu sẵn có, và kho tri thức nội bộ tra cứu được, có phân quyền.
 
 ## Phương pháp
 - [Phương pháp BGM-OS](https://bgm.com.vn/phuong-phap-bgm-os/): BGM-OS gồm bước khám sức khỏe doanh nghiệp, 5 trụ quản trị và 10 công cụ, áp dụng theo giai đoạn phát triển. AI có mặt ở mọi giai đoạn.
@@ -31,5 +45,8 @@ Cách làm: mỗi dự án bắt đầu bằng bước khám sức khỏe doanh 
 - Địa chỉ: Khu đô thị Việt Hưng, Phường Việt Hưng, Hà Nội
 - Hotline / Zalo: 098 342 3822
 - Email: phumanhbgm@gmail.com
+- [Trang liên hệ](https://bgm.com.vn/lien-he/): hotline, Zalo, email, bản đồ khu vực và biểu mẫu.
+- [Câu hỏi thường gặp](https://bgm.com.vn/cau-hoi-thuong-gap/): cách làm việc, chi phí, bảo mật thông tin và từng mảng dịch vụ.
+- [Tài nguyên](https://bgm.com.vn/tai-nguyen/): bảng kiểm, biểu mẫu, công cụ quản trị nhận qua biểu mẫu.
 - Đăng ký tư vấn: https://bgm.com.vn/#dang-ky
 - Chi phí: báo giá theo nhu cầu và phạm vi; web không công bố bảng giá.
