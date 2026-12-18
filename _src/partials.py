@@ -20,7 +20,18 @@ FORM_ENDPOINT = ""
 # Mã đo lường GA4 (dạng G-XXXXXXX). Để trống = không gắn Google Analytics.
 GA_ID = ""
 
-PHONE = "093 498 3822"; TEL = "+84934983822"; ZALO = "https://zalo.me/0934983822"; EMAIL = "phumanhbgm@gmail.com"  # CEO chốt 17/12/2026
+# Gói mở đầu "Khám sức khỏe doanh nghiệp". Chỉ ghi điều CEO đã xác nhận; ô để trống thì web không hiện dòng đó
+# (thay bằng câu "BGM báo cụ thể khi trao đổi ban đầu").
+KHAM_DURATION = "2 giờ."  # CEO chốt 18/12/2026; thời lượng, ví dụ "2 tuần"
+KHAM_FORMAT = "Một buổi làm việc với Ban điều hành, kèm phiếu khám theo năm trụ."  # CEO chốt 18/12/2026; hình thức, ví dụ "1 buổi phỏng vấn Ban điều hành tại doanh nghiệp, phiếu khám trực tuyến"
+KHAM_PRICE = "Miễn phí."  # CEO chốt 18/12/2026; chi phí, ví dụ "Miễn phí cho doanh nghiệp đăng ký trong tháng" hoặc "... triệu đồng, khấu trừ khi ký hợp đồng tư vấn"
+KHAM_FOR = "Chủ doanh nghiệp và Ban điều hành muốn biết doanh nghiệp nên bắt đầu từ đâu."
+KHAM_STEPS = ["Phiếu khám theo năm trụ.", "Phỏng vấn Ban điều hành.", "Chấm điểm từng trụ theo thang 1–5.", "Bản đồ ưu tiên: việc nào làm trước, việc nào để sau."]
+KHAM_GETS = ["Điểm của doanh nghiệp ở từng trụ trong năm trụ BGM-OS, theo thang 1–5.",
+             "Bản đồ ưu tiên: việc nào làm trước, việc nào để sau, theo giai đoạn phát triển."]
+
+PHONE = "098 342 3822"; TEL = "+84983423822"; ZALO = "https://zalo.me/0983423822"; EMAIL = "phumanhbgm@gmail.com"  # CEO đổi số 18/12/2026
+ZALO_QR = "/assets/brand/zalo-qr.png"  # mã QR Zalo của số trên, lấy từ dự án ngophumanh.com (18/12/2026)
 ORG_NAME = "BGM Management & AI Consulting"  # tên hiển thị (thương hiệu)
 # Thông tin pháp lý (CEO cung cấp 17/12/2026, đối chiếu masothue.com)
 LEGAL_NAME = "Công ty TNHH Nhân lực và Tư vấn Quản trị BGM Việt Nam"
@@ -181,6 +192,7 @@ def consult(preselect="tvqt", heading="Trao~đổi về bài~toán của doanh~n
       <a href="tel:{TEL}">{I["phone"]} Gọi hotline: {PHONE}</a>
       <a href="mailto:{EMAIL}">{I["mail"]} {EMAIL}</a>
     </div>
+    <figure class="zalo-qr"><img src="{ZALO_QR}" width="485" height="480" alt="Mã QR Zalo số {PHONE}" loading="lazy"><figcaption>Quét mã bằng Zalo để nhắn BGM.</figcaption></figure>
   </div>
   <form class="form-card" novalidate data-reveal style="--i:1" aria-labelledby="form-title" data-lead-form data-kind="{variant}" data-thanks="{THANKS}">
     <h3 id="form-title">{title}</h3>
@@ -192,8 +204,43 @@ def consult(preselect="tvqt", heading="Trao~đổi về bài~toán của doanh~n
     <div class="form-foot"><button class="btn btn--primary btn--block btn--wrap" type="submit">{btn} {I["arrow"]}</button>
     <small>Vui lòng không gửi dữ liệu nội bộ hoặc thông tin nhạy cảm qua biểu mẫu.</small>
     <small role="status" aria-live="polite" data-status></small></div>
+    <noscript><p class="form-alt__note">Trình duyệt đang tắt JavaScript nên biểu mẫu chưa gửi được. Anh/chị vui lòng nhắn Zalo hoặc gọi {PHONE}, hoặc email {EMAIL}.</p></noscript>
+    <div class="form-alt" data-alt data-phone="{PHONE}" hidden tabindex="-1" aria-labelledby="alt-title">
+      <p class="form-alt__title" id="alt-title" data-alt-title>Gửi thông tin cho BGM qua kênh khác</p>
+      <p class="form-alt__msg" data-alt-msg></p>
+      <div class="form-alt__actions">
+        <button class="btn btn--primary btn--wrap" type="button" data-copy>Sao chép thông tin đã điền</button>
+        <a class="btn btn--ghost btn--wrap" href="{ZALO}" target="_blank" rel="noopener">{I["chat"]} Nhắn Zalo {PHONE}</a>
+        <a class="btn btn--ghost btn--wrap" href="tel:{TEL}">{I["phone"]} Gọi {PHONE}</a>
+        <a class="btn btn--ghost btn--wrap" href="mailto:{EMAIL}" data-mailto>{I["mail"]} Gửi email</a>
+      </div>
+      <small class="form-alt__copied" role="status" aria-live="polite" data-copy-status></small>
+    </div>
   </form>
 </div></section>'''
+
+def kham_offer(cta_href="#dang-ky", more_href=None, heading_tag="h3"):
+    """Thẻ "gói mở đầu" Khám sức khỏe doanh nghiệp: dành cho ai, thời lượng, hình thức, chi phí, khách nhận gì.
+    Dòng nào CEO chưa xác nhận (ô cấu hình trống) thì không hiện."""
+    rows = [("Dành cho", KHAM_FOR)]
+    if KHAM_DURATION: rows.append(("Thời lượng", KHAM_DURATION))
+    if KHAM_FORMAT: rows.append(("Hình thức", KHAM_FORMAT))
+    if KHAM_PRICE: rows.append(("Chi phí", KHAM_PRICE))
+    missing = [t for t, v in [("thời lượng", KHAM_DURATION), ("hình thức", KHAM_FORMAT), ("chi phí", KHAM_PRICE)] if not v]
+    if missing:
+        rows.append(((", ".join(missing)).capitalize(), "BGM thống nhất với anh/chị khi hẹn lịch khám."))
+    dl = "".join(f'<div><dt>{t}</dt><dd>{v}</dd></div>' for t, v in rows)
+    gets = "".join(f'<li>{I["check"]}<span>{x}</span></li>' for x in KHAM_GETS)
+    more = f'<a class="link-arrow" href="{more_href}">Xem cách khám {I["arrow"]}</a>' if more_href else ""
+    return f'''<div class="offer">
+  <div class="offer__head"><span class="offer__tag">Gói mở đầu · G0</span>
+    <{heading_tag} class="offer__title">Khám sức~khỏe doanh~nghiệp</{heading_tag}></div>
+  <dl class="offer__facts">{dl}</dl>
+  <p class="offer__label">Doanh nghiệp nhận được</p>
+  <ul class="offer__gets">{gets}</ul>
+  <p class="offer__note">Khi đăng ký, doanh nghiệp không cần gửi tài liệu nội bộ.</p>
+  <div class="offer__cta"><a class="btn btn--primary btn--wrap" href="{cta_href}" data-pick="kham">Đăng ký khám sức khỏe doanh nghiệp {I["arrow"]}</a>{more}</div>
+</div>'''
 
 def footer():
     fl = "".join('<li><a href="%s">%s</a></li>' % (href, full) for k, full, _, href in FIELDS)

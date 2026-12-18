@@ -10,10 +10,10 @@ OUT = os.path.dirname(HERE)
 CSS = "".join(open(os.path.join(HERE, f), encoding="utf-8").read() for f in ("bgm.css", "bgm-them.css", "bgm-nang-cap.css"))
 JSRC = open(os.path.join(HERE, "bgm.js"), encoding="utf-8").read()
 CSS_V = hashlib.sha1(CSS.encode()).hexdigest()[:8]; JS_V = hashlib.sha1(JSRC.encode()).hexdigest()[:8]
-PHOTO = "/assets/img/chan-dung-trang-chu.webp"
+PHOTO = "/assets/img/chan-dung-ngo-phu-manh.webp"  # ảnh minh họa AI mang hình ảnh anh Mạnh, anh tự tạo (880x1100)
 
 def pic_img(name, alt, w, h, sizes, lazy=True, prio=False, extra=""):
-    """Ảnh responsive: /assets/img/<name>-800.webp và -1600.webp (tạo bằng Canva AI, chỉ để minh họa)."""
+    """Ảnh responsive: /assets/img/<name>-800.webp và -1600.webp. Ảnh minh họa tạo bằng AI (xem README, mục Nguồn ảnh)."""
     load = ' loading="lazy" decoding="async"' if lazy else (' fetchpriority="high"' if prio else "")
     return (f'<img src="/assets/img/{name}-1600.webp" srcset="/assets/img/{name}-800.webp 800w, /assets/img/{name}-1600.webp 1600w" '
             f'sizes="{sizes}" width="{w}" height="{h}" alt="{alt}"{load}{extra}>')
@@ -112,15 +112,17 @@ def os_link(codes, text):
   <a class="link-arrow" href="{OS_PAGE}">Tìm hiểu BGM-OS {A}</a>
 </aside>'''
 
-def founder_exp(title=True, intro="Kinh nghiệm xây dựng và vận hành đào tạo tại doanh nghiệp, tập đoàn quy mô từ 500 đến 24.000 nhân sự."):
+def founder_exp(title=True, intro="18 năm ở các vị trí quản lý tại doanh nghiệp, tập đoàn đa ngành quy mô từ 500 đến 24.000 nhân sự."):
     t = '<div class="exp__title"><h3>Kinh nghiệm của chuyên gia sáng lập</h3></div>' if title else ""
+    # Nguồn duy nhất: trang Giới thiệu tại ngophumanh.com. Không thêm số liệu ngoài trang đó.
     return f'''<div class="exp">
   {t}
   <p class="exp__intro">{intro}</p>
   <dl>
-    <div><dt>Thaco – Trường Hải</dt><dd>Xây dựng và triển khai hệ thống hơn 4.000 khóa học mỗi năm; phát triển hơn 600 giảng viên nội bộ.</dd></div>
-    <div><dt>Eurowindow</dt><dd>Triển khai hơn 300 chương trình đào tạo mỗi năm; phát triển hơn 100 quản lý cấp trung qua chương trình cán bộ nguồn.</dd></div>
-    <div><dt>Mavin</dt><dd>Xây dựng hệ thống đào tạo cấp tập đoàn, triển khai eLearning.</dd></div>
+    <div><dt>THACO Group</dt><dd>Phụ trách đào tạo khối ô tô và tham gia phát triển giảng viên nội bộ.</dd></div>
+    <div><dt>Mavin Group</dt><dd>Xây dựng hệ thống đào tạo cấp tập đoàn và triển khai eLearning.</dd></div>
+    <div><dt>A&amp;T Group</dt><dd>Trực tiếp đào tạo Ban Tổng giám đốc ứng dụng AI trong công việc quản trị.</dd></div>
+    <div><dt>Eurowindow, Vinphaco</dt><dd>Đảm nhiệm vai trò quản lý.</dd></div>
   </dl>
   <p class="exp__note">Kinh nghiệm cá nhân của chuyên gia sáng lập khi làm việc tại các doanh nghiệp trên, không phải khách hàng của BGM.</p>
 </div>'''
@@ -251,7 +253,7 @@ home_body = f'''
     </dl>
   </div>
   <figure class="hero2__media">
-    <div class="hero2__frame">{pic_img("trang-chu", "Ban lãnh đạo doanh nghiệp họp chiến lược (ảnh minh họa)", 1600, 1067, "(min-width:64em) 50vw, 100vw", lazy=False, prio=True)}</div>
+    <div class="hero2__frame">{pic_img("trang-chu", "Chuyên gia Ngô Phú Mạnh trình bày ứng dụng AI trong quản trị với Ban lãnh đạo doanh nghiệp (ảnh minh họa)", 1600, 1200, "(min-width:64em) 50vw, 100vw", lazy=False, prio=True)}</div>
     <div class="hero2__card hero2__card--a"><span class="hero2__badge" aria-hidden="true">G0</span><span><b>Khám sức khỏe doanh nghiệp</b><small>Điểm bắt đầu của mọi dự án</small></span></div>
     <div class="hero2__card hero2__card--b">{I["spark"]}<span><b>AI ở mọi giai đoạn</b></span></div>
   </figure>
@@ -282,6 +284,12 @@ home_body = f'''
   </div>
 </div></section>
 
+<section class="section section--white" id="bat-dau" aria-labelledby="bd-title"><div class="container offer-home">
+  <div class="section-head" data-reveal><p class="eyebrow">Bắt đầu từ đâu</p><h2 id="bd-title">Bắt~đầu bằng một lần khám sức~khỏe doanh~nghiệp</h2>
+    <p class="lead">Trước khi đề xuất giải pháp, BGM cùng Ban điều hành đánh giá hiện trạng theo năm trụ của BGM-OS. Kết quả khám cho biết việc nào nên làm trước, việc nào để sau.</p></div>
+  <div data-reveal style="--i:1">{kham_offer("#dang-ky", OS_PAGE + "#kham", heading_tag="h3")}</div>
+</div></section>
+
 <section class="section" id="nguyen-tac" aria-labelledby="nt-title"><div class="container split">
   <div class="section-head"><div data-reveal><p class="eyebrow">Nguyên tắc làm việc</p><h2 id="nt-title">Những điều BGM giữ trong mọi dự~án</h2></div>
     <figure class="pic split__img" data-unveil>{pic_img("doi-ngu", "", 1280, 1600, "26rem")}</figure></div>
@@ -290,12 +298,12 @@ home_body = f'''
 
 <section class="section section--white" id="chuyen-gia" aria-labelledby="cg-title"><div class="container">
   <div class="founder">
-    <figure class="founder__photo" data-reveal data-desktop-photo><img src="{PHOTO}" alt="Chân dung chuyên gia Ngô Phú Mạnh" width="800" height="1000" loading="lazy"></figure>
+    <figure class="founder__photo" data-reveal data-desktop-photo><img src="{PHOTO}" alt="Chân dung chuyên gia Ngô Phú Mạnh (ảnh minh họa)" width="880" height="1100" loading="lazy"></figure>
     <div data-reveal style="--i:1">
       <p class="eyebrow">Chuyên gia sáng lập</p>
       <div class="founder-id"><div class="founder-id__img"><img src="{PHOTO}" alt="" width="88" height="88" loading="lazy"></div>
         <div><h2 id="cg-title">Ngô~Phú~Mạnh</h2><p class="founder__role">Chuyên gia Tư vấn Quản trị · AI Architect</p></div></div>
-      <p class="lead">BGM được sáng lập bởi chuyên gia Ngô Phú Mạnh, người từng làm quản lý, Giám đốc Đào tạo và Giám đốc Nhân sự tại nhiều doanh nghiệp, tập đoàn đa ngành, và tham gia các dự án tư vấn quản trị, chuyển đổi số. {todo("XÁC NHẬN", "đoạn tiểu sử (#25)")}</p>
+      <p class="lead">BGM được sáng lập bởi Ngô Phú Mạnh, chuyên gia tư vấn và đào tạo quản trị, phát triển tổ chức và ứng dụng AI, với 20 năm kinh nghiệm trong quản trị nhân sự, đào tạo và phát triển tổ chức.</p>
       {FOUNDER_EXP}
       <p style="margin-top:var(--sp-5)"><a class="link-arrow" href="https://ngophumanh.com" target="_blank" rel="noopener">Xem hồ sơ chuyên gia tại ngophumanh.com {A}<span class="visually-hidden">(mở tab mới)</span></a></p>
     </div>
@@ -324,7 +332,7 @@ os_principles = [("Đánh giá trước, đề xuất sau", "Mỗi dự án bắ
                  ("AI trong từng bước, đo bằng kết quả", "AI hỗ trợ ở cả năm trụ. Hiệu quả được đo bằng kết quả vận hành đã thống nhất từ đầu.")]
 osp = "".join(f'<li class="principle" data-reveal style="--i:{i}"><b aria-hidden="true">{i+1}</b><h3><span class="visually-hidden">{i+1}. </span>{t}</h3><p>{b}</p></li>' for i, (t, b) in enumerate(os_principles))
 
-exam_steps = ["Phiếu khám theo năm trụ.", "Phỏng vấn Ban điều hành.", "Chấm điểm từng trụ theo thang 1–5.", "Bản đồ ưu tiên: việc nào làm trước, việc nào để sau."]
+exam_steps = KHAM_STEPS  # nguồn chung với thẻ gói mở đầu (partials.py)
 exam_q = [("S", "Chiến lược &amp; Mục tiêu", ["Mục tiêu năm đã được lượng hóa bằng con số và giao xuống từng phòng ban chưa?", "Doanh nghiệp có họp rà soát kế hoạch định kỳ không?"]),
           ("O", "Tổ chức &amp; Phân quyền", ["Sơ đồ tổ chức có được cập nhật theo thực tế không?", "Bao nhiêu quyết định phải chờ chủ doanh nghiệp phê duyệt?"]),
           ("P", "Con người &amp; Lãnh đạo", ["Quản lý cấp trung đã có KPI và lộ trình phát triển chưa?", "Vị trí then chốt đã có người kế nhiệm chưa?"]),
@@ -429,8 +437,7 @@ os_body = f'''
     <h3>Bước khám gồm</h3>
     <ol class="exam__steps">{es}</ol>
     <p class="exam__ai">AI hỗ trợ tổng hợp kết quả khảo sát và phân tích tài liệu nội bộ (khi doanh nghiệp đồng ý cung cấp).</p>
-    <p class="exam__todo">{todo("CUNG CẤP", "thời gian, hình thức và chi phí của bước khám (chưa đăng khi chưa xác nhận)")}</p>
-    <a class="btn btn--primary btn--wrap" href="#dang-ky">{KHAM} {A}</a>
+    {kham_offer("#dang-ky")}
   </div>
   <div class="exam__sheet" data-reveal style="--i:1">
     <h3>Một số câu~hỏi khám theo từng trụ</h3>
@@ -578,7 +585,7 @@ tv_body = f'''
 <section class="section section--white" aria-labelledby="kn-title"><div class="container split">
   <div class="section-head" data-reveal><p class="eyebrow">Kinh nghiệm của chuyên gia sáng lập</p><h2 id="kn-title">Ngô~Phú~Mạnh</h2></div>
   <div data-reveal style="--i:1">
-    <p class="lead">Chuyên gia sáng lập BGM, ông Ngô Phú Mạnh, từng làm quản lý, Giám đốc Đào tạo và Giám đốc Nhân sự tại các doanh nghiệp, tập đoàn đa ngành như Thaco – Trường Hải, Eurowindow và Mavin; tham gia các dự án tư vấn quản trị (thiết kế cơ cấu, phân quyền, BSC/KPI) và chuyển đổi số. {todo("XÁC NHẬN", "đoạn tiểu sử (#25)")}</p>
+    <p class="lead">Chuyên gia sáng lập BGM, ông Ngô Phú Mạnh, có 18 năm ở các vị trí quản lý tại THACO Group, Eurowindow, Mavin Group, Vinphaco và A&amp;T Group, với công việc trải từ tái cơ cấu tổ chức, phân quyền và quản trị hiệu suất đến phát triển quản lý cấp trung và đội ngũ kế nhiệm.</p>
     <p class="exp__note" style="margin-top:var(--sp-4)">Đây là kinh nghiệm cá nhân của chuyên gia sáng lập, không phải khách hàng hay dự án của BGM.</p>
     <p style="margin-top:var(--sp-4)"><a class="link-arrow" href="https://ngophumanh.com" target="_blank" rel="noopener">Xem hồ sơ chuyên gia tại ngophumanh.com {A}<span class="visually-hidden">(mở tab mới)</span></a></p>
   </div>
@@ -690,7 +697,7 @@ dt_body = f'''
 
 <section class="section" id="kinh-nghiem" aria-labelledby="kn-title"><div class="container split">
   <div class="section-head" data-reveal><p class="eyebrow">Chuyên gia sáng lập</p><h2 id="kn-title">Kinh~nghiệm của chuyên~gia sáng~lập</h2></div>
-  <div data-reveal style="--i:1">{founder_exp(False, "Chuyên gia sáng lập BGM có kinh nghiệm xây dựng và vận hành đào tạo tại các doanh nghiệp, tập đoàn quy mô từ 500 đến 24.000 nhân sự:")}</div>
+  <div data-reveal style="--i:1">{founder_exp(False, "Chuyên gia sáng lập BGM có 20 năm kinh nghiệm trong quản trị nhân sự, đào tạo và phát triển tổ chức, trong đó 18 năm ở các vị trí quản lý tại doanh nghiệp, tập đoàn đa ngành quy mô từ 500 đến 24.000 nhân sự:")}</div>
 </div></section>
 
 <section class="section section--white" id="hoi-dap" aria-labelledby="faq-title"><div class="container">

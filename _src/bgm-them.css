@@ -41,3 +41,39 @@
 /* Dòng thông tin pháp lý ở chân trang */
 .footer-company{margin:var(--sp-7) 0 0;padding-top:var(--sp-5);border-top:1px solid var(--c-line-dark);font-size:.8125rem;line-height:1.6}
 .footer-company + .footer-bottom{margin-top:var(--sp-3);padding-top:0;border-top:0}
+
+/* ===== Form: khung "gửi qua kênh khác" và mã QR Zalo (18/12/2026) ===== */
+.zalo-qr{display:none;margin-top:var(--sp-5);align-items:center;gap:var(--sp-4)}
+@media (min-width:64em){.zalo-qr{display:flex}}
+.zalo-qr img{width:120px;height:auto;background:var(--c-white);padding:8px;border-radius:var(--r-md)}
+.zalo-qr figcaption{font-size:var(--fs-small);color:var(--c-on-dark-muted);max-width:14rem}
+.form-alt{margin-top:var(--sp-5);padding:var(--sp-5);border:1.5px solid var(--c-orange);border-radius:var(--r-lg);background:#FFF7F1}
+.form-alt[hidden]{display:none}
+.form-alt:focus{outline:none}
+.form-alt__title{font-weight:800;color:var(--c-navy);font-size:1.0625rem;margin-bottom:var(--sp-2)}
+.form-alt__msg{font-size:var(--fs-small);margin-bottom:var(--sp-4)}
+.form-alt__actions{display:grid;gap:var(--sp-3)}
+@media (min-width:36em){.form-alt__actions{grid-template-columns:1fr 1fr}.form-alt__actions [data-copy]{grid-column:1/-1}}
+.form-card .btn--ghost{color:var(--c-navy);border-color:var(--c-navy)}
+.form-card .btn--ghost:hover{background:var(--c-navy);color:var(--c-white)}
+.form-alt__copied{display:block;margin-top:var(--sp-3);font-size:.875rem;color:var(--c-success);font-weight:600}
+.form-alt__note{margin-top:var(--sp-4);padding:var(--sp-4);border-radius:var(--r-md);background:#FFF7F1;color:var(--c-navy);font-size:var(--fs-small)}
+
+/* ===== Gói mở đầu: Khám sức khỏe doanh nghiệp ===== */
+.offer{margin-top:var(--sp-6);background:var(--c-white);border:1px solid var(--c-line);border-top:4px solid var(--c-orange);border-radius:var(--r-lg);padding:clamp(20px,3vw,32px);box-shadow:var(--sh-2)}
+.offer__tag{display:inline-block;font-size:var(--fs-eyebrow);font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--c-orange-ink);margin-bottom:var(--sp-2)}
+.offer__title{font-size:var(--fs-h3);margin-bottom:var(--sp-4)}
+.offer__facts{display:grid;gap:0;margin:0 0 var(--sp-5)}
+.offer__facts div{display:grid;gap:2px;padding:10px 0;border-bottom:1px solid var(--c-line)}
+@media (min-width:36em){.offer__facts div{grid-template-columns:9.5rem 1fr;gap:var(--sp-4)}}
+.offer__facts dt{font-weight:700;color:var(--c-navy);font-size:var(--fs-small)}
+.offer__facts dd{margin:0;font-size:var(--fs-small)}
+.offer__label{font-weight:800;color:var(--c-navy);margin-bottom:var(--sp-3)}
+.offer__gets{display:grid;gap:var(--sp-3);margin-bottom:var(--sp-4)}
+.offer__gets li{display:grid;grid-template-columns:22px 1fr;gap:10px;font-size:var(--fs-small);color:var(--c-navy)}
+.offer__gets svg{width:20px;height:20px;color:var(--c-orange-ink);margin-top:2px}
+.offer__note{font-size:.875rem;color:var(--c-muted);margin-bottom:var(--sp-5)}
+.offer__cta{display:flex;flex-wrap:wrap;align-items:center;gap:var(--sp-3) var(--sp-5)}
+.offer-home{display:grid;gap:var(--sp-6);align-items:start}
+@media (min-width:64em){.offer-home{grid-template-columns:1fr 1.1fr;gap:var(--sp-8)}.offer-home .offer{margin-top:0}}
+.offer-home .section-head{margin-bottom:0}
