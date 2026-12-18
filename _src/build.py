@@ -723,7 +723,8 @@ dt_body = f'''
 </div></section>
 
 <section class="section" id="kinh-nghiem" aria-labelledby="kn-title"><div class="container split">
-  <div class="section-head" data-reveal><p class="eyebrow">Chuyên gia sáng lập</p><h2 id="kn-title">Kinh~nghiệm của chuyên~gia sáng~lập</h2></div>
+  <div class="section-head"><div data-reveal><p class="eyebrow">Chuyên gia sáng lập</p><h2 id="kn-title">Kinh~nghiệm của chuyên~gia sáng~lập</h2></div>
+    <figure class="pic split__img split__img--portrait" data-unveil><img src="{PHOTO}" alt="Chân dung chuyên gia Ngô Phú Mạnh (ảnh minh họa)" width="880" height="1100" loading="lazy"></figure></div>
   <div data-reveal style="--i:1">{founder_exp(False, "Chuyên gia sáng lập BGM có 20 năm kinh nghiệm trong quản trị nhân sự, đào tạo và phát triển tổ chức, trong đó 18 năm ở các vị trí quản lý tại doanh nghiệp, tập đoàn đa ngành quy mô từ 500 đến 24.000 nhân sự:")}</div>
 </div></section>
 
