@@ -900,6 +900,7 @@ main[tabindex="-1"]:focus{outline:none}
 .prose .post-toc-m ol,.post-toc-m ol{list-style:none;padding:0 0 var(--sp-3);margin:0;display:grid}
 .post-toc-m a{display:flex;gap:12px;align-items:center;min-height:44px;color:var(--c-navy);text-decoration:none;font-weight:500;border-top:1px solid var(--c-line)}
 .post-toc-m a b{color:var(--c-orange-ink);font-size:.8125rem;width:24px}
+.toc a b,.post-toc-m a b{flex:none}
 .post-quote{margin:var(--sp-6) 0;padding:4px 0 4px clamp(20px,3vw,28px);border-left:3px solid var(--c-orange)}
 .post-quote p{font-size:var(--fs-lead);font-weight:700;line-height:1.5;color:var(--c-navy)}
 .post-faq{margin-top:var(--sp-7)}
