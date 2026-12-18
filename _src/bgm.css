@@ -114,7 +114,7 @@ figure{margin:0}
 .brand-text strong{display:none}
 .nav{display:none}
 @media (min-width:75em){.nav{display:block}}
-@media (min-width:75em){.nav{--nav-x:8px}.site-header .container{gap:var(--sp-4)}}
+@media (min-width:75em){.nav{--nav-x:7px}.site-header .container{gap:var(--sp-4)}}
 @media (min-width:75em) and (max-width:79.999em){.nav{--nav-x:6px}}
 .site-header.nav-collapsed .nav{display:none}
 .site-header.nav-collapsed .menu-toggle{display:inline-flex}
