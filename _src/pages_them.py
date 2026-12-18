@@ -24,12 +24,12 @@ commits = [("shield", "Bảo mật thông tin", "Thông tin về hoạt động,
            ("transfer", "Chuyển giao đầy đủ", "Bàn giao phương pháp, công cụ, tài liệu và hướng dẫn đội ngũ thực hành để doanh nghiệp tự vận hành sau dự án."),
            ("target", "Giải pháp triển khai được", "Chương trình tư vấn và đào tạo được thiết kế theo tư duy hệ thống, bám sát thực tế và giải quyết trực tiếp bài toán kinh doanh.")]
 com_html = "".join(f'<li class="rule" data-reveal style="--i:{i}">{I[ic]}<h3>{t}</h3><p>{b}</p></li>' for i, (ic, t, b) in enumerate(commits))
-expertise = ["Chiến lược nhân sự và tái cấu trúc tổ chức.",
-             "Hệ thống lương 3P, BSC/KPI, OKR và khung năng lực.",
-             "Đào tạo và phát triển đội ngũ lãnh đạo, quản lý.",
-             "Tuyển dụng và thu hút nhân sự cấp cao.",
-             "Văn hóa doanh nghiệp và quản trị thay đổi.",
-             "AI HR, AI Automation và AI Agent cho quản trị doanh nghiệp."]
+expertise = ["Tư vấn chiến lược, mô hình tổ chức và tái cấu trúc doanh nghiệp.",
+             "Thiết kế hệ thống quản trị hiệu suất: BSC/KPI, OKR, lương 3P.",
+             "Kiến trúc giải pháp AI cho doanh nghiệp: AI Agent, AI Automation.",
+             "Ứng dụng AI vào quản trị con người và vận hành.",
+             "Chuyển đổi số và quản trị thay đổi: ERP, Sale, CRM, HRM.",
+             "Đào tạo năng lực điều hành và AI cho CEO, nhà quản lý."]
 education = ["Thạc sỹ Quản trị kinh doanh.",
              "Cử nhân Luật Kinh tế.",
              "Cử nhân Sư phạm."]
