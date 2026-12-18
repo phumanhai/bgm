@@ -321,7 +321,7 @@ home_body = f'''
 
 <section class="section" id="nguyen-tac" aria-labelledby="nt-title"><div class="container split">
   <div class="section-head"><div data-reveal><p class="eyebrow">Nguyên tắc làm việc</p><h2 id="nt-title">Những điều BGM giữ trong mọi dự~án</h2></div>
-    <figure class="pic split__img" data-unveil>{pic_img("doi-ngu", "", 1280, 1600, "26rem")}</figure></div>
+    <figure class="pic split__img" data-unveil>{pic_img("doi-ngu", "", 1600, 1067, "(min-width:64em) 36rem, 100vw")}</figure></div>
   <ul class="rules">{pr}</ul>
 </div></section>
 
