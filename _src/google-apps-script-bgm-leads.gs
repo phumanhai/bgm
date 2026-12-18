@@ -1,18 +1,22 @@
 // BGM – nhận đăng ký từ form bgm.com.vn: ghi Google Sheet và gửi email báo đăng ký mới.
-// Tạo 17/12/2026, theo cách làm của AIBIZ.
+// Tạo 17/12/2026, theo cách làm của AIBIZ. Cập nhật 18/12/2026: điền sẵn email nhận báo, thêm hàm chạy thử.
 //
-// CÀI ĐẶT (CEO làm bằng tài khoản Google của BGM, khoảng 10 phút):
-// 1. Tạo Google Sheet mới, đặt tên "BGM Leads".
-// 2. Trong Sheet: Tiện ích mở rộng -> Apps Script. Xóa mã mẫu, dán toàn bộ file này. Điền NOTIFY_EMAIL. Lưu.
-// 3. Triển khai -> Tùy chọn triển khai mới -> Loại: Ứng dụng web.
-//    Thực thi với tư cách: Tôi. Người có quyền truy cập: Bất kỳ ai. -> Triển khai -> cấp quyền.
-// 4. Sao chép "URL ứng dụng web" (dạng https://script.google.com/macros/s/.../exec) gửi cho Claude
-//    để điền vào FORM_ENDPOINT trong _src/partials.py.
+// CÀI ĐẶT (CEO làm bằng tài khoản Google của BGM, khoảng 10 phút, không mất phí):
+// 1. Mở sheets.new, đặt tên bảng tính "BGM Leads".
+// 2. Trong Sheet: Tiện ích mở rộng -> Apps Script. Xóa mã mẫu, dán toàn bộ file này. Bấm Lưu (biểu tượng đĩa).
+// 3. Chọn hàm "chayThu" ở thanh trên cùng -> Chạy -> cấp quyền (Xem lại quyền -> chọn tài khoản -> Nâng cao ->
+//    Đi tới dự án -> Cho phép). Kết quả đúng: Sheet có thêm 1 dòng "Chạy thử" và hộp thư NOTIFY_EMAIL nhận 1 email.
+//    Xóa dòng chạy thử đó trong Sheet sau khi kiểm tra.
+// 4. Triển khai -> Tùy chọn triển khai mới -> bánh răng -> Ứng dụng web.
+//    Thực thi với tư cách: Tôi. Người có quyền truy cập: Bất kỳ ai. -> Triển khai.
+// 5. Sao chép "URL ứng dụng web" (dạng https://script.google.com/macros/s/.../exec). Mở URL đó trên trình duyệt:
+//    thấy {"ok":true,"service":"BGM leads"} là được. Gửi URL cho Claude để điền vào FORM_ENDPOINT trong _src/partials.py.
 // SỬA MÃ SAU NÀY: Triển khai -> Quản lý các lần triển khai -> sửa (bút chì) -> Phiên bản mới -> Triển khai
 //   (giữ nguyên URL đang dùng trên website).
+// Giới hạn của Google với tài khoản Gmail thường: khoảng 100 email báo mỗi ngày; Sheet vẫn ghi đủ khi vượt.
 
 var SHEET_NAME = 'BGM Leads';
-var NOTIFY_EMAIL = '';            // email nhận báo đăng ký mới (để trống = không gửi email)
+var NOTIFY_EMAIL = 'phumanhbgm@gmail.com';  // email nhận báo đăng ký mới (để trống = không gửi email)
 var SITE_URL = 'https://bgm.com.vn';
 
 var HEADERS = [
@@ -86,4 +90,13 @@ function doPost(e) {
     } catch (err) { console.error(err); }
   }
   return json_({ ok: true });
+}
+
+// Chạy thử trong trình soạn Apps Script (bước 3 ở đầu file): ghi 1 dòng mẫu và gửi email báo.
+function chayThu() {
+  var res = doPost({ postData: { contents: JSON.stringify({
+    name: 'Chạy thử', phone: '0900000000', consent: 'co', mang_label: 'Khám sức khỏe doanh nghiệp',
+    message: 'Dòng chạy thử, xóa sau khi kiểm tra.', kind: 'consult', page: '/', sid: 'thu-' + Date.now()
+  }) } });
+  console.log(res.getContent());
 }

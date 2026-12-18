@@ -41,7 +41,8 @@ rồi mở http://localhost:8080.
 | `LAUNCH` | `False`: chạy thử, chặn công cụ tìm kiếm, không có CNAME. `True` khi ra mắt trên bgm.com.vn |
 | `RECRUIT_LICENSED`, `LICENSE_TEXT` | Bật lĩnh vực Tuyển dụng nhân sự cấp cao khi có Giấy phép hoạt động dịch vụ việc làm |
 | `SHOW_NEWS` | Bật mục Tin tức khi có bài đầu tiên |
-| `FORM_ENDPOINT` | URL Web App của Apps Script. Để trống thì nút gửi mở email soạn sẵn tới hộp thư BGM |
+| `FORM_ENDPOINT` | URL Web App của Apps Script. Để trống thì form **không gửi được**: bấm gửi chỉ hiện khung hướng dẫn sao chép thông tin và gửi qua Zalo, gọi điện hoặc email. Phải điền trước khi ra mắt |
+| `KHAM_DURATION`, `KHAM_FORMAT`, `KHAM_PRICE` | Thời lượng, hình thức, chi phí của gói mở đầu Khám sức khỏe doanh nghiệp. Ô trống thì web không hiện dòng đó |
 | `GA_ID` | Mã Google Analytics 4. Để trống thì không gắn |
 
 ## Form đăng ký
@@ -53,7 +54,7 @@ Form gửi JSON (Content-Type `text/plain`, để không phát sinh yêu cầu k
 - chặn chèn công thức vào bảng tính;
 - ghi vào Sheet "BGM Leads" và gửi email báo.
 
-Cách cài đặt có ở đầu file `.gs`. Gửi thành công thì trang chuyển sang `/cam-on/`.
+Cách cài đặt có ở đầu file `.gs`. Gửi thành công thì trang chuyển sang `/cam-on/`. Gửi lỗi (mất mạng, quá 20 giây, Apps Script báo lỗi) thì form giữ nguyên thông tin, báo rõ là chưa gửi được và hiện khung gửi qua kênh khác: sao chép thông tin, nhắn Zalo, gọi, email soạn sẵn. Form không bao giờ báo đã gửi khi BGM chưa nhận.
 
 ## Bảo mật
 

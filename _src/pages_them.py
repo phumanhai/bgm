@@ -108,7 +108,7 @@ page("Giới thiệu BGM Management &amp; AI Consulting", "Tầm nhìn, giá tr�
 # =====================================================================
 # CHÍNH SÁCH BẢO MẬT (bản nháp của BGM; cần luật sư rà soát và tên pháp lý trước ngày ra mắt)
 # =====================================================================
-UPDATED = "17/12/2026"
+UPDATED = "18/12/2026"
 ga_text = ("Website dùng Google Analytics 4 để thống kê lượt truy cập ở dạng tổng hợp (trang được xem, nguồn truy cập, loại thiết bị). Công cụ này dùng cookie của Google. Anh/chị có thể chặn cookie trong cài đặt trình duyệt."
            if GA_ID else "Website hiện không dùng cookie quảng cáo hay công cụ theo dõi hành vi người dùng.")
 cs_body = f'''
@@ -139,7 +139,8 @@ cs_body = f'''
   <h2>4. Cơ sở xử lý: sự đồng ý của anh/chị</h2>
   <p>BGM chỉ xử lý thông tin trong biểu mẫu khi anh/chị tích ô đồng ý trước khi gửi. Anh/chị có thể rút lại sự đồng ý bất cứ lúc nào bằng cách gửi email tới <a href="mailto:{EMAIL}">{EMAIL}</a>. Việc rút lại không ảnh hưởng tới việc xử lý đã thực hiện trước đó.</p>
   <h2>5. Nơi lưu trữ và đơn vị cung cấp dịch vụ</h2>
-  <p>Thông tin đăng ký được lưu trong Google Sheets và hộp thư Gmail của BGM. Đây là dịch vụ của Google LLC; máy chủ có thể đặt ngoài lãnh thổ Việt Nam. Website được lưu trữ trên GitHub Pages (GitHub, Inc.) và dùng phông chữ từ Google Fonts; khi tải trang, trình duyệt của anh/chị kết nối tới các dịch vụ này theo cách thông thường của mọi website.</p>
+  <p>Khi anh/chị bấm gửi, biểu mẫu chuyển thông tin tới một ứng dụng Google Apps Script do BGM quản lý. Ứng dụng này ghi thông tin vào Google Sheets và gửi email báo vào hộp thư Gmail của BGM. Đây là dịch vụ của Google LLC; máy chủ có thể đặt ngoài lãnh thổ Việt Nam. Nếu biểu mẫu chưa gửi được, website không tự gửi thông tin đi đâu khác; anh/chị có thể tự sao chép thông tin đã điền để gửi qua Zalo, email hoặc gọi điện. Tin nhắn, email và cuộc gọi anh/chị chủ động gửi được lưu trên dịch vụ tương ứng theo chính sách riêng của nhà cung cấp dịch vụ đó.</p>
+  <p>Website được lưu trữ trên GitHub Pages (GitHub, Inc.) và dùng phông chữ từ Google Fonts; khi tải trang, trình duyệt của anh/chị kết nối tới các dịch vụ này theo cách thông thường của mọi website.</p>
   <p>Chỉ người được BGM giao nhiệm vụ liên hệ khách hàng mới được truy cập thông tin đăng ký.</p>
   <h2>6. Thời gian lưu trữ</h2>
   <p>BGM lưu thông tin đăng ký trong tối đa 24 tháng kể từ lần trao đổi gần nhất, hoặc ngắn hơn nếu anh/chị yêu cầu xóa. Thông tin liên quan đến hợp đồng đã ký được lưu theo thời hạn pháp luật về kế toán, thuế quy định.</p>
@@ -274,4 +275,6 @@ open(os.path.join(OUT, "llms.txt"), "w", encoding="utf-8", newline="\n").write(l
 cname = os.path.join(OUT, "CNAME")
 if LAUNCH: open(cname, "w", encoding="utf-8", newline="\n").write("bgm.com.vn\n")
 elif os.path.exists(cname): os.remove(cname)
+if LAUNCH and not FORM_ENDPOINT:
+    print("CẢNH BÁO: LAUNCH = True nhưng FORM_ENDPOINT trống, form trên web chưa gửi được tới BGM (chỉ hiện khung gửi qua Zalo/email).")
 print("sitemap:", sum(1 for _, _, sm in PAGES if sm), "trang · LAUNCH =", LAUNCH, "· RECRUIT =", SHOW_RECRUIT, "· FORM =", bool(FORM_ENDPOINT))

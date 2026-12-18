@@ -116,9 +116,20 @@
     else if (href.indexOf('mailto:') === 0) track('click_email');
   });
 
-  // Form đăng ký: kiểm tra khi rời ô và khi gửi; lỗi hiện ngay dưới ô
+  // Nút "Đăng ký khám…" ở thẻ gói mở đầu: chọn sẵn lĩnh vực tương ứng trong form
+  document.addEventListener('click', function(e){
+    var a = e.target.closest && e.target.closest('[data-pick]'); if (!a) return;
+    var r = document.querySelector('[data-lead-form] [name=mang][value="' + a.getAttribute('data-pick') + '"]');
+    if (r) r.checked = true;
+  });
+
+  // Form đăng ký: kiểm tra khi rời ô và khi gửi; lỗi hiện ngay dưới ô.
+  // Có ENDPOINT (Apps Script): gửi thật, thành công mới chuyển sang trang cảm ơn.
+  // Không có ENDPOINT hoặc gửi lỗi: KHÔNG báo đã gửi; hiện khung "gửi qua kênh khác" (sao chép, Zalo, gọi, email).
   document.querySelectorAll('[data-lead-form]').forEach(function(form){
     var status = form.querySelector('[data-status]'), btn = form.querySelector('[type=submit]');
+    var alt = form.querySelector('[data-alt]'), altMsg = form.querySelector('[data-alt-msg]'), altTitle = form.querySelector('[data-alt-title]');
+    var copyBtn = form.querySelector('[data-copy]'), copyStatus = form.querySelector('[data-copy-status]'), mailA = form.querySelector('[data-mailto]');
     var sid = (window.crypto && crypto.randomUUID) ? crypto.randomUUID() : String(Date.now()) + Math.random().toString(16).slice(2);
     var rules = {
       name: function(v){ return v.trim().length > 1; },
@@ -142,16 +153,39 @@
       d.utm_source = utm.utm_source || ''; d.utm_medium = utm.utm_medium || ''; d.utm_campaign = utm.utm_campaign || ''; d.referrer = utm.referrer || '';
       return d;
     }
-    function mailtoFallback(d){
-      var lines = ['Họ và tên: ' + d.name, 'Chức danh: ' + (d.role || ''), 'Công ty: ' + (d.company || ''), 'Quy mô: ' + (d.size || ''),
-        'Điện thoại/Zalo: ' + d.phone, 'Email: ' + (d.email || ''), 'Lĩnh vực quan tâm: ' + (d.mang_label || ''),
-        (d.position ? 'Vị trí cần tuyển: ' + d.position : ''), 'Nội dung: ' + (d.message || ''), '', 'Gửi từ trang: ' + location.href];
-      var subject = 'Đăng ký tư vấn từ website BGM – ' + d.name;
-      location.href = 'mailto:' + EMAIL + '?subject=' + encodeURIComponent(subject) + '&body=' + encodeURIComponent(lines.filter(function(x){ return x !== null; }).join('\n'));
-      status.textContent = 'Máy của anh/chị đã mở thư soạn sẵn gửi tới ' + EMAIL + '. Vui lòng bấm Gửi trong ứng dụng email. Nếu không thấy thư, anh/chị có thể nhắn Zalo hoặc gọi hotline.';
+    function summary(d){
+      return ['Đăng ký từ website BGM',
+        'Họ và tên: ' + d.name, d.role ? 'Chức danh: ' + d.role : '', d.company ? 'Công ty: ' + d.company : '', d.size ? 'Quy mô: ' + d.size : '',
+        'Điện thoại/Zalo: ' + d.phone, d.email ? 'Email: ' + d.email : '', d.mang_label ? 'Lĩnh vực quan tâm: ' + d.mang_label : '',
+        d.position ? 'Vị trí cần tuyển: ' + d.position : '', d.level ? 'Cấp bậc: ' + d.level : '', d.place ? 'Địa điểm: ' + d.place : '',
+        d.when ? 'Thời điểm cần người: ' + d.when : '', d.confidential === 'co' ? 'Tuyển kín: Có' : '',
+        d.message ? 'Nội dung: ' + d.message : ''].filter(Boolean).join('\n');
     }
-    function done(){ var t = form.getAttribute('data-thanks'); track('generate_lead', { form: form.getAttribute('data-kind') }); if (t) location.href = t; }
+    // Khung "gửi qua kênh khác": dùng khi chưa nối Apps Script hoặc khi gửi lỗi
+    function showAlt(title, msg, d){
+      var text = summary(d);
+      if (mailA) mailA.href = 'mailto:' + EMAIL + '?subject=' + encodeURIComponent('Đăng ký từ website BGM – ' + d.name) + '&body=' + encodeURIComponent(text);
+      if (copyBtn) copyBtn.onclick = function(){
+        var ok = function(){ copyStatus.textContent = 'Đã sao chép. Anh/chị mở Zalo hoặc email và dán nội dung để gửi cho BGM.'; };
+        var bad = function(){ copyStatus.textContent = 'Máy chưa cho phép sao chép tự động. Anh/chị vui lòng nhắn Zalo hoặc gọi ' + (alt.getAttribute('data-phone') || 'hotline') + '.'; };
+        if (navigator.clipboard && window.isSecureContext) navigator.clipboard.writeText(text).then(ok, bad);
+        else { try { var t = document.createElement('textarea'); t.value = text; t.setAttribute('readonly', ''); t.style.position = 'fixed'; t.style.opacity = '0';
+          document.body.appendChild(t); t.select(); var r = document.execCommand('copy'); document.body.removeChild(t); r ? ok() : bad(); } catch (_) { bad(); } }
+      };
+      altTitle.textContent = title; altMsg.textContent = msg; copyStatus.textContent = '';
+      alt.hidden = false; status.textContent = title;
+      alt.scrollIntoView({ behavior: reduce ? 'auto' : 'smooth', block: 'nearest' });
+      try { alt.focus({ preventScroll: true }); } catch (_) { alt.focus(); }
+      track('lead_fallback', { form: form.getAttribute('data-kind'), reason: ENDPOINT ? 'error' : 'no_endpoint' });
+    }
+    function done(){ var t = form.getAttribute('data-thanks'); track('generate_lead', { form: form.getAttribute('data-kind') });
+      status.textContent = 'Đã gửi thành công. BGM sẽ liên hệ lại với anh/chị.'; if (t) location.href = t; }
     function unlock(){ btn.disabled = false; btn.removeAttribute('aria-busy'); }
+    var MSG = {
+      rate_limited: 'Số điện thoại này đã gửi nhiều lần trong một giờ, nên hệ thống tạm dừng nhận thêm. Các lần gửi trước BGM đã nhận. Nếu cần trao đổi ngay, anh/chị vui lòng nhắn Zalo hoặc gọi.',
+      missing_required: 'Hệ thống chưa nhận được họ tên hoặc số điện thoại. Anh/chị vui lòng kiểm tra lại, hoặc gửi qua kênh dưới đây.',
+      no_consent: 'Anh/chị cần tích ô đồng ý để BGM được dùng thông tin liên hệ.'
+    };
 
     form.addEventListener('submit', function(e){
       e.preventDefault(); var first = null;
@@ -159,16 +193,26 @@
       if (first){ first.focus(); status.textContent = 'Còn thông tin chưa hợp lệ, vui lòng xem lại các ô được đánh dấu.'; return; }
       var d = collect();
       if (d.website) { done(); return; }  // ô bẫy: máy gửi tự động
+      alt.hidden = true;
+      if (!ENDPOINT) {
+        showAlt('Biểu mẫu trực tuyến chưa nhận được thông tin', 'Thông tin anh/chị điền CHƯA được gửi tới BGM. Anh/chị vui lòng bấm “Sao chép thông tin đã điền” rồi dán vào Zalo hoặc email, hoặc gọi trực tiếp cho BGM.', d);
+        return;
+      }
       btn.disabled = true; btn.setAttribute('aria-busy', 'true');  // khóa nút để không gửi trùng
-      if (!ENDPOINT) { mailtoFallback(d); setTimeout(unlock, 3000); return; }
       status.textContent = 'Đang gửi…';
-      var ctrl = ('AbortController' in window) ? new AbortController() : null, timer = setTimeout(function(){ if (ctrl) ctrl.abort(); }, 15000);
-      // text/plain để không phát sinh yêu cầu kiểm tra CORS; Apps Script trả JSON {ok}
-      fetch(ENDPOINT, { method: 'POST', headers: { 'Content-Type': 'text/plain;charset=utf-8' }, body: JSON.stringify(d), signal: ctrl ? ctrl.signal : undefined })
-        .then(function(r){ return r.json(); })
-        .then(function(res){ clearTimeout(timer); if (res && res.ok) done(); else throw new Error((res && res.error) || 'loi'); })
-        .catch(function(){ clearTimeout(timer); unlock();
-          status.innerHTML = 'Chưa gửi được do lỗi kết nối. Anh/chị vui lòng thử lại, hoặc <a href="mailto:' + EMAIL + '">gửi email</a> / nhắn Zalo để BGM liên hệ.'; });
+      var ctrl = ('AbortController' in window) ? new AbortController() : null, timer = setTimeout(function(){ if (ctrl) ctrl.abort(); }, 20000);
+      // text/plain để không phát sinh yêu cầu kiểm tra CORS; Apps Script trả JSON {ok, error}
+      fetch(ENDPOINT, { method: 'POST', headers: { 'Content-Type': 'text/plain;charset=utf-8' }, body: JSON.stringify(d), redirect: 'follow', signal: ctrl ? ctrl.signal : undefined })
+        .then(function(r){ if (!r.ok) throw new Error('http_' + r.status); return r.json(); })
+        .then(function(res){ clearTimeout(timer);
+          if (res && res.ok) { done(); return; }
+          unlock(); var code = (res && res.error) || '';
+          if (code === 'no_consent') { status.textContent = MSG.no_consent; var c = form.querySelector('[name=consent]'); if (c) { check(c); c.focus(); } return; }
+          showAlt('Chưa gửi được', MSG[code] || 'Hệ thống nhận đăng ký đang gặp lỗi. Thông tin anh/chị điền chưa tới BGM. Anh/chị vui lòng thử lại sau ít phút, hoặc gửi qua kênh dưới đây.', d); })
+        .catch(function(err){ clearTimeout(timer); unlock();
+          var timeout = err && err.name === 'AbortError';
+          showAlt('Chưa gửi được', (timeout ? 'Mạng phản hồi quá lâu' : 'Không kết nối được tới hệ thống nhận đăng ký') +
+            ', nên thông tin anh/chị điền chưa tới BGM. Anh/chị vui lòng bấm Gửi lại, hoặc gửi qua kênh dưới đây.', d); });
     });
   });
 })();

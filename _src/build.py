@@ -282,6 +282,12 @@ home_body = f'''
   </div>
 </div></section>
 
+<section class="section section--white" id="bat-dau" aria-labelledby="bd-title"><div class="container offer-home">
+  <div class="section-head" data-reveal><p class="eyebrow">Bắt đầu từ đâu</p><h2 id="bd-title">Bắt~đầu bằng một lần khám sức~khỏe doanh~nghiệp</h2>
+    <p class="lead">Trước khi đề xuất giải pháp, BGM cùng Ban điều hành đánh giá hiện trạng theo năm trụ của BGM-OS. Kết quả khám cho biết việc nào nên làm trước, việc nào để sau.</p></div>
+  <div data-reveal style="--i:1">{kham_offer("#dang-ky", OS_PAGE + "#kham", heading_tag="h3")}</div>
+</div></section>
+
 <section class="section" id="nguyen-tac" aria-labelledby="nt-title"><div class="container split">
   <div class="section-head"><div data-reveal><p class="eyebrow">Nguyên tắc làm việc</p><h2 id="nt-title">Những điều BGM giữ trong mọi dự~án</h2></div>
     <figure class="pic split__img" data-unveil>{pic_img("doi-ngu", "", 1280, 1600, "26rem")}</figure></div>
@@ -324,7 +330,7 @@ os_principles = [("Đánh giá trước, đề xuất sau", "Mỗi dự án bắ
                  ("AI trong từng bước, đo bằng kết quả", "AI hỗ trợ ở cả năm trụ. Hiệu quả được đo bằng kết quả vận hành đã thống nhất từ đầu.")]
 osp = "".join(f'<li class="principle" data-reveal style="--i:{i}"><b aria-hidden="true">{i+1}</b><h3><span class="visually-hidden">{i+1}. </span>{t}</h3><p>{b}</p></li>' for i, (t, b) in enumerate(os_principles))
 
-exam_steps = ["Phiếu khám theo năm trụ.", "Phỏng vấn Ban điều hành.", "Chấm điểm từng trụ theo thang 1–5.", "Bản đồ ưu tiên: việc nào làm trước, việc nào để sau."]
+exam_steps = KHAM_STEPS  # nguồn chung với thẻ gói mở đầu (partials.py)
 exam_q = [("S", "Chiến lược &amp; Mục tiêu", ["Mục tiêu năm đã được lượng hóa bằng con số và giao xuống từng phòng ban chưa?", "Doanh nghiệp có họp rà soát kế hoạch định kỳ không?"]),
           ("O", "Tổ chức &amp; Phân quyền", ["Sơ đồ tổ chức có được cập nhật theo thực tế không?", "Bao nhiêu quyết định phải chờ chủ doanh nghiệp phê duyệt?"]),
           ("P", "Con người &amp; Lãnh đạo", ["Quản lý cấp trung đã có KPI và lộ trình phát triển chưa?", "Vị trí then chốt đã có người kế nhiệm chưa?"]),
@@ -429,8 +435,7 @@ os_body = f'''
     <h3>Bước khám gồm</h3>
     <ol class="exam__steps">{es}</ol>
     <p class="exam__ai">AI hỗ trợ tổng hợp kết quả khảo sát và phân tích tài liệu nội bộ (khi doanh nghiệp đồng ý cung cấp).</p>
-    <p class="exam__todo">{todo("CUNG CẤP", "thời gian, hình thức và chi phí của bước khám (chưa đăng khi chưa xác nhận)")}</p>
-    <a class="btn btn--primary btn--wrap" href="#dang-ky">{KHAM} {A}</a>
+    {kham_offer("#dang-ky")}
   </div>
   <div class="exam__sheet" data-reveal style="--i:1">
     <h3>Một số câu~hỏi khám theo từng trụ</h3>
