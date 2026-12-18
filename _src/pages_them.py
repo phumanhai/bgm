@@ -45,7 +45,7 @@ gt_body = f'''
 
 <section class="section section--white" id="bgm-la-ai" aria-labelledby="la-title"><div class="container">
   <div class="section-head" data-reveal><p class="eyebrow">BGM là ai</p><h2 id="la-title">Đơn~vị tư~vấn quản~trị và AI cho doanh~nghiệp</h2>
-    <p class="lead">BGM là viết tắt của <strong>Business Growth Management</strong>, quản trị cho tăng trưởng. Tên gọi nói lên điều BGM theo đuổi: giúp doanh nghiệp xây nền tảng quản trị vững từ bên trong, có hệ thống nhưng vừa với sức khỏe của từng doanh nghiệp, và đưa AI vào quản trị để tạo hiệu quả thật.</p>
+    <p class="lead">BGM là viết tắt của <strong>Business Growth Model</strong>, mô hình tăng trưởng doanh nghiệp. Tên gọi nói lên điều BGM theo đuổi: giúp doanh nghiệp xây nền tảng quản trị vững từ bên trong, có hệ thống nhưng vừa với sức khỏe của từng doanh nghiệp, và đưa AI vào quản trị để tạo hiệu quả thật.</p>
     <p class="lead" style="margin-top:var(--sp-4)">Cách làm của BGM gồm 4 điểm:</p></div>
   <ul class="mini-rules mini-rules--2">{who_html}</ul>
 </div></section>
@@ -288,7 +288,7 @@ llms = f"""# {ORG_NAME} (BGM)
 
 > {_md(PAGE_META["/"][1])}
 
-Pháp nhân: {LEGAL_NAME}. Thương hiệu: BGM (viết tắt của Business Growth Management, quản trị cho tăng trưởng), định vị Management & AI Consulting.
+Pháp nhân: {LEGAL_NAME}. Thương hiệu: BGM (viết tắt của Business Growth Model, mô hình tăng trưởng doanh nghiệp), định vị Management & AI Consulting.
 Khách hàng: chủ doanh nghiệp và đội ngũ quản lý tại Việt Nam.
 Cách làm: mỗi dự án bắt đầu bằng bước khám sức khỏe doanh nghiệp; giải pháp được chọn theo giai đoạn phát triển (phương pháp BGM-OS).
 

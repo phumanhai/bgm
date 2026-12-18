@@ -337,7 +337,7 @@ def csp():
             "object-src 'none'; upgrade-insecure-requests") % (" ".join(script), " ".join(img), " ".join(connect))
 
 ORG_LD = {
-    "@type": "ProfessionalService", "@id": SITE + "/#org", "name": ORG_NAME, "alternateName": ["BGM", "Business Growth Management"], "legalName": LEGAL_NAME,
+    "@type": "ProfessionalService", "@id": SITE + "/#org", "name": ORG_NAME, "alternateName": ["BGM", "Business Growth Model"], "legalName": LEGAL_NAME,
     "url": SITE + "/", "logo": SITE + "/assets/brand/icon-512.png", "image": SITE + "/assets/brand/og-image-1200x630.png",
     "email": EMAIL, "telephone": TEL, "areaServed": "VN",
     "address": {"@type": "PostalAddress", "streetAddress": "Khu đô thị Việt Hưng, Phường Việt Hưng", "addressLocality": "Hà Nội", "addressCountry": "VN"},
