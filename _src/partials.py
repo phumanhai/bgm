@@ -156,14 +156,15 @@ def header(current="", cta=("Đăng ký tư vấn", "#dang-ky"), path=""):
                    '<ul class="mm__sub" id="mm-sub-%s"%s>%s</ul></li>') % (
                    h, cur(k, h), t, "true" if opened else "false", k, chev, name, k, "" if opened else " hidden", links)
     return f'''<a class="skip-link" href="#noi-dung">Bỏ qua tới nội dung</a>
-<aside class="topbar on-dark" aria-label="Liên hệ nhanh"><div class="container">
-  <ul>
-    <li><a href="tel:{TEL}">{I["phone"]} Hotline: {PHONE}</a></li>
-    <li><a href="{ZALO}" target="_blank" rel="noopener">{I["chat"]} Zalo</a></li>
-    <li><a href="mailto:{EMAIL}">{I["mail"]} Email: {EMAIL}</a></li>
-  </ul>
-  <span>Management &amp; AI Consulting</span>
+<aside class="topbar on-dark" aria-label="Thông báo"><div class="container">
+  <p class="topbar__offer"><i aria-hidden="true"></i><b>Khám sức khỏe doanh nghiệp miễn phí</b><span class="topbar__sub"> · 2 giờ cùng Ban điều hành, biết nên bắt đầu từ đâu</span>
+    <a href="{OS_PAGE}#kham">Tìm hiểu {I["arrow"]}</a></p>
+  <a class="topbar__mail" href="mailto:{EMAIL}">{I["mail"]} {EMAIL}</a>
 </div></aside>
+<div class="float-contact" aria-label="Liên hệ nhanh" role="group">
+  <a class="float-contact__btn float-contact__btn--zalo" href="{ZALO}" target="_blank" rel="noopener" aria-label="Nhắn Zalo cho BGM: {PHONE}"><span class="float-contact__zalo" aria-hidden="true">Zalo</span><span class="float-contact__tip" aria-hidden="true">Nhắn Zalo</span></a>
+  <a class="float-contact__btn float-contact__btn--call" href="tel:{TEL}" aria-label="Gọi hotline BGM: {PHONE}">{I["phone"]}<span class="float-contact__tip" aria-hidden="true">{PHONE}</span></a>
+</div>
 <header class="site-header" id="site-header"><div class="container">
   {brand()}
   <nav class="nav" aria-label="Menu chính"><ul>{items}</ul></nav>
