@@ -708,8 +708,9 @@ dt_body = f'''
   <div class="programs">{pg}</div>
 </div></section>
 
-<section class="section" id="danh-cho-ai" aria-labelledby="dca-title"><div class="container split">
-  <div class="section-head" data-reveal><p class="eyebrow">Dành cho ai</p><h2 id="dca-title">Đội~ngũ dẫn~dắt doanh~nghiệp</h2></div>
+<section class="section" id="danh-cho-ai" aria-labelledby="dca-title"><div class="container split split--align">
+  <div class="section-head"><div data-reveal><p class="eyebrow">Dành cho ai</p><h2 id="dca-title">Đội~ngũ dẫn~dắt doanh~nghiệp</h2></div>
+    <figure class="pic split__img" style="aspect-ratio:1983/793" data-unveil>{pic_img("dao-tao-danh-cho-ai", "", 1600, 640, "(min-width:64em) 36rem, 100vw")}</figure></div>
   <div data-reveal style="--i:1"><ul class="check-list">{li(who_dt)}</ul></div>
 </div>
 <div class="container">{os_link(["G6"], "Đào tạo là công cụ <strong>G6 · Phát triển quản lý &amp; lãnh đạo</strong>, thuộc trụ Con người &amp; Lãnh đạo: đào tạo quản lý, lãnh đạo và AI; văn hóa và phong cách lãnh đạo; đội ngũ kế cận.")}</div></section>
@@ -781,8 +782,9 @@ td_body = f'''
 
 {pkg_section("td", "2 nhóm vị~trí BGM tìm~kiếm", "Cách làm giống nhau ở nguyên tắc, khác nhau ở mức độ phân tích vị trí và yêu cầu bảo mật.")}
 
-<section class="section section--white" id="khi-nao" aria-labelledby="kn2-title"><div class="container split">
-  <div class="section-head" data-reveal><p class="eyebrow">Khi nào doanh nghiệp nên dùng</p><h2 id="kn2-title">Các trường~hợp nên sử~dụng dịch~vụ</h2></div>
+<section class="section section--white" id="khi-nao" aria-labelledby="kn2-title"><div class="container split split--align">
+  <div class="section-head"><div data-reveal><p class="eyebrow">Khi nào doanh nghiệp nên dùng</p><h2 id="kn2-title">Các trường~hợp nên sử~dụng dịch~vụ</h2></div>
+    <figure class="pic split__img" style="aspect-ratio:1774/887" data-unveil>{pic_img("tuyen-dung-khi-nao", "", 1600, 800, "(min-width:64em) 36rem, 100vw")}</figure></div>
   <ul class="check-list" data-reveal style="--i:1">{li(when_td)}</ul>
 </div></section>
 
@@ -869,8 +871,9 @@ ai_body = f'''
 
 {pkg_section("ai", "3 gói giải~pháp AI", "Doanh nghiệp chưa có định hướng nên bắt đầu từ AI Business Audit; doanh nghiệp đã rõ bài toán có thể đi thẳng vào gói triển khai.")}
 
-<section class="section section--white" id="van-de" aria-labelledby="vd-title"><div class="container split">
-  <div class="section-head" data-reveal><p class="eyebrow">Vấn đề thường gặp</p><h2 id="vd-title">Vấn đề doanh~nghiệp thường gặp khi ứng~dụng AI</h2></div>
+<section class="section section--white" id="van-de" aria-labelledby="vd-title"><div class="container split split--align">
+  <div class="section-head"><div data-reveal><p class="eyebrow">Vấn đề thường gặp</p><h2 id="vd-title">Vấn đề doanh~nghiệp thường gặp khi ứng~dụng AI</h2></div>
+    <figure class="pic split__img" style="aspect-ratio:2000/667" data-unveil>{pic_img("ai-van-de", "", 1600, 534, "(min-width:64em) 36rem, 100vw")}</figure></div>
   <ul class="check-list" data-reveal style="--i:1">{li(prob_ai, DOT)}</ul>
 </div></section>
 

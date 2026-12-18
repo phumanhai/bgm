@@ -1282,3 +1282,9 @@ p,li,dd,figcaption,.lead{text-wrap:pretty}
 /* Tên khóa học: bỏ gạch chân (CEO 18/12), đổi màu khi rê chuột */
 .program h3 a{color:inherit;text-decoration:none;transition:color .2s}
 .program h3 a:hover{color:var(--c-orange-ink,var(--c-orange))}
+/* split--align: giữ trọn ảnh (không cắt), đẩy ảnh xuống để đáy ảnh thẳng hàng với đáy cột chữ (CEO 19/12) */
+@media (min-width:64em){
+  .split--align{align-items:stretch}
+  .split--align .section-head{position:static;display:flex;flex-direction:column;gap:var(--sp-6)}
+  .split--align .split__img{margin-top:auto}
+}
