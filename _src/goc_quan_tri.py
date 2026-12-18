@@ -107,12 +107,21 @@ def post_img(p, sizes, lazy=True):
     load = ' loading="lazy" decoding="async"' if lazy else ' fetchpriority="high"'
     if "/" in p["img"] or "." in p["img"]:
         return f'<img src="{p["img"]}" alt="{alt}" width="1600" height="900"{load}>'
-    return pic_img(p["img"], alt, 1600, 1067, sizes, lazy=lazy)
+    return pic_img(p["img"], alt, *_img_size(p["img"]), sizes, lazy=lazy)
+
+def _img_size(name):
+    """Kích thước thật của assets/img/<name>-1600.webp (ảnh bìa bài viết thường là 16:9 = 1600x900)."""
+    f = os.path.join(HERE, "..", "assets", "img", f"{name}-1600.webp")
+    try:
+        from PIL import Image
+        with Image.open(f) as im: return im.size
+    except Exception:
+        return (1600, 900) if name.startswith("bai-viet-") else (1600, 1067)
 
 def post_img_url(p):
     if not p["img"]: return None
     return (SITE + (p["img"] if p["img"].startswith("/") else "/" + p["img"]), 1600, 900) if ("/" in p["img"] or "." in p["img"]) \
-        else (f"{SITE}/assets/img/{p['img']}-1600.webp", 1600, 1067)
+        else (f"{SITE}/assets/img/{p['img']}-1600.webp", *_img_size(p["img"]))
 
 POSTS = sorted((parse_post(f) for f in os.listdir(BLOG_DIR) if f.endswith(".md") and f != "HUONG-DAN.md" and not f.startswith("_")),
                key=lambda p: (p["date"], p["title"]), reverse=True) if SHOW_BLOG and os.path.isdir(BLOG_DIR) else []

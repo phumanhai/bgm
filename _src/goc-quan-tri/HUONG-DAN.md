@@ -36,11 +36,35 @@ tom_tat:
 | `chuyen_muc` | Có | Một trong: Quản trị nhân sự · Lương 3P & KPI · Đào tạo lãnh đạo · AI cho doanh nghiệp · Tái cấu trúc tổ chức. Thêm chuyên mục ở `BLOG_CATS` trong `_src/goc_quan_tri.py` |
 | `ngay_dang` | Có | Dạng `năm-tháng-ngày` |
 | `ngay_cap_nhat` | Không | Sửa ngày này mỗi khi cập nhật nội dung đáng kể |
-| `anh` | Không | Ảnh bìa. Hai cách: tên bộ ảnh có sẵn trong `assets/img/` (vd. `dao-tao`, dùng file `-800.webp` và `-1600.webp`), hoặc đường dẫn một file, vd. `/assets/img/bai-viet/ke-hoach-nam.webp` (nên 1600 x 900, định dạng webp, dưới 200 KB) |
+| `anh` | Không | Ảnh bìa, tỷ lệ 16:9. Ghi tên bộ ảnh trong `assets/img/`, vd. `bai-viet-ke-hoach-nam` (dùng file `-800.webp` và `-1600.webp`). Cách tạo ảnh: xem mục "Ảnh bìa bằng Canva AI" bên dưới |
 | `anh_mo_ta` | Không | Mô tả ảnh. Ảnh tạo bằng AI thì ghi "(ảnh minh họa)" |
 | `tom_tat` | Không | 3–5 ý, hiện thành khung "Tóm tắt nhanh" đầu bài |
 | `duong_dan` | Không | Đặt đường dẫn khác tên file |
 | `bai_mau` | Không | `co` = bài mẫu: hiện nhãn "Bài mẫu", không vào sitemap, RSS và không cho Google lập chỉ mục. Bài thật bỏ dòng này |
+
+## Ảnh bìa bằng Canva AI
+
+Ảnh bìa bài mới tạo bằng **Canva AI** (công cụ tạo ảnh trong Canva), không tự vẽ.
+
+1. Trong Canva, mở công cụ tạo ảnh AI, chọn tỷ lệ **16:9**, dán prompt mẫu dưới đây và sửa phần trong ngoặc vuông theo nội dung bài.
+2. Chọn ảnh ưng ý nhất, tải về dạng JPG hoặc PNG, độ phân giải lớn nhất.
+3. Chạy lệnh (thay tên file và tên ảnh):
+
+```
+python3 _src/anh_bai_viet.py ~/Downloads/anh-canva.jpg bai-viet-ke-hoach-nam
+```
+
+Lệnh tự cắt đúng 16:9 và xuất hai file webp nhẹ (800 và 1600 px) vào `assets/img/`.
+
+4. Trong đầu bài ghi `anh: bai-viet-ke-hoach-nam` và `anh_mo_ta: ... (ảnh minh họa)`.
+
+**Prompt mẫu** (viết tiếng Anh cho ảnh đẹp hơn):
+
+```
+Realistic editorial business photograph, 16:9. [Bối cảnh: a modern office meeting room in Hanoi, Vietnam]. [Nhân vật và hành động: a Vietnamese management consultant in his 40s, navy suit, discussing (chủ đề bài, vd. an annual business plan / a KPI dashboard / an organization chart) with two Vietnamese business owners]. Documents and screens show abstract shapes only. Natural daylight, color palette dominated by deep navy blue and clean white, with a small warm orange accent. Calm, trustworthy, professional mood, shallow depth of field, 35mm lens, authentic and candid. Absolutely no text, letters, numbers, logos or watermarks anywhere in the image.
+```
+
+Lưu ý: không có chữ trong ảnh (chữ do AI tạo thường sai chính tả); người trong ảnh là người Việt, bối cảnh văn phòng Việt Nam; tránh ảnh giống người thật có tên tuổi.
 
 ## Cách viết nội dung
 
