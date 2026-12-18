@@ -122,6 +122,7 @@ def founder_exp(title=True, intro="18 năm ở các vị trí quản lý tại d
   <p class="exp__intro">{intro}</p>
   <p class="exp__roles"><strong>Vai trò đã đảm nhiệm:</strong> Quản lý Đào tạo, Giám đốc Nhân sự, Giám đốc Vận hành.</p>
   <p class="exp__roles"><strong>Hoạt động hiệp hội:</strong> Nguyên Trưởng ban Đào tạo và Phát triển, Ban Thu hút và Tuyển dụng nhân tài - Hiệp hội nhân sự HRA.</p>
+  <p class="exp__roles"><strong>Dự án chuyển đổi số:</strong> Tham gia triển khai các dự án chuyển đổi số quản trị nhân sự (HRM) và ERP SAP S/4HANA.</p>
   <p class="exp__label">Các tập đoàn đã làm việc và lĩnh vực kinh doanh</p>
   <dl>
     <div><dt>IT Japan Academy</dt><dd>Công nghệ thông tin, đào tạo.</dd></div>
@@ -130,7 +131,7 @@ def founder_exp(title=True, intro="18 năm ở các vị trí quản lý tại d
     <div><dt>Eurowindow</dt><dd>Sản xuất, thi công hệ thống cửa và vách kính, bất động sản, trung tâm thương mại.</dd></div>
     <div><dt>Mavin Group</dt><dd>Thức ăn chăn nuôi, chăn nuôi, thực phẩm, dược thú y.</dd></div>
     <div><dt>Vinphaco</dt><dd>Sản xuất, phân phối dược phẩm kênh ETC, OTC và xuất khẩu.</dd></div>
-    <div><dt>A&amp;T Group</dt><dd>Bất động sản, dịch vụ phi hàng không, thương mại và dịch vụ.</dd></div>
+    <div><dt>A&amp;T Group</dt><dd>Chủ đầu tư Bất động sản, Dịch vụ phi hàng không, Quản lý và vận hành bất động sản.</dd></div>
   </dl>
 </div>'''
 FOUNDER_EXP = founder_exp()
@@ -592,7 +593,7 @@ tv_body = f'''
 <section class="section section--white" aria-labelledby="kn-title"><div class="container split">
   <div class="section-head" data-reveal><p class="eyebrow">Kinh nghiệm của chuyên gia sáng lập</p><h2 id="kn-title">Ngô~Phú~Mạnh</h2></div>
   <div data-reveal style="--i:1">
-    <p class="lead">Chuyên gia sáng lập BGM, ông Ngô Phú Mạnh, có 18 năm ở các vị trí quản lý, từng đảm nhiệm các vai trò Quản lý Đào tạo, Giám đốc Nhân sự, Giám đốc Vận hành tại các tập đoàn IT Japan Academy, Trí Việt, Thaco - Trường Hải, Eurowindow, Mavin Group, Vinphaco và A&amp;T Group. Ông nguyên là Trưởng ban Đào tạo và Phát triển, Ban Thu hút và Tuyển dụng nhân tài - Hiệp hội nhân sự HRA.</p>
+    <p class="lead">Chuyên gia sáng lập BGM, ông Ngô Phú Mạnh, có 18 năm ở các vị trí quản lý, từng đảm nhiệm các vai trò Quản lý Đào tạo, Giám đốc Nhân sự, Giám đốc Vận hành tại các tập đoàn IT Japan Academy, Trí Việt, Thaco - Trường Hải, Eurowindow, Mavin Group, Vinphaco và A&amp;T Group. Ông nguyên là Trưởng ban Đào tạo và Phát triển, Ban Thu hút và Tuyển dụng nhân tài - Hiệp hội nhân sự HRA. Ông từng tham gia triển khai các dự án chuyển đổi số quản trị nhân sự (HRM) và ERP SAP S/4HANA.</p>
     <p style="margin-top:var(--sp-4)"><a class="link-arrow" href="https://ngophumanh.com" target="_blank" rel="noopener">Xem hồ sơ chuyên gia tại ngophumanh.com {A}<span class="visually-hidden">(mở tab mới)</span></a></p>
   </div>
 </div></section>
