@@ -39,7 +39,7 @@ SUBS[("tvqt", "chien-luoc-ke-hoach-nam")] = dict(
  faqs=[("Nên lập kế hoạch năm vào thời điểm nào?", "Thường vào quý cuối của năm trước để kịp phân bổ mục tiêu và ngân sách. Doanh nghiệp cũng có thể điều chỉnh kế hoạch giữa năm khi thị trường hoặc nguồn lực thay đổi lớn."),
        ("AOP khác gì bản kế hoạch doanh thu?", "Kế hoạch doanh thu chỉ nêu con số cần đạt. AOP (kế hoạch hoạt động năm) nêu thêm cách đạt: chương trình hành động, người chịu trách nhiệm, nguồn lực, ngân sách và mốc kiểm tra."),
        ("Doanh nghiệp nhỏ có cần làm AOP không?", "Có, ở mức vừa sức. Với doanh nghiệp nhỏ, AOP có thể chỉ gồm vài mục tiêu trọng tâm và một bảng kế hoạch hành động, miễn là rõ ai làm gì, khi nào và cần bao nhiêu nguồn lực."),
-       ("Sau khi có kế hoạch, BGM có hỗ trợ phân bổ KPI không?", "Có. Phân bổ mục tiêu xuống từng đơn vị thuộc gói Hệ thống mục tiêu BSC/KPI, OKR; hai gói thường được làm nối tiếp nhau.")],
+       ("Sau khi có kế hoạch, BGM có hỗ trợ phân bổ KPI không?", "Có. Phân bổ mục tiêu xuống từng đơn vị thuộc gói Hệ thống mục tiêu BSC/KPI, OKR; 2 gói thường được làm nối tiếp nhau.")],
  posts=["tai-cau-truc-to-chuc-khi-nao-va-lam-the-nao", "dau-hieu-can-chuan-hoa-he-thong-nhan-su"], docs=["checklist-he-thong-nhan-su"],
  cta_h="Bắt~đầu kế~hoạch năm bằng một buổi trao~đổi", cta_sub="Anh/chị cho biết định hướng và những trở ngại đang gặp. BGM sẽ trao đổi để xác định phạm vi phù hợp với nguồn lực.")
 
@@ -65,7 +65,7 @@ SUBS[("tvqt", "bsc-kpi-okr")] = dict(
         ("Thiết kế mục tiêu cấp doanh nghiệp", "Cùng Ban điều hành chọn mục tiêu và chỉ số trọng tâm từ chiến lược, kế hoạch năm."),
         ("Phân bổ xuống đơn vị và vị trí", "Làm việc với từng phòng ban để thống nhất chỉ số, chỉ tiêu và nguồn đo."),
         ("Ban hành và vận hành thử", "Hoàn thiện quy chế, hướng dẫn quản lý cách giao và theo dõi; điều chỉnh sau kỳ đánh giá đầu tiên.")],
- faqs=[("Nên chọn BSC/KPI hay OKR?", "Tùy mục đích. Nếu cần hệ thống đo ổn định làm căn cứ đánh giá và trả thưởng, BSC/KPI thường phù hợp hơn. Nếu muốn đội ngũ theo đuổi mục tiêu đột phá trong từng quý, OKR phù hợp hơn và thường không gắn trực tiếp với lương. Nhiều doanh nghiệp dùng cả hai cho hai mục đích khác nhau."),
+ faqs=[("Nên chọn BSC/KPI hay OKR?", "Tùy mục đích. Nếu cần hệ thống đo ổn định làm căn cứ đánh giá và trả thưởng, BSC/KPI thường phù hợp hơn. Nếu muốn đội ngũ theo đuổi mục tiêu đột phá trong từng quý, OKR phù hợp hơn và thường không gắn trực tiếp với lương. Nhiều doanh nghiệp dùng cả 2 cho 2 mục đích khác nhau."),
        ("Mỗi vị trí nên có bao nhiêu KPI?", "Không có con số chung. Nguyên tắc là đủ ít để người thực hiện nhớ và tập trung, đủ bao quát để không bỏ sót phần việc quan trọng. Số lượng cụ thể được thống nhất khi thiết kế cho từng nhóm vị trí."),
        ("Bộ phận hỗ trợ như hành chính, kế toán có đo bằng KPI được không?", "Được. Chỉ số của bộ phận hỗ trợ thường đo chất lượng, thời hạn và mức đáp ứng cho các bộ phận khác, thay vì doanh số."),
        ("Có cần phần mềm để vận hành KPI không?", "Không bắt buộc. Doanh nghiệp có thể bắt đầu bằng bảng tính và biểu mẫu chuẩn; phần mềm hoặc dashboard nên tính đến khi cách làm đã ổn định.")],
@@ -79,7 +79,7 @@ SUBS[("tvqt", "co-cau-to-chuc-phan-quyen")] = dict(
  lead="Khi doanh nghiệp mở thêm chi nhánh, ngành hàng hoặc tăng nhanh nhân sự, cơ cấu cũ thường không còn theo kịp. BGM thiết kế lại bộ máy để mỗi bộ phận rõ việc, rõ trách nhiệm và quyết định được đưa ra đúng cấp.",
  vd_h2="Khi bộ~máy không còn theo~kịp quy~mô",
  van_de=["Sơ đồ tổ chức trên giấy khác với cách bộ máy vận hành thực tế.",
-         "Có việc hai phòng cùng làm, có việc không phòng nào nhận.",
+         "Có việc 2 phòng cùng làm, có việc không phòng nào nhận.",
          "Phần lớn quyết định, kể cả việc nhỏ, phải chờ chủ doanh nghiệp duyệt.",
          "Một người kiêm nhiều vai trò; khi người đó nghỉ, công việc bị gián đoạn.",
          "Mở chi nhánh hoặc ngành hàng mới nhưng chưa rõ quan hệ giữa các khối, đơn vị và văn phòng chính."],
@@ -87,7 +87,7 @@ SUBS[("tvqt", "co-cau-to-chuc-phan-quyen")] = dict(
  how=[("Cơ cấu đi theo chiến lược", "Bộ máy được thiết kế từ mô hình kinh doanh và kế hoạch phát triển, không sao chép sơ đồ của doanh nghiệp khác."),
       ("Rõ trách nhiệm đến từng đầu việc", "Chức năng nhiệm vụ được viết đến từng bộ phận; việc liên quan nhiều bên được phân vai bằng ma trận RACI."),
       ("Phân quyền đi kèm kiểm soát", "Phân cấp phê duyệt (DOA) xác định ai quyết định việc gì, đến hạn mức nào, kèm cơ chế báo cáo và kiểm soát sau phân quyền.")],
- os=(["G3", "G4"], "Gói này gồm hai công cụ <strong>G3 · Cơ cấu &amp; chức năng nhiệm vụ</strong> và <strong>G4 · Phân quyền &amp; ra quyết định</strong>, trụ Tổ chức &amp; Phân quyền."),
+ os=(["G3", "G4"], "Gói này gồm 2 công cụ <strong>G3 · Cơ cấu &amp; chức năng nhiệm vụ</strong> và <strong>G4 · Phân quyền &amp; ra quyết định</strong>, trụ Tổ chức &amp; Phân quyền."),
  out=["Báo cáo chẩn đoán cơ cấu hiện tại", "Phương án cơ cấu (thiết kế mới hoặc tái cấu trúc) và sơ đồ tổ chức", "Chức năng, nhiệm vụ của từng bộ phận",
       "Ma trận trách nhiệm RACI cho các quy trình chính", "Ma trận phân cấp phê duyệt (DOA)", "Kế hoạch chuyển đổi và truyền thông thay đổi"],
  steps=[("Chẩn đoán", "Phỏng vấn các cấp, đối chiếu sơ đồ với cách làm việc thực tế, xác định điểm chồng chéo và khoảng trống."),
@@ -105,7 +105,7 @@ SUBS[("tvqt", "luong-3p")] = dict(
  title="Tư vấn xây dựng hệ thống lương 3P và đánh giá hiệu suất | BGM",
  desc="BGM thiết kế hệ thống lương 3P cho doanh nghiệp: đánh giá giá trị công việc, thang bảng lương theo vị trí, năng lực và kết quả, gắn với đánh giá hiệu suất cá nhân.",
  h1="Hệ~thống lương~3P và đánh~giá hiệu~suất",
- lead="Lương 3P trả theo ba yếu tố: vị trí công việc (P1), năng lực của người đảm nhận (P2) và kết quả đạt được (P3). BGM thiết kế hệ thống lương vừa với quỹ lương và dữ liệu hiện có, để doanh nghiệp giải thích được vì sao mỗi người nhận mức lương đó.",
+ lead="Lương 3P trả theo 3 yếu tố: vị trí công việc (P1), năng lực của người đảm nhận (P2) và kết quả đạt được (P3). BGM thiết kế hệ thống lương vừa với quỹ lương và dữ liệu hiện có, để doanh nghiệp giải thích được vì sao mỗi người nhận mức lương đó.",
  vd_h2="Khi cách trả lương khó giải~thích",
  van_de=["Lương quyết theo thỏa thuận từng người; cùng vị trí nhưng chênh lệch khó giải thích.",
          "Nhân sự giỏi đòi tăng lương hoặc nghỉ việc vì thấy chưa công bằng.",
@@ -237,7 +237,7 @@ SUBS[("td", "quan-ly-cap-cao")] = dict(
  os=TD_OS,
  out=["Bản phân tích vị trí: trách nhiệm, quyền hạn, chỉ số đánh giá, khung đãi ngộ", "Chân dung ứng viên theo năng lực", "Danh sách ngắn ứng viên kèm nhận xét đánh giá",
       "Hỗ trợ phỏng vấn với Ban điều hành và trao đổi điều kiện", "Theo dõi giai đoạn đầu nhận việc"],
- steps=td_steps, steps_h2="Sáu bước tìm và giới~thiệu ứng~viên", steps_cls="steps--6",
+ steps=td_steps, steps_h2="6 bước tìm và giới~thiệu ứng~viên", steps_cls="steps--6",
  faqs=[("BGM có nhận tuyển kín để thay thế người đương nhiệm không?", "Có. Thông tin vị trí chỉ chia sẻ với ứng viên ở mức cần thiết và theo thống nhất với doanh nghiệp."),
        ("Khi vị trí mới chưa được mô tả rõ thì làm thế nào?", "Tư vấn quản trị hỗ trợ thiết kế cơ cấu, chức năng nhiệm vụ và khung năng lực trước khi tuyển, để chân dung ứng viên có căn cứ."),
        ("Thời gian giới thiệu danh sách ứng viên là bao lâu?", "Tùy vị trí và thị trường nhân lực. BGM thống nhất mốc thời gian với doanh nghiệp sau bước phân tích vị trí."),
@@ -246,7 +246,7 @@ SUBS[("td", "quan-ly-cap-cao")] = dict(
  cta_h="Gửi yêu~cầu tìm~kiếm nhân~sự cấp~cao", cta_sub="Anh/chị mô tả vị trí và bối cảnh. Thông tin vị trí được bảo mật, kể cả vị trí tuyển kín.", cta_btn="Gửi yêu cầu", variant="recruit")
 
 # ---------------------------------------------------------------- GIẢI PHÁP AI
-AI_OS = (["G9", "G10"], "Giải pháp AI gồm hai công cụ thuộc trụ Dữ liệu &amp; AI: <strong>G9 · Báo cáo quản trị &amp; dữ liệu</strong> và <strong>G10 · AI Agent &amp; quản trị AI</strong>.")
+AI_OS = (["G9", "G10"], "Giải pháp AI gồm 2 công cụ thuộc trụ Dữ liệu &amp; AI: <strong>G9 · Báo cáo quản trị &amp; dữ liệu</strong> và <strong>G10 · AI Agent &amp; quản trị AI</strong>.")
 AI_API = ("Chi phí nền tảng và API được tính như thế nào?", "Chi phí này được tách riêng với chi phí triển khai để doanh nghiệp theo dõi và tự kiểm soát.")
 SUBS[("ai", "audit-lo-trinh-ai")] = dict(
  title="AI Business Audit và lộ trình ứng dụng AI cho SME | BGM",
@@ -363,7 +363,7 @@ def sub_page(k, slug, d):
 </div></section>
 
 <section class="section" id="quy-trinh" aria-labelledby="qt-title"><div class="container">
-  <div class="section-head" data-reveal><p class="eyebrow">Quy trình</p><h2 id="qt-title">{d.get("steps_h2", "Bốn bước triển~khai")}</h2></div>
+  <div class="section-head" data-reveal><p class="eyebrow">Quy trình</p><h2 id="qt-title">{d.get("steps_h2", "4 bước triển~khai")}</h2></div>
   <div class="steps {scls}">{track}<ol>{steps_html(steps)}</ol></div>
 </div></section>
 
@@ -452,7 +452,7 @@ def course_page(i, g, gl, name, sub, who, val, more):
 <section class="section" id="khoa-khac" aria-labelledby="kk-title"><div class="container">
   <div class="section-head" data-reveal><p class="eyebrow">{gl}</p><h2 id="kk-title">Các khóa khác trong chương~trình</h2></div>
   <div class="pkgs{" pkgs--3" if len(sib) >= 3 else ""}">{sib_cards}</div>
-  <p class="pkg-note"><a class="link-arrow" href="{href}#chuong-trinh">Xem cả tám khóa đào tạo {A}</a></p>
+  <p class="pkg-note"><a class="link-arrow" href="{href}#chuong-trinh">Xem cả 8 khóa đào tạo {A}</a></p>
 </div></section>
 
 {consult("dt", f"Trao~đổi về khóa {name}", "Anh/chị cho biết đối tượng học viên và thay đổi doanh nghiệp mong đợi. BGM sẽ đề xuất nội dung và hình thức phù hợp.", btn="Gửi yêu cầu đào tạo")}

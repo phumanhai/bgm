@@ -180,17 +180,17 @@ DOC_HR = f'''
 <p>Tuyển dụng, đào tạo và kế nhiệm có thể cải thiện song song, nhưng sẽ hiệu quả hơn khi JD và tiêu chuẩn năng lực đã rõ.</p>
 
 <h2>Ghi chú sau khi chấm</h2>
-{_table(["Nội dung", "Ghi chú"], "".join(f'<tr><td>{t}</td><td class="fill" style="height:3.2rem"></td></tr>' for t in ["Ba tiêu chí thấp điểm nhất", "Tiêu chí có điểm chấm lệch nhau nhiều nhất", "Việc làm ngay trong 30 ngày", "Người phụ trách và hạn"]))}
+{_table(["Nội dung", "Ghi chú"], "".join(f'<tr><td>{t}</td><td class="fill" style="height:3.2rem"></td></tr>' for t in ["3 tiêu chí thấp điểm nhất", "Tiêu chí có điểm chấm lệch nhau nhiều nhất", "Việc làm ngay trong 30 ngày", "Người phụ trách và hạn"]))}
 '''
 
 # ---- 2. Mẫu mô tả công việc ----
 DOC_JD = f'''
 <h2>Cách dùng</h2>
-<p>Mẫu này nối ba thứ thường bị tách rời: việc phải làm, kết quả phải đạt (KPI) và năng lực cần có. Một bản JD tốt dùng được cho cả tuyển dụng, đánh giá hiệu suất và đào tạo. Điền các ô trống, phần chữ nghiêng là hướng dẫn, xóa khi hoàn thiện.</p>
+<p>Mẫu này nối 3 thứ thường bị tách rời: việc phải làm, kết quả phải đạt (KPI) và năng lực cần có. Một bản JD tốt dùng được cho cả tuyển dụng, đánh giá hiệu suất và đào tạo. Điền các ô trống, phần chữ nghiêng là hướng dẫn, xóa khi hoàn thiện.</p>
 <ul class="doc-list">
   <li>Viết trách nhiệm theo kết quả đầu ra: "Đảm bảo..." hoặc "Đạt...", không chỉ "Thực hiện...".</li>
   <li>Mỗi trách nhiệm chính có ít nhất một chỉ số đo được, có nguồn số liệu.</li>
-  <li>Năm đến tám trách nhiệm chính là đủ; nhiều hơn thường là đang liệt kê đầu việc.</li>
+  <li>5 đến 8 trách nhiệm chính là đủ; nhiều hơn thường là đang liệt kê đầu việc.</li>
   <li>Người giữ vị trí và quản lý trực tiếp cùng đọc và xác nhận.</li>
 </ul>
 
@@ -198,7 +198,7 @@ DOC_JD = f'''
 {_table(["Mục", "Nội dung"], "".join(f'<tr><td>{t}</td><td class="fill"></td></tr>' for t in ["Chức danh", "Phòng ban / bộ phận", "Báo cáo trực tiếp cho", "Quản lý trực tiếp (số người, chức danh)", "Nơi làm việc", "Ngày ban hành / phiên bản"]))}
 
 <h2>2. Mục đích của vị trí</h2>
-<p><em>Một đến hai câu: vị trí này tồn tại để tạo ra kết quả gì cho doanh nghiệp. Ví dụ: "Đảm bảo doanh thu và công nợ của khu vực phía Bắc đạt kế hoạch, với đội bán hàng ổn định".</em></p>
+<p><em>1 đến 2 câu: vị trí này tồn tại để tạo ra kết quả gì cho doanh nghiệp. Ví dụ: "Đảm bảo doanh thu và công nợ của khu vực phía Bắc đạt kế hoạch, với đội bán hàng ổn định".</em></p>
 <p style="border-bottom:1px dotted rgba(10,34,64,.4);height:2.4rem"></p>
 
 <h2>3. Trách nhiệm chính và chỉ số đo</h2>
@@ -279,8 +279,8 @@ def _p3_tables():
 
 DOC_3P = f'''
 <h2>Trước khi bắt đầu</h2>
-<p>Lương 3P trả lương theo ba yếu tố: giá trị vị trí (P1), năng lực cá nhân (P2) và kết quả công việc (P3). Hệ thống chỉ bền khi ba thứ nền tảng đã rõ: cơ cấu tổ chức, mô tả công việc và cách đo kết quả. Nếu chưa có, nên làm các phần đó trước.</p>
-<p>Trả lời ba câu hỏi sau trước khi khởi động:</p>
+<p>Lương 3P trả lương theo 3 yếu tố: giá trị vị trí (P1), năng lực cá nhân (P2) và kết quả công việc (P3). Hệ thống chỉ bền khi 3 thứ nền tảng đã rõ: cơ cấu tổ chức, mô tả công việc và cách đo kết quả. Nếu chưa có, nên làm các phần đó trước.</p>
+<p>Trả lời 3 câu hỏi sau trước khi khởi động:</p>
 <ol>
   <li>Doanh nghiệp muốn giải quyết vấn đề gì bằng hệ thống lương mới? Ghi bằng một câu.</li>
   <li>Quỹ lương có thể tăng tối đa bao nhiêu phần trăm trong năm đầu?</li>
@@ -316,7 +316,7 @@ DOC_AI = f'''
 
 <h2>1. Tiêu chí chấm (thang 1 đến 5)</h2>
 {_table(["Tiêu chí", "Trọng số", "1 điểm", "3 điểm", "5 điểm"], "".join(f'<tr><td><b>{t}</b></td><td>{w}</td><td>{a}</td><td>{b}</td><td>{c}</td></tr>' for t, w, a, b, c in AI_CRIT))}
-<p>Điểm 2 và 4 dùng khi thực tế nằm giữa hai mô tả. Trọng số có thể điều chỉnh theo ưu tiên của doanh nghiệp, miễn tổng là 100%.</p>
+<p>Điểm 2 và 4 dùng khi thực tế nằm giữa 2 mô tả. Trọng số có thể điều chỉnh theo ưu tiên của doanh nghiệp, miễn tổng là 100%.</p>
 
 <h2>2. Bảng chấm</h2>
 {_table(["Bài toán ứng viên", "Tần suất", "Thời gian", "Chuẩn hóa", "Dữ liệu", "An toàn", "Giá trị", "Điểm có trọng số"], "".join('<tr><td class="fill" style="height:2.6rem"></td>' + '<td></td>' * 7 + '</tr>' for _ in range(5)))}
@@ -354,7 +354,7 @@ DOCS = [
   ["Bảng trách nhiệm kèm KPI và tỷ trọng", "Bảng quyền hạn và năng lực theo thang 1–5", "Ví dụ điền mẫu và các lỗi hay gặp"],
   "Quản lý trực tiếp, phụ trách nhân sự", "45–60 phút mỗi chức danh", DOC_JD, "tvqt"),
  ("checklist-trien-khai-luong-3p", "Bảng kiểm", "Danh sách việc theo 7 bước để chuẩn bị và triển khai lương 3P, từ thu thập dữ liệu đến chạy thử và áp dụng chính thức.",
-  ["Ba câu hỏi cần trả lời trước khi khởi động", "Việc theo bước, có cột người phụ trách và hạn", "Rủi ro thường gặp khi triển khai"],
+  ["3 câu hỏi cần trả lời trước khi khởi động", "Việc theo bước, có cột người phụ trách và hạn", "Rủi ro thường gặp khi triển khai"],
   "Ban điều hành, nhóm dự án lương", "Dùng suốt dự án", DOC_3P, "tvqt"),
  ("bang-cham-diem-bai-toan-ai", "Công cụ", "Bảng chấm 6 tiêu chí có trọng số để chọn bài toán AI đầu tiên đáng làm, kèm điều kiện loại và câu hỏi trước dự án thử.",
   ["Mô tả mức 1, 3, 5 cho từng tiêu chí", "Bảng chấm 5 bài toán và công thức điểm", "Ví dụ minh họa và cách đọc kết quả"],
@@ -401,7 +401,7 @@ tn_body = f'''
 {page_hero("Tài nguyên", "Tài~liệu quản~trị dùng được ngay", "Bảng kiểm, biểu~mẫu và công~cụ BGM soạn để doanh~nghiệp tự rà~soát và bắt~đầu chuẩn~hóa. Mỗi tài~liệu có thể in hoặc lưu thành PDF.", "Nhận tài liệu", [("tai-lieu", "Danh sách tài liệu"), ("dang-ky", "Nhận tài liệu")])}
 
 <section class="section section--white" id="tai-lieu" aria-labelledby="tl-title"><div class="container">
-  <div class="section-head" data-reveal><p class="eyebrow">Danh sách tài liệu</p><h2 id="tl-title">Bốn tài~liệu để bắt~đầu</h2><p class="lead">Chọn tài liệu, điền thông tin ở biểu mẫu bên dưới. Tài liệu mở ngay sau khi gửi thành công.</p></div>
+  <div class="section-head" data-reveal><p class="eyebrow">Danh sách tài liệu</p><h2 id="tl-title">4 tài~liệu để bắt~đầu</h2><p class="lead">Chọn tài liệu, điền thông tin ở biểu mẫu bên dưới. Tài liệu mở ngay sau khi gửi thành công.</p></div>
   <div class="docs">{doc_cards}</div>
 </div></section>
 

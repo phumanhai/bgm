@@ -1,13 +1,13 @@
 ---
 tieu_de: Lương 3P: bắt đầu từ đâu và triển khai thế nào cho đúng?
-mo_ta: Lương 3P trả lương theo vị trí, năng lực và kết quả. Bài viết giải thích từng phần, dấu hiệu nên áp dụng, năm bước triển khai và những lỗi hay gặp.
+mo_ta: Lương 3P trả lương theo vị trí, năng lực và kết quả. Bài viết giải thích từng phần, dấu hiệu nên áp dụng, 5 bước triển khai và những lỗi hay gặp.
 chuyen_muc: Lương 3P & KPI
 ngay_dang: 2026-12-15
 ngay_cap_nhat: 2026-12-18
 duong_dan_cu: luong-3p-cho-doanh-nghiep-vua-va-nho
 tom_tat:
-  - Lương 3P chia thu nhập thành ba phần. P1 trả cho vị trí, P2 trả cho năng lực của người đảm nhiệm, P3 trả cho kết quả công việc.
-  - Nên bắt đầu từ việc chuẩn hóa vị trí và mô tả công việc, chưa cần làm đủ ba phần cùng lúc, kể cả ở doanh nghiệp lớn.
+  - Lương 3P chia thu nhập thành 3 phần. P1 trả cho vị trí, P2 trả cho năng lực của người đảm nhiệm, P3 trả cho kết quả công việc.
+  - Nên bắt đầu từ việc chuẩn hóa vị trí và mô tả công việc, chưa cần làm đủ 3 phần cùng lúc, kể cả ở doanh nghiệp lớn.
   - P3 chỉ có ý nghĩa khi KPI đo được và được đánh giá đều đặn.
   - Nên chạy thử song song với cách trả lương cũ trước khi áp dụng chính thức, và không để thu nhập của người đang làm tốt bị giảm.
 ---
@@ -18,13 +18,13 @@ Lương 3P là một trong những cách phổ biến để đưa chuyện lươ
 
 ## Lương 3P là gì?
 
-Lương 3P là cách thiết kế thu nhập dựa trên ba yếu tố. Mỗi yếu tố trả lời một câu hỏi khác nhau về giá trị mà người lao động mang lại cho doanh nghiệp.
+Lương 3P là cách thiết kế thu nhập dựa trên 3 yếu tố. Mỗi yếu tố trả lời một câu hỏi khác nhau về giá trị mà người lao động mang lại cho doanh nghiệp.
 
-- **P1 (Position), trả cho vị trí:** vị trí đó quan trọng tới đâu, đòi hỏi trách nhiệm và độ khó ra sao. Hai người cùng vị trí có cùng khung P1.
+- **P1 (Position), trả cho vị trí:** vị trí đó quan trọng tới đâu, đòi hỏi trách nhiệm và độ khó ra sao. 2 người cùng vị trí có cùng khung P1.
 - **P2 (Person), trả cho năng lực:** người đảm nhiệm đáp ứng yêu cầu năng lực của vị trí ở mức nào. Người giỏi hơn trong cùng vị trí được trả cao hơn.
 - **P3 (Performance), trả cho kết quả:** người lao động hoàn thành mục tiêu đã thống nhất ở mức nào trong kỳ đánh giá.
 
-Điểm mạnh của 3P là tách bạch rõ ràng: vì sao vị trí này lương cao hơn vị trí kia, vì sao hai người cùng vị trí lại có thu nhập khác nhau, và phần thưởng gắn với kết quả nào. Khi nhân viên hỏi "vì sao lương tôi như vậy", quản lý có câu trả lời dựa trên nguyên tắc chứ không dựa trên cảm nhận.
+Điểm mạnh của 3P là tách bạch rõ ràng: vì sao vị trí này lương cao hơn vị trí kia, vì sao 2 người cùng vị trí lại có thu nhập khác nhau, và phần thưởng gắn với kết quả nào. Khi nhân viên hỏi "vì sao lương tôi như vậy", quản lý có câu trả lời dựa trên nguyên tắc chứ không dựa trên cảm nhận.
 
 Trong thực tế, nhiều doanh nghiệp áp dụng 3P theo cách gộp P1 và P2 thành lương cố định theo ngạch bậc, còn P3 là phần thưởng hoặc lương biến đổi theo kết quả. Cách gộp này vẫn giữ được tinh thần của 3P, miễn là nguyên tắc xếp ngạch, xếp bậc và tính thưởng được viết rõ.
 
@@ -40,7 +40,7 @@ Không phải doanh nghiệp nào cũng cần 3P ngay. Một số dấu hiệu c
 
 Những dấu hiệu này thường đi cùng các vấn đề nhân sự khác. Nếu doanh nghiệp còn thấy cơ cấu chưa rõ, mô tả công việc chưa có, nên đọc thêm bài [khi nào cần chuẩn hóa hệ thống nhân sự](/goc-quan-tri/dau-hieu-can-chuan-hoa-he-thong-nhan-su/) trước khi bắt tay vào thiết kế lương.
 
-## Năm bước triển khai
+## 5 bước triển khai
 
 ### Bước 1: Chuẩn hóa vị trí và mô tả công việc
 
@@ -78,7 +78,7 @@ Thay đổi cách trả lương luôn tác động trực tiếp tới tâm lý 
 
 ## Nên triển khai theo lộ trình nào?
 
-Dù doanh nghiệp lớn hay nhỏ, không cần làm đủ ba phần trong một lần. Một lộ trình hợp lý thường là:
+Dù doanh nghiệp lớn hay nhỏ, không cần làm đủ 3 phần trong một lần. Một lộ trình hợp lý thường là:
 
 1. Giai đoạn đầu: chuẩn hóa vị trí, xây thang P1 đơn giản, thống nhất nguyên tắc tăng lương.
 2. Song song: xây bộ KPI cho các vị trí chủ chốt và chạy đánh giá thử.
@@ -86,7 +86,7 @@ Dù doanh nghiệp lớn hay nhỏ, không cần làm đủ ba phần trong mộ
 
 Cách làm từng bước giúp doanh nghiệp kiểm soát chi phí, đội ngũ có thời gian làm quen, và mỗi bước đều có kết quả dùng được ngay. Với tập đoàn có nhiều đơn vị, nên thí điểm ở một đơn vị trước rồi mới nhân rộng, để kiểm chứng bộ tiêu chí và ngân sách chuyển đổi trước khi áp dụng toàn hệ thống.
 
-Nếu doanh nghiệp chưa rõ nên bắt đầu từ cơ cấu, KPI hay lương, buổi [khám sức khỏe doanh nghiệp](/phuong-phap-bgm-os/#kham) theo năm trụ của BGM-OS là điểm khởi đầu phù hợp. Thiết kế lương và KPI nằm trong nhóm việc của [Tư vấn quản trị](/tu-van-quan-tri/#nhan-luc).
+Nếu doanh nghiệp chưa rõ nên bắt đầu từ cơ cấu, KPI hay lương, buổi [khám sức khỏe doanh nghiệp](/phuong-phap-bgm-os/#kham) theo 5 trụ của BGM-OS là điểm khởi đầu phù hợp. Thiết kế lương và KPI nằm trong nhóm việc của [Tư vấn quản trị](/tu-van-quan-tri/#nhan-luc).
 
 ## Câu hỏi thường gặp
 

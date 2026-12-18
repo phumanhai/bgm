@@ -43,7 +43,7 @@ gt_body = f'''
 
 <section class="section section--white" id="bgm-la-ai" aria-labelledby="la-title"><div class="container">
   <div class="section-head" data-reveal><p class="eyebrow">BGM là ai</p><h2 id="la-title">Đơn~vị tư~vấn quản~trị và AI cho doanh~nghiệp</h2>
-    <p class="lead">Cách làm của BGM gồm bốn điểm:</p></div>
+    <p class="lead">Cách làm của BGM gồm 4 điểm:</p></div>
   <ul class="mini-rules mini-rules--2">{who_html}</ul>
 </div></section>
 
@@ -65,14 +65,14 @@ gt_body = f'''
 </div></section>
 
 <section class="section section--white" id="gia-tri" aria-labelledby="gt-title"><div class="container">
-  <div class="section-head" data-reveal><p class="eyebrow">Giá trị cốt lõi</p><h2 id="gt-title">Năm giá~trị BGM theo~đuổi</h2></div>
+  <div class="section-head" data-reveal><p class="eyebrow">Giá trị cốt lõi</p><h2 id="gt-title">5 giá~trị BGM theo~đuổi</h2></div>
   <ol class="principles principles--5">{val_html}</ol>
 </div></section>
 
 <section class="section" id="phuong-phap" aria-labelledby="pp-title"><div class="container">
   <div class="section-head section-head--split">
     <div data-reveal><p class="eyebrow">Phương pháp làm việc</p><h2 id="pp-title">Một phương~pháp cho cả {N} lĩnh~vực</h2></div>
-    <p class="lead" data-reveal style="--i:1">BGM-OS là phương pháp quản trị do BGM phát triển, dựa trên kinh nghiệm của chuyên gia sáng lập. Phương pháp gồm bước khám sức khỏe doanh nghiệp, năm trụ quản trị và mười công cụ, triển khai theo giai đoạn phát triển.</p>
+    <p class="lead" data-reveal style="--i:1">BGM-OS là phương pháp quản trị do BGM phát triển, dựa trên kinh nghiệm của chuyên gia sáng lập. Phương pháp gồm bước khám sức khỏe doanh nghiệp, 5 trụ quản trị và 10 công cụ, triển khai theo giai đoạn phát triển.</p>
   </div>
   <p data-reveal><a class="btn btn--primary" href="{OS_PAGE}">Tìm hiểu BGM-OS {A}</a></p>
 </div></section>
@@ -103,7 +103,7 @@ gt_body = f'''
 
 <section class="section section--white" id="he-sinh-thai" aria-labelledby="hst-title"><div class="container">
   <div class="section-head" data-reveal><p class="eyebrow">Hệ sinh thái BGM · AIBIZ · AIHR</p><h2 id="hst-title">Một hệ~sinh~thái cho quản~trị, kinh~doanh và nhân~sự</h2>
-    <p class="lead">BGM là công ty mẹ. Hai đơn vị chuyên sâu tập trung vào ứng dụng AI cho từng nhóm bài toán.</p></div>
+    <p class="lead">BGM là công ty mẹ. 2 đơn vị chuyên sâu tập trung vào ứng dụng AI cho từng nhóm bài toán.</p></div>
   <ul class="eco-lines">{eco_html}</ul>
 </div></section>
 
@@ -163,7 +163,7 @@ cs_body = f'''
   </ul>
   <p>Để thực hiện các quyền trên, anh/chị gửi yêu cầu tới <a href="mailto:{EMAIL}">{EMAIL}</a>. BGM phản hồi trong thời hạn pháp luật quy định.</p>
   <h2>8. Bảo vệ thông tin</h2>
-  <p>Website dùng kết nối mã hóa HTTPS. Biểu mẫu có cơ chế chống gửi tự động. Quyền truy cập Google Sheets và hộp thư nhận đăng ký được giới hạn và bảo vệ bằng xác thực hai bước.</p>
+  <p>Website dùng kết nối mã hóa HTTPS. Biểu mẫu có cơ chế chống gửi tự động. Quyền truy cập Google Sheets và hộp thư nhận đăng ký được giới hạn và bảo vệ bằng xác thực 2 bước.</p>
   <h2>9. Cookie và công cụ thống kê</h2>
   <p>{ga_text}</p>
   <h2>10. Liên kết tới website khác</h2>

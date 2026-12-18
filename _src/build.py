@@ -27,8 +27,8 @@ def hero_bg(key):
     cls = "page-hero__bg page-hero__bg--top" if n in HERO_TOP else "page-hero__bg"
     return f'<figure class="{cls}" aria-hidden="true">{pic_img(n, "", 1600, 1067, "100vw", lazy=False, extra=" data-parallax")}</figure>' if n else ""
 # Số lĩnh vực đang hiện: 4 khi có giấy phép dịch vụ việc làm, 3 khi ẩn Tuyển dụng cấp cao.
-N = "bốn" if SHOW_RECRUIT else "ba"; NC = N.capitalize()
-NREST = "ba" if SHOW_RECRUIT else "hai"  # bộ chân dung của chuyên gia, CEO chốt 17/12/2026
+N = "4" if SHOW_RECRUIT else "3"; NC = N  # CEO 18/12/2026: số đếm viết bằng chữ số, cả trong tiêu đề
+NREST = "3" if SHOW_RECRUIT else "2"  # bộ chân dung của chuyên gia, CEO chốt 17/12/2026
 A = I["arrow"]; C = I["check"]
 NW = lambda t: '<span class="nw">%s</span>' % t
 
@@ -178,12 +178,12 @@ def osmap(with_codes=False, caption="", g0="h3"):
       <div><h3><span class="visually-hidden">{L} · </span>{name}</h3><p>{desc}</p>{cs}</div>
     </li>'''
     cap = f'<figcaption class="osmap__cap">{caption}</figcaption>' if caption else ""
-    return f'''<figure class="osmap" data-reveal aria-label="Cấu trúc BGM-OS: bước khám G0 và năm trụ">
+    return f'''<figure class="osmap" data-reveal aria-label="Cấu trúc BGM-OS: bước khám G0 và 5 trụ">
   <div class="osmap__g0">
     <span class="osmap__code">G0</span>
-    <div><{g0} class="osmap__g0t">Khám sức~khỏe doanh~nghiệp</{g0}><p>Đánh giá doanh nghiệp theo năm trụ, chấm điểm và lập bản đồ ưu tiên: việc nào làm trước, việc nào để sau.</p></div>
+    <div><{g0} class="osmap__g0t">Khám sức~khỏe doanh~nghiệp</{g0}><p>Đánh giá doanh nghiệp theo 5 trụ, chấm điểm và lập bản đồ ưu tiên: việc nào làm trước, việc nào để sau.</p></div>
   </div>
-  <ol class="osmap__pillars" aria-label="Năm trụ nền tảng, theo thứ tự xây dựng">{items}</ol>
+  <ol class="osmap__pillars" aria-label="5 trụ nền tảng, theo thứ tự xây dựng">{items}</ol>
   {cap}
 </figure>'''
 
@@ -209,7 +209,7 @@ fields_home = [  # (tên, phụ, trang, vấn đề [Phần 2], mô tả [Phần
   "Tìm kiếm quản lý cấp trung trở lên, bắt đầu từ việc hiểu vị trí trong tổ chức trước khi tìm người.",
   ["Phân tích vị trí từ góc nhìn tổ chức", "Đánh giá theo năng lực, không chỉ theo hồ sơ", "Bảo mật thông tin hai phía"], "Xem Tuyển dụng cấp cao", FLAG_TD),
  ("Giải pháp AI", "", "/giai-phap-ai/", "Ứng dụng AI chưa tạo ra kết quả",
-  "AI bắt đầu từ bài toán kinh doanh: lộ trình, AI Agent, tự động hóa và dashboard cho quản trị. Kết nối hai đơn vị chuyên sâu AIBIZ và AIHR.",
+  "AI bắt đầu từ bài toán kinh doanh: lộ trình, AI Agent, tự động hóa và dashboard cho quản trị. Kết nối 2 đơn vị chuyên sâu AIBIZ và AIHR.",
   ["Chiến lược và lộ trình AI", "AI Agent và tự động hóa quy trình", "Hệ thống AI cho kinh doanh và quản trị"], "Xem Giải pháp AI", ""),
 ]
 if not SHOW_RECRUIT: fields_home = [f for f in fields_home if "tuyen-dung" not in f[2]]
@@ -301,13 +301,13 @@ home_body = f'''
 <section class="section section--navy on-dark os-home" id="bgm-os" aria-labelledby="os-title"><figure class="os-home__bg" aria-hidden="true">{pic_img("bgm-os", "", 1600, 900, "100vw", extra=" data-parallax")}</figure><div class="container">
   <div class="section-head section-head--split">
     <div data-reveal><p class="eyebrow">Phương pháp BGM-OS</p><h2 id="os-title">Khám trước, triển~khai theo~giai~đoạn</h2></div>
-    <p class="lead" data-reveal style="--i:1">BGM-OS là phương pháp quản trị do BGM phát triển. Mỗi dự án bắt đầu bằng bước khám, sau đó tập trung vào năm trụ nền tảng.</p>
+    <p class="lead" data-reveal style="--i:1">BGM-OS là phương pháp quản trị do BGM phát triển. Mỗi dự án bắt đầu bằng bước khám, sau đó tập trung vào 5 trụ nền tảng.</p>
   </div>
   {osmap()}
   <div class="os-home__foot" data-reveal>
     {osroute()}
     <div class="os-home__route">
-      <p>Lộ trình gồm bốn giai đoạn phát triển, từ Khởi lập đến Hệ thống hóa; AI được ứng dụng ở mọi giai đoạn.</p>
+      <p>Lộ trình gồm 4 giai đoạn phát triển, từ Khởi lập đến Hệ thống hóa; AI được ứng dụng ở mọi giai đoạn.</p>
       <a class="btn btn--primary" href="{OS_PAGE}">Tìm hiểu BGM-OS {A}</a>
     </div>
   </div>
@@ -315,7 +315,7 @@ home_body = f'''
 
 <section class="section section--white" id="bat-dau" aria-labelledby="bd-title"><div class="container offer-home">
   <div class="section-head" data-reveal><p class="eyebrow">Bắt đầu từ đâu</p><h2 id="bd-title">Bắt~đầu bằng một lần khám sức~khỏe doanh~nghiệp</h2>
-    <p class="lead">Trước khi đề xuất giải pháp, BGM cùng Ban điều hành đánh giá hiện trạng theo năm trụ của BGM-OS. Kết quả khám cho biết việc nào nên làm trước, việc nào để sau.</p></div>
+    <p class="lead">Trước khi đề xuất giải pháp, BGM cùng Ban điều hành đánh giá hiện trạng theo 5 trụ của BGM-OS. Kết quả khám cho biết việc nào nên làm trước, việc nào để sau.</p></div>
   <div data-reveal style="--i:1">{kham_offer("#dang-ky", OS_PAGE + "#kham", heading_tag="h3")}</div>
 </div></section>
 
@@ -340,7 +340,7 @@ home_body = f'''
 </div></section>
 
 <section class="section" id="he-sinh-thai" aria-labelledby="hst-title"><div class="container">
-  <div class="section-head" data-reveal><p class="eyebrow">Hệ sinh thái BGM</p><h2 id="hst-title">BGM và hai đơn~vị chuyên~sâu về~AI</h2></div>
+  <div class="section-head" data-reveal><p class="eyebrow">Hệ sinh thái BGM</p><h2 id="hst-title">BGM và 2 đơn~vị chuyên~sâu về~AI</h2></div>
   <ul class="eco-lines">{eco_html}</ul>
 </div></section>
 
@@ -359,7 +359,7 @@ home = page("BGM – Tư vấn quản trị, đào tạo quản lý và giải p
 os_principles = [("Đánh giá trước, đề xuất sau", "Mỗi dự án bắt đầu bằng bước khám. BGM không áp dụng mô hình có sẵn."),
                  ("Phù hợp với nguồn lực", "Thứ tự ưu tiên được xác định theo giai đoạn phát triển. Doanh nghiệp triển khai trước những trụ cần thiết."),
                  ("Xây nền tảng theo thứ tự", "Thứ tự xây dựng: chiến lược, tổ chức, con người, vận hành, sau cùng là dữ liệu. Mỗi trụ là nền tảng cho trụ tiếp theo."),
-                 ("AI trong từng bước, đo bằng kết quả", "AI hỗ trợ ở cả năm trụ. Hiệu quả được đo bằng kết quả vận hành đã thống nhất từ đầu.")]
+                 ("AI trong từng bước, đo bằng kết quả", "AI hỗ trợ ở cả 5 trụ. Hiệu quả được đo bằng kết quả vận hành đã thống nhất từ đầu.")]
 osp = "".join(f'<li class="principle" data-reveal style="--i:{i}"><b aria-hidden="true">{i+1}</b><h3><span class="visually-hidden">{i+1}. </span>{t}</h3><p>{b}</p></li>' for i, (t, b) in enumerate(os_principles))
 
 exam_steps = KHAM_STEPS  # nguồn chung với thẻ gói mở đầu (partials.py)
@@ -418,7 +418,7 @@ os_fields = [("Tư vấn quản trị", "/tu-van-quan-tri/", ["G1", "G2", "G3", 
               "G1 Chiến lược &amp; kế hoạch năm · G2 Hệ thống mục tiêu · G3 Cơ cấu &amp; chức năng nhiệm vụ · G4 Phân quyền &amp; ra quyết định · G5 Năng lực &amp; đãi ngộ · G8 Quy trình &amp; kiểm soát", "Xem Tư vấn quản trị", ""),
              ("Đào tạo quản lý, lãnh đạo và AI", "/dao-tao/", ["G6"], "G6 Phát triển quản lý &amp; lãnh đạo", "Xem Đào tạo", ""),
              ("Tuyển dụng nhân sự cấp cao", "/tuyen-dung-cap-cao/", ["G7"], "G7 Tuyển dụng nhân sự cấp cao", "Xem Tuyển dụng cấp cao", FLAG_TD),
-             ("Giải pháp AI", "/giai-phap-ai/", ["G9", "G10"], "G9 Báo cáo quản trị &amp; dữ liệu · G10 AI Agent &amp; quản trị AI; AI hỗ trợ trong cả năm trụ", "Xem Giải pháp AI", "")]
+             ("Giải pháp AI", "/giai-phap-ai/", ["G9", "G10"], "G9 Báo cáo quản trị &amp; dữ liệu · G10 AI Agent &amp; quản trị AI; AI hỗ trợ trong cả 5 trụ", "Xem Giải pháp AI", "")]
 if not SHOW_RECRUIT: os_fields = [f for f in os_fields if "tuyen-dung" not in f[1]]
 ofs = "".join(f'''<li class="osfield" data-reveal style="--i:{i}">
   <h3>{n}{flag}</h3>
@@ -427,14 +427,14 @@ ofs = "".join(f'''<li class="osfield" data-reveal style="--i:{i}">
 </li>''' for i, (n, href, codes, desc, cta, flag) in enumerate(os_fields))
 
 faqs_os = [("BGM-OS có áp dụng giống nhau cho mọi doanh nghiệp không?", "Không. Mỗi doanh nghiệp bắt đầu bằng bước khám. Trụ và công cụ được chọn theo kết quả khám và giai đoạn phát triển."),
-           ("Doanh nghiệp dưới 20 người có áp dụng BGM-OS được không?", "Có. Doanh nghiệp có thể bắt đầu với một hoặc hai công cụ, thường là xác định mục tiêu và chuẩn hóa một số quy trình cốt lõi. Ở giai đoạn này, AI có thể đảm nhận nhiều đầu việc thay cho tuyển thêm nhân sự."),
+           ("Doanh nghiệp dưới 20 người có áp dụng BGM-OS được không?", "Có. Doanh nghiệp có thể bắt đầu với 1 hoặc 2 công cụ, thường là xác định mục tiêu và chuẩn hóa một số quy trình cốt lõi. Ở giai đoạn này, AI có thể đảm nhận nhiều đầu việc thay cho tuyển thêm nhân sự."),
            ("BGM-OS khác gì các công cụ như BSC, KPI, OKR?", "BGM-OS không thay thế các công cụ đó. Phương pháp sắp xếp chúng theo thứ tự và giai đoạn phù hợp, bổ sung bước khám và vai trò của AI trong từng trụ."),
            ("BGM có cam kết kết quả bằng con số không?", "BGM không cam kết trước kết quả bằng con số. Tiêu chí đánh giá của từng công cụ được hai bên thống nhất trước khi triển khai."),
            ("Doanh nghiệp có cần gửi tài liệu nội bộ để đăng ký khám không?", "Không. Khi đăng ký chỉ cần mô tả ngắn tình hình doanh nghiệp. Tài liệu nội bộ chỉ trao đổi sau khi hai bên thống nhất phạm vi và cam kết bảo mật.")]
 
 KHAM = "Đăng ký khám sức khỏe doanh nghiệp"
-os_toc = [("nguyen-ly", "Bốn nguyên lý"), ("kham", "Khám sức khỏe doanh nghiệp"), ("cong-cu", "Năm trụ, mười công cụ"),
-          ("giai-doan", "Bốn giai đoạn phát triển"), ("linh-vuc", f"{NC} lĩnh vực"), ("hoi-dap", "Câu hỏi thường gặp")]
+os_toc = [("nguyen-ly", "4 nguyên lý"), ("kham", "Khám sức khỏe doanh nghiệp"), ("cong-cu", "5 trụ, 10 công cụ"),
+          ("giai-doan", "4 giai đoạn phát triển"), ("linh-vuc", f"{NC} lĩnh vực"), ("hoi-dap", "Câu hỏi thường gặp")]
 os_toc_html = "".join(f'<li><a href="#{a}"><b>{i+1:02d}</b>{t}</a></li>' for i, (a, t) in enumerate(os_toc))
 
 os_body = f'''
@@ -446,16 +446,16 @@ os_body = f'''
       <p class="eyebrow" data-reveal>Phương pháp của BGM</p>
       <h1 data-reveal style="--i:1">Phương~pháp BGM-OS</h1>
       <p class="os-hero__sub" data-reveal style="--i:1">Khám trước, triển~khai theo~giai~đoạn phát~triển.</p>
-      <p class="lead" data-reveal style="--i:2">BGM-OS là phương pháp quản trị do BGM phát triển, dựa trên kinh nghiệm quản lý, đào tạo, nhân sự và tư vấn quản trị của chuyên gia sáng lập. Phương pháp gồm một bước khám sức khỏe doanh nghiệp, năm trụ quản trị và mười công cụ. Doanh nghiệp không cần triển khai đồng thời cả năm trụ: thứ tự ưu tiên được xác định theo kết quả khám và giai đoạn phát triển.</p>
+      <p class="lead" data-reveal style="--i:2">BGM-OS là phương pháp quản trị do BGM phát triển, dựa trên kinh nghiệm quản lý, đào tạo, nhân sự và tư vấn quản trị của chuyên gia sáng lập. Phương pháp gồm một bước khám sức khỏe doanh nghiệp, 5 trụ quản trị và 10 công cụ. Doanh nghiệp không cần triển khai đồng thời cả 5 trụ: thứ tự ưu tiên được xác định theo kết quả khám và giai đoạn phát triển.</p>
       <div class="hero-actions" data-reveal style="--i:3"><a class="btn btn--primary btn--wrap" href="#dang-ky">{KHAM} {A}</a><a class="btn btn--ghost" href="{ZALO}" target="_blank" rel="noopener">{I["chat"]} Nhắn Zalo</a></div>
     </div>
     <nav class="toc" aria-label="Trong trang này" data-reveal style="--i:2"><h2>Trong trang này</h2><ol>{os_toc_html}</ol></nav>
   </div>
-  {osmap(True, "BGM-OS gồm một bước khám, năm trụ quản trị và mười công cụ (G1–G10). Năm trụ được sắp xếp theo thứ tự xây dựng nền tảng: chiến lược, tổ chức, con người, vận hành và dữ liệu.", g0="h2")}
+  {osmap(True, "BGM-OS gồm một bước khám, 5 trụ quản trị và 10 công cụ (G1–G10). 5 trụ được sắp xếp theo thứ tự xây dựng nền tảng: chiến lược, tổ chức, con người, vận hành và dữ liệu.", g0="h2")}
 </div></section>
 
 <section class="section section--white" id="nguyen-ly" aria-labelledby="nl-title"><div class="container">
-  <div class="section-head" data-reveal><p class="eyebrow">Nguyên lý</p><h2 id="nl-title">Bốn nguyên~lý của BGM-OS</h2></div>
+  <div class="section-head" data-reveal><p class="eyebrow">Nguyên lý</p><h2 id="nl-title">4 nguyên~lý của BGM-OS</h2></div>
   <ol class="principles">{osp}</ol>
 </div></section>
 
@@ -476,11 +476,11 @@ os_body = f'''
 </div></section>
 
 <section class="section section--white" id="cong-cu" aria-labelledby="cc-title"><div class="container">
-  <div class="section-head" data-reveal><p class="eyebrow">Năm trụ và mười công cụ</p><h2 id="cc-title">Năm trụ, mười công~cụ</h2>
+  <div class="section-head" data-reveal><p class="eyebrow">5 trụ và 10 công cụ</p><h2 id="cc-title">5 trụ, 10 công~cụ</h2>
     <p class="lead">Mỗi công cụ có thể triển khai riêng hoặc kết hợp, theo bản đồ ưu tiên sau bước khám.</p></div>
   <div class="tools-wrap" data-reveal>
     <table class="tools">
-      <caption class="visually-hidden">Mười công cụ BGM-OS theo năm trụ: nội dung chính và phần AI hỗ trợ</caption>
+      <caption class="visually-hidden">10 công cụ BGM-OS theo 5 trụ: nội dung chính và phần AI hỗ trợ</caption>
       <thead><tr><th scope="col">Trụ</th><th scope="col">Công cụ</th><th scope="col">Nội dung chính</th><th scope="col">AI hỗ trợ</th></tr></thead>
       {tb}
     </table>
@@ -489,7 +489,7 @@ os_body = f'''
 </div></section>
 
 <section class="section" id="giai-doan" aria-labelledby="gd-title"><div class="container">
-  <div class="section-head" data-reveal><p class="eyebrow">Lộ trình theo giai đoạn</p><h2 id="gd-title">Bốn giai~đoạn phát~triển</h2>
+  <div class="section-head" data-reveal><p class="eyebrow">Lộ trình theo giai đoạn</p><h2 id="gd-title">4 giai~đoạn phát~triển</h2>
     <p class="lead">Giai đoạn phát triển không quyết định mức độ sử dụng AI, mà quyết định bài toán AI cần giải. Doanh nghiệp nhỏ ứng dụng AI rộng và nhanh ở bán hàng, marketing, báo cáo, thay cho tuyển thêm nhân sự. Doanh nghiệp lớn ứng dụng AI chuyên sâu và có kiểm soát.</p></div>
   <ol class="stages">{sg}</ol>
   <p class="note">Mốc quy mô chỉ mang tính tham khảo. Giai đoạn và ưu tiên của từng doanh nghiệp được xác định sau bước khám.</p>
@@ -547,7 +547,7 @@ groups = [
 SCOPE_SUB = {"chien-luoc": ["chien-luoc-ke-hoach-nam", "bsc-kpi-okr"], "to-chuc": ["co-cau-to-chuc-phan-quyen"], "nhan-luc": ["luong-3p", "khung-nang-luc"], "van-hanh": ["quy-trinh-van-hanh"]}
 sc = "".join(f'<article class="scope" id="{a}" data-reveal style="--i:{i}"><span class="scope__code">{c}</span><h3>{t}</h3><ul>{li(it)}</ul><div class="scope__more">{sub_links("tvqt", SCOPE_SUB[a])}</div></article>' for i, (c, a, t, it) in enumerate(groups))
 s4 = [("Trao đổi ban đầu", "BGM lắng nghe mục tiêu kinh doanh, vấn đề đang gặp, mức ảnh hưởng tới kết quả và những cách doanh nghiệp đã thử."),
-      ("Khám sức khỏe doanh nghiệp", "Đánh giá hiện trạng theo năm trụ của BGM-OS: thu thập dữ liệu, phỏng vấn các cấp, chấm điểm và tìm nguyên nhân gốc thay vì xử lý triệu chứng."),
+      ("Khám sức khỏe doanh nghiệp", "Đánh giá hiện trạng theo 5 trụ của BGM-OS: thu thập dữ liệu, phỏng vấn các cấp, chấm điểm và tìm nguyên nhân gốc thay vì xử lý triệu chứng."),
       ("Xây dựng phương án", "Đề xuất giải pháp khớp với chiến lược, nguồn lực và năng lực đội ngũ; thống nhất phần làm trước, phần làm sau."),
       ("Triển khai và đồng hành", "Tùy phạm vi hợp đồng, BGM tư vấn, thiết kế hệ thống, hướng dẫn hoặc cùng đội ngũ doanh nghiệp thực hiện.")]
 dl = "".join(f'<li>{C}{x}</li>' for x in ["Báo cáo chẩn đoán hiện trạng", "Phương án tái cấu trúc và sơ đồ tổ chức", "Chức năng, nhiệm vụ các bộ phận", "Ma trận phân quyền", "Bộ quy trình", "Hệ thống KPI", "Kế hoạch triển khai", "Tài liệu hướng dẫn vận hành"])
@@ -568,9 +568,9 @@ tv_body = f'''
 <main id="noi-dung" tabindex="-1">
 {page_hero("Tư vấn quản trị", "Tư~vấn quản~trị bài~bản, vừa~với sức~khỏe doanh~nghiệp",
   "BGM không áp dụng mô hình có sẵn. Mỗi dự án bắt đầu từ việc phân tích mô hình kinh doanh, nguồn lợi nhuận và những yếu tố đang cản trở mục tiêu. Trên cơ sở đó, BGM xác định nội dung cần điều chỉnh: chiến lược, cơ cấu tổ chức, quy trình, phân quyền hay năng lực đội ngũ.",
-  "Gửi yêu cầu tư vấn", [("goi-dich-vu", "Sáu gói tư vấn"), ("dau-hieu", "Dấu hiệu cần tư vấn"), ("cach-nhin", "Cách BGM nhìn doanh nghiệp"), ("pham-vi", "Bốn nhóm việc"), ("quy-trinh", "Quy trình"), ("ban-giao", "Sản phẩm bàn giao"), ("hoi-dap", "Câu hỏi thường gặp")])}
+  "Gửi yêu cầu tư vấn", [("goi-dich-vu", "6 gói tư vấn"), ("dau-hieu", "Dấu hiệu cần tư vấn"), ("cach-nhin", "Cách BGM nhìn doanh nghiệp"), ("pham-vi", "4 nhóm việc"), ("quy-trinh", "Quy trình"), ("ban-giao", "Sản phẩm bàn giao"), ("hoi-dap", "Câu hỏi thường gặp")])}
 
-{pkg_section("tvqt", "Sáu gói tư~vấn quản~trị", "Mỗi gói giải quyết một nhóm vấn đề và có thể làm riêng hoặc nối tiếp nhau. Doanh nghiệp chưa rõ nên bắt đầu từ đâu có thể đăng ký Khám sức khỏe doanh nghiệp.")}
+{pkg_section("tvqt", "6 gói tư~vấn quản~trị", "Mỗi gói giải quyết một nhóm vấn đề và có thể làm riêng hoặc nối tiếp nhau. Doanh nghiệp chưa rõ nên bắt đầu từ đâu có thể đăng ký Khám sức khỏe doanh nghiệp.")}
 
 <section class="section section--white" id="dau-hieu" aria-labelledby="dh-title"><div class="container signs">
   <div data-reveal>
@@ -587,19 +587,19 @@ tv_body = f'''
 
 <section class="section" id="cach-nhin" aria-labelledby="cn-title"><div class="container">
   <div class="section-head" data-reveal><p class="eyebrow">Cách BGM nhìn doanh nghiệp</p><h2 id="cn-title">Đánh giá hiện~trạng trước khi đề~xuất giải~pháp</h2>
-    <p class="lead">Mỗi doanh nghiệp có quy mô, nguồn lực, năng lực đội ngũ và giai đoạn phát triển khác nhau. Một hệ thống hiệu quả ở tập đoàn có thể trở thành gánh nặng thủ tục với doanh nghiệp vừa và nhỏ. Vì vậy, BGM làm việc theo ba nguyên tắc:</p></div>
+    <p class="lead">Mỗi doanh nghiệp có quy mô, nguồn lực, năng lực đội ngũ và giai đoạn phát triển khác nhau. Một hệ thống hiệu quả ở tập đoàn có thể trở thành gánh nặng thủ tục với doanh nghiệp vừa và nhỏ. Vì vậy, BGM làm việc theo 3 nguyên tắc:</p></div>
   <ul class="mini-rules">{tvr}</ul>
-  {os_link(["G1", "G2", "G3", "G4", "G5", "G8"], "Tư vấn quản trị gồm sáu công cụ: G1 Chiến lược &amp; kế hoạch năm · G2 Hệ thống mục tiêu · G3 Cơ cấu &amp; chức năng nhiệm vụ · G4 Phân quyền &amp; ra quyết định · G5 Năng lực &amp; đãi ngộ · G8 Quy trình &amp; kiểm soát.")}
+  {os_link(["G1", "G2", "G3", "G4", "G5", "G8"], "Tư vấn quản trị gồm 6 công cụ: G1 Chiến lược &amp; kế hoạch năm · G2 Hệ thống mục tiêu · G3 Cơ cấu &amp; chức năng nhiệm vụ · G4 Phân quyền &amp; ra quyết định · G5 Năng lực &amp; đãi ngộ · G8 Quy trình &amp; kiểm soát.")}
 </div></section>
 
 <section class="section section--white" id="pham-vi" aria-labelledby="pv-title"><div class="container">
-  <div class="section-head" data-reveal><p class="eyebrow">Phạm vi tư vấn</p><h2 id="pv-title">Bốn nhóm việc BGM tư~vấn</h2></div>
+  <div class="section-head" data-reveal><p class="eyebrow">Phạm vi tư vấn</p><h2 id="pv-title">4 nhóm việc BGM tư~vấn</h2></div>
   <div class="scope-grid">{sc}</div>
-  <div class="approach" data-reveal><h3>Xuyên suốt cả bốn nhóm</h3><ul><li>Chẩn đoán hiện trạng để xác định đúng vấn đề quản trị</li><li>Chú ý văn hóa doanh nghiệp và quản trị thay đổi</li><li>Hỗ trợ triển khai các thay đổi về tổ chức</li></ul></div>
+  <div class="approach" data-reveal><h3>Xuyên suốt cả 4 nhóm</h3><ul><li>Chẩn đoán hiện trạng để xác định đúng vấn đề quản trị</li><li>Chú ý văn hóa doanh nghiệp và quản trị thay đổi</li><li>Hỗ trợ triển khai các thay đổi về tổ chức</li></ul></div>
 </div></section>
 
 <section class="section" id="quy-trinh" aria-labelledby="qt4-title"><div class="container">
-  <div class="section-head" data-reveal><p class="eyebrow">Quy trình làm việc</p><h2 id="qt4-title">Bốn bước, từ trao~đổi đến triển~khai</h2></div>
+  <div class="section-head" data-reveal><p class="eyebrow">Quy trình làm việc</p><h2 id="qt4-title">4 bước, từ trao~đổi đến triển~khai</h2></div>
   <div class="steps steps--4"><div class="steps__track" aria-hidden="true"><i></i></div><ol>{steps_html(s4)}</ol></div>
   <p class="note">{todo("XÁC NHẬN", "bước 02 có “phỏng vấn các cấp” đúng cách làm thực tế")}</p>
 </div></section>
@@ -689,11 +689,11 @@ dt_body = f'''
 <main id="noi-dung" tabindex="-1">
 {page_hero("Đào tạo quản lý, lãnh đạo và AI", "Đào~tạo quản~lý, lãnh~đạo và~AI gắn~với thực~tế công~việc",
   "Chương trình của BGM không xuất phát từ giáo trình có sẵn. BGM khảo sát trước để xác định đối tượng học viên, năng lực cần bổ sung và kết quả doanh nghiệp mong đợi sau khóa học. Nội dung được thiết kế theo ngành nghề, công việc và trình độ thực tế của học viên.",
-  "Gửi yêu cầu đào tạo", [("chuong-trinh", "Tám khóa đào tạo"), ("danh-cho-ai", "Dành cho ai"), ("cach-to-chuc", "Hình thức và quy trình"), ("kinh-nghiem", "Kinh nghiệm chuyên gia sáng lập"), ("hoi-dap", "Câu hỏi thường gặp")],
+  "Gửi yêu cầu đào tạo", [("chuong-trinh", "8 khóa đào tạo"), ("danh-cho-ai", "Dành cho ai"), ("cach-to-chuc", "Hình thức và quy trình"), ("kinh-nghiem", "Kinh nghiệm chuyên gia sáng lập"), ("hoi-dap", "Câu hỏi thường gặp")],
   ghost=("#chuong-trinh", "Xem danh mục khóa học", ""))}
 
 <section class="section section--white" id="chuong-trinh" aria-labelledby="ct-title"><div class="container">
-  <div class="section-head" data-reveal><p class="eyebrow">Danh mục khóa học</p><h2 id="ct-title">Hai chương~trình, tám khóa đào~tạo</h2>
+  <div class="section-head" data-reveal><p class="eyebrow">Danh mục khóa học</p><h2 id="ct-title">2 chương~trình, 8 khóa đào~tạo</h2>
     <p class="lead">Chương trình quản trị gồm 3 khóa; chương trình ứng dụng AI gồm 5 khóa. Mỗi khóa có trang riêng với giá trị, đối tượng và cách tổ chức.</p></div>
   <div class="filter" data-filter role="group" aria-label="Lọc theo chương trình">
     <button type="button" aria-pressed="true" data-value="all">Tất cả<span>8</span></button>
@@ -773,9 +773,9 @@ td_body = f'''
 <main id="noi-dung" tabindex="-1">
 {page_hero("Tuyển dụng nhân sự cấp cao", "Tuyển~dụng nhân~sự~cấp~cao cho~doanh~nghiệp",
   "Ở vị trí quản lý, người phù hợp có thể nâng hiệu quả của cả bộ phận; lựa chọn chưa phù hợp khiến doanh nghiệp tốn thời gian và bỏ lỡ cơ hội. BGM tìm kiếm và giới thiệu ứng viên quản lý cấp trung trở lên, phù hợp với chiến lược, mô hình quản trị và văn hóa của doanh nghiệp.",
-  "Gửi yêu cầu tuyển dụng", [("goi-dich-vu", "Hai nhóm vị trí"), ("khi-nao", "Khi nào nên dùng"), ("cach-lam", "Cách BGM làm"), ("vi-tri", "Nhóm vị trí"), ("quy-trinh", "Quy trình"), ("hoi-dap", "Câu hỏi thường gặp")])}
+  "Gửi yêu cầu tuyển dụng", [("goi-dich-vu", "2 nhóm vị trí"), ("khi-nao", "Khi nào nên dùng"), ("cach-lam", "Cách BGM làm"), ("vi-tri", "Nhóm vị trí"), ("quy-trinh", "Quy trình"), ("hoi-dap", "Câu hỏi thường gặp")])}
 
-{pkg_section("td", "Hai nhóm vị~trí BGM tìm~kiếm", "Cách làm giống nhau ở nguyên tắc, khác nhau ở mức độ phân tích vị trí và yêu cầu bảo mật.")}
+{pkg_section("td", "2 nhóm vị~trí BGM tìm~kiếm", "Cách làm giống nhau ở nguyên tắc, khác nhau ở mức độ phân tích vị trí và yêu cầu bảo mật.")}
 
 <section class="section section--white" id="khi-nao" aria-labelledby="kn2-title"><div class="container split">
   <div class="section-head" data-reveal><p class="eyebrow">Khi nào doanh nghiệp nên dùng</p><h2 id="kn2-title">Các trường~hợp nên sử~dụng dịch~vụ</h2></div>
@@ -797,7 +797,7 @@ td_body = f'''
 </div></section>
 
 <section class="section" id="quy-trinh" aria-labelledby="qt-title"><div class="container">
-  <div class="section-head" data-reveal><p class="eyebrow">Quy trình</p><h2 id="qt-title">Sáu bước tìm và giới~thiệu ứng~viên</h2><p class="lead">{todo("XÁC NHẬN", "đúng cách làm thực tế")}</p></div>
+  <div class="section-head" data-reveal><p class="eyebrow">Quy trình</p><h2 id="qt-title">6 bước tìm và giới~thiệu ứng~viên</h2><p class="lead">{todo("XÁC NHẬN", "đúng cách làm thực tế")}</p></div>
   <div class="steps steps--6"><ol>{steps_html(td_steps)}</ol></div>
   <div class="term" data-reveal style="margin-top:var(--sp-7)"><h3>Điều khoản dịch vụ</h3><p>Phí dịch vụ, điều kiện thanh toán và chính sách thay thế ứng viên (nếu có) được thống nhất trong hợp đồng theo từng vị trí. {todo("XÁC NHẬN", "web cũ có “thanh toán sau 15 ngày”, “bảo hành thay thế” — chỉ đăng khi xác nhận")}</p></div>
 </div></section>
@@ -861,9 +861,9 @@ ai_body = f'''
 <main id="noi-dung" tabindex="-1">
 {page_hero("Giải pháp AI", "Ứng~dụng AI bắt~đầu từ bài~toán kinh~doanh",
   "AI giúp doanh nghiệp mở rộng năng lực mà không cần tăng tương ứng quy mô bộ máy. Tuy nhiên, AI chỉ tạo hiệu quả khi gắn với một bài toán cụ thể, có dữ liệu, quy trình, người chịu trách nhiệm và tiêu chí đo kết quả. BGM hỗ trợ doanh nghiệp triển khai theo trình tự đó.",
-  "Gửi yêu cầu tư vấn", [("goi-dich-vu", "Ba gói giải pháp AI"), ("van-de", "Vấn đề thường gặp"), ("cach-nhin", "Cách BGM nhìn AI"), ("dich-vu", "Ba nhóm dịch vụ"), ("quy-trinh", "Quy trình"), ("he-sinh-thai", "AIBIZ và AIHR"), ("hoi-dap", "Câu hỏi thường gặp")])}
+  "Gửi yêu cầu tư vấn", [("goi-dich-vu", "3 gói giải pháp AI"), ("van-de", "Vấn đề thường gặp"), ("cach-nhin", "Cách BGM nhìn AI"), ("dich-vu", "3 nhóm dịch vụ"), ("quy-trinh", "Quy trình"), ("he-sinh-thai", "AIBIZ và AIHR"), ("hoi-dap", "Câu hỏi thường gặp")])}
 
-{pkg_section("ai", "Ba gói giải~pháp AI", "Doanh nghiệp chưa có định hướng nên bắt đầu từ AI Business Audit; doanh nghiệp đã rõ bài toán có thể đi thẳng vào gói triển khai.")}
+{pkg_section("ai", "3 gói giải~pháp AI", "Doanh nghiệp chưa có định hướng nên bắt đầu từ AI Business Audit; doanh nghiệp đã rõ bài toán có thể đi thẳng vào gói triển khai.")}
 
 <section class="section section--white" id="van-de" aria-labelledby="vd-title"><div class="container split">
   <div class="section-head" data-reveal><p class="eyebrow">Vấn đề thường gặp</p><h2 id="vd-title">Vấn đề doanh~nghiệp thường gặp khi ứng~dụng AI</h2></div>
@@ -873,25 +873,25 @@ ai_body = f'''
 <section class="section" id="cach-nhin" aria-labelledby="cn-title"><div class="container">
   <div class="section-head section-head--wide" data-reveal><p class="eyebrow">Cách BGM nhìn AI</p><h2 id="cn-title">Quản~trị là điều~kiện để AI tạo hiệu~quả</h2></div>
   <ul class="mini-rules">{aiv}</ul>
-  <div class="conditions" data-reveal><h3>Bốn điều kiện để AI hiệu quả</h3><ul class="check-list check-list--2">{li(["Một bài toán kinh doanh hoặc nghiệp vụ cụ thể", "Dữ liệu và quy trình liên quan", "Người chịu trách nhiệm quản lý giải pháp", "Tiêu chí đo lường hiệu quả rõ ràng"])}</ul></div>
-  {os_link(["G9", "G10"], "Giải pháp AI gồm hai công cụ thuộc trụ Dữ liệu &amp; AI: <strong>G9 · Báo cáo quản trị &amp; dữ liệu</strong> và <strong>G10 · AI Agent &amp; quản trị AI</strong>. AI còn hỗ trợ trong cả năm trụ và ở mọi giai đoạn: doanh nghiệp nhỏ dùng AI rộng và nhanh, doanh nghiệp lớn dùng AI sâu và có kiểm soát.")}
+  <div class="conditions" data-reveal><h3>4 điều kiện để AI hiệu quả</h3><ul class="check-list check-list--2">{li(["Một bài toán kinh doanh hoặc nghiệp vụ cụ thể", "Dữ liệu và quy trình liên quan", "Người chịu trách nhiệm quản lý giải pháp", "Tiêu chí đo lường hiệu quả rõ ràng"])}</ul></div>
+  {os_link(["G9", "G10"], "Giải pháp AI gồm 2 công cụ thuộc trụ Dữ liệu &amp; AI: <strong>G9 · Báo cáo quản trị &amp; dữ liệu</strong> và <strong>G10 · AI Agent &amp; quản trị AI</strong>. AI còn hỗ trợ trong cả 5 trụ và ở mọi giai đoạn: doanh nghiệp nhỏ dùng AI rộng và nhanh, doanh nghiệp lớn dùng AI sâu và có kiểm soát.")}
 </div></section>
 
 <section class="section section--white" id="dich-vu" aria-labelledby="dv-title"><div class="container">
-  <div class="section-head" data-reveal><p class="eyebrow">Dịch vụ</p><h2 id="dv-title">Ba nhóm dịch~vụ AI</h2>
+  <div class="section-head" data-reveal><p class="eyebrow">Dịch vụ</p><h2 id="dv-title">3 nhóm dịch~vụ AI</h2>
     <p class="lead">{todo("XÁC NHẬN", "mô hình hợp đồng: BGM ký và triển khai, hay AIBIZ/AIHR ký phần triển khai (#24)")}</p></div>
   <div class="ai-groups">{aig}</div>
   <p class="note"><strong>Lĩnh vực ứng dụng:</strong> AI Marketing · AI Sales &amp; CRM · AI HR · OPC Business OS (mô hình vận hành tinh gọn cho chuyên gia và doanh nghiệp nhỏ). {todo("XÁC NHẬN", "có nêu OPC Business OS")}</p>
 </div></section>
 
 <section class="section" id="quy-trinh" aria-labelledby="qt-title"><div class="container">
-  <div class="section-head" data-reveal><p class="eyebrow">Quy trình</p><h2 id="qt-title">Năm bước, có điểm~quyết~định sau mỗi~bước</h2></div>
+  <div class="section-head" data-reveal><p class="eyebrow">Quy trình</p><h2 id="qt-title">5 bước, có điểm~quyết~định sau mỗi~bước</h2></div>
   <div class="steps"><div class="steps__track" aria-hidden="true"><i></i></div><ol>{steps_html(ai_steps)}</ol></div>
   <p class="note" style="margin-top:var(--sp-6)"><strong>Chi phí:</strong> báo giá theo nhu cầu, phạm vi và mức độ phức tạp. Chi phí triển khai được tách riêng khỏi chi phí sử dụng nền tảng, API và phần mềm bên ngoài để doanh nghiệp chủ động kiểm soát.</p>
 </div></section>
 
 <section class="section section--navy on-dark" id="he-sinh-thai" aria-labelledby="hst-title"><div class="container">
-  <div class="section-head" data-reveal><p class="eyebrow">Hệ sinh thái BGM</p><h2 id="hst-title">Hai đơn~vị chuyên~sâu trong hệ~sinh~thái</h2></div>
+  <div class="section-head" data-reveal><p class="eyebrow">Hệ sinh thái BGM</p><h2 id="hst-title">2 đơn~vị chuyên~sâu trong hệ~sinh~thái</h2></div>
   <div class="eco">
     <article class="eco-card" data-reveal><span class="eco-card__host">aibiz.com.vn</span><h3>AI cho doanh nghiệp — AIBIZ</h3><p>Tư vấn và triển khai AI thành luồng công việc cho doanh nghiệp vừa và nhỏ: AI Business Audit, lộ trình 30–90 ngày, AI Agent và tự động hóa cho marketing, bán hàng, vận hành.</p><a class="link-arrow" href="https://aibiz.com.vn" target="_blank" rel="noopener">Đến AIBIZ {A}<span class="visually-hidden">(mở tab mới)</span></a></article>
     <article class="eco-card" data-reveal style="--i:1"><span class="eco-card__host">aihr.com.vn</span><h3>AI cho Phòng Nhân sự — AIHR</h3><p>Đào tạo và đồng hành để đội ngũ nhân sự tự thiết kế, xây dựng và quản trị AI Agent cho tuyển dụng, đào tạo, C&amp;B, KPI và báo cáo.</p><a class="link-arrow" href="https://www.aihr.com.vn" target="_blank" rel="noopener">Đến AIHR {A}<span class="visually-hidden">(mở tab mới)</span></a></article>
@@ -899,7 +899,7 @@ ai_body = f'''
 </div></section>
 
 <section class="section section--white" aria-labelledby="kh-title"><div class="container split">
-  <div class="section-head" data-reveal><p class="eyebrow">Đào tạo AI cho đội ngũ</p><h2 id="kh-title">Năm chương~trình ứng~dụng AI theo vai~trò</h2></div>
+  <div class="section-head" data-reveal><p class="eyebrow">Đào tạo AI cho đội ngũ</p><h2 id="kh-title">5 chương~trình ứng~dụng AI theo vai~trò</h2></div>
   <nav class="mini-links mini-links--1" aria-labelledby="kh-title" data-reveal style="--i:1">{aic}</nav>
 </div></section>
 

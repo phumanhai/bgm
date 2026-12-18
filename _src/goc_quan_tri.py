@@ -13,7 +13,7 @@ CAT_BY_NAME = {n.lower(): (k, n) for k, n in BLOG_CATS}
 CAT_IMG = {"quan-tri-nhan-su": ("bai-viet-quan-tri-nhan-su", "Cán bộ nhân sự trao đổi với hai nhân viên trong văn phòng (ảnh minh họa)"),
            "luong-3p-kpi": ("bai-viet-luong-3p-kpi", "Hai lãnh đạo doanh nghiệp cùng xem bảng biểu đồ tại bàn họp (ảnh minh họa)"),
            "dao-tao-lanh-dao": ("bai-viet-dao-tao-lanh-dao", "Chuyên gia đứng lớp đào tạo cho đội ngũ quản lý (ảnh minh họa)"),
-           "ai-cho-doanh-nghiep": ("bai-viet-ai-cho-doanh-nghiep", "Nhóm bốn người cùng làm việc quanh máy tính xách tay (ảnh minh họa)"),
+           "ai-cho-doanh-nghiep": ("bai-viet-ai-cho-doanh-nghiep", "Nhóm 4 người cùng làm việc quanh máy tính xách tay (ảnh minh họa)"),
            "tai-cau-truc-to-chuc": ("bai-viet-tai-cau-truc-to-chuc", "Ban lãnh đạo sắp xếp thẻ ghi chú trên bảng trắng trong buổi họp (ảnh minh họa)")}
 FAQ_HEADING = "câu hỏi thường gặp"
 AUTHOR = {"name": "Ngô Phú Mạnh", "role": "Chuyên gia Tư vấn Quản trị · AI Architect",
@@ -137,7 +137,7 @@ POSTS = sorted((parse_post(f) for f in os.listdir(BLOG_DIR) if f.endswith(".md")
                key=lambda p: (p["date"], p["title"]), reverse=True) if SHOW_BLOG and os.path.isdir(BLOG_DIR) else []
 _seen = {}
 for _p in POSTS:
-    if _p["slug"] in _seen: raise SystemExit(f"Hai bài trùng đường dẫn '{_p['slug']}': {_seen[_p['slug']]} và {_p['file']}")
+    if _p["slug"] in _seen: raise SystemExit(f"2 bài trùng đường dẫn '{_p['slug']}': {_seen[_p['slug']]} và {_p['file']}")
     _seen[_p["slug"]] = _p["file"]
 _redirects = {}  # đường dẫn cũ -> bài
 for _p in POSTS:
@@ -193,7 +193,7 @@ if SHOW_BLOG:
   <div class="news-grid post-grid">{cards}</div>
   <p class="post-empty" data-blog-empty hidden>Chuyên mục này chưa có bài viết. Anh/chị xem các chuyên mục khác hoặc quay lại sau.</p>
 </div></section>
-{consult("kham", heading="Bắt~đầu bằng một lần khám sức~khỏe doanh~nghiệp", sub="Khám theo năm trụ của BGM-OS để biết doanh nghiệp nên làm việc nào trước, việc nào để sau.")}
+{consult("kham", heading="Bắt~đầu bằng một lần khám sức~khỏe doanh~nghiệp", sub="Khám theo 5 trụ của BGM-OS để biết doanh nghiệp nên làm việc nào trước, việc nào để sau.")}
 </main>
 '''
     page(f"{BLOG_NAME}: kiến thức quản trị cho doanh nghiệp | BGM",
@@ -251,13 +251,13 @@ if SHOW_BLOG:
     {faq}
     {author}
     <div class="post-cta"><p class="post-cta__t">Doanh nghiệp của anh/chị nên bắt đầu từ đâu?</p>
-      <p>Buổi khám sức khỏe doanh nghiệp theo năm trụ của BGM-OS cho biết việc nào nên làm trước, việc nào để sau.</p>
+      <p>Buổi khám sức khỏe doanh nghiệp theo 5 trụ của BGM-OS cho biết việc nào nên làm trước, việc nào để sau.</p>
       <a class="btn btn--primary btn--wrap" href="#dang-ky" data-pick="kham">Đăng ký khám sức khỏe doanh nghiệp {A}</a></div>
   </article>
   <div class="post-side">{toc_html}</div>
 </div></section>
 {related}
-{consult("kham", heading="Đăng~ký khám sức~khỏe doanh~nghiệp", sub="Anh/chị để lại thông tin, BGM sẽ liên hệ hẹn buổi khám theo năm trụ của BGM-OS.")}
+{consult("kham", heading="Đăng~ký khám sức~khỏe doanh~nghiệp", sub="Anh/chị để lại thông tin, BGM sẽ liên hệ hẹn buổi khám theo 5 trụ của BGM-OS.")}
 </main>
 '''
         art = {"@type": "Article", "@id": url + "#bai-viet", "headline": p["title"], "description": p["desc"], "url": url,

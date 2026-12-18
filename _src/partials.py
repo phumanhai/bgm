@@ -25,11 +25,11 @@ GA_ID = ""
 # Gói mở đầu "Khám sức khỏe doanh nghiệp". Chỉ ghi điều CEO đã xác nhận; ô để trống thì web không hiện dòng đó
 # (thay bằng câu "BGM báo cụ thể khi trao đổi ban đầu").
 KHAM_DURATION = "2 giờ."  # CEO chốt 18/12/2026; thời lượng, ví dụ "2 tuần"
-KHAM_FORMAT = "Một buổi làm việc với Ban điều hành, kèm phiếu khám theo năm trụ."  # CEO chốt 18/12/2026; hình thức, ví dụ "1 buổi phỏng vấn Ban điều hành tại doanh nghiệp, phiếu khám trực tuyến"
+KHAM_FORMAT = "Một buổi làm việc với Ban điều hành, kèm phiếu khám theo 5 trụ."  # CEO chốt 18/12/2026; hình thức, ví dụ "1 buổi phỏng vấn Ban điều hành tại doanh nghiệp, phiếu khám trực tuyến"
 KHAM_PRICE = "Miễn phí."  # CEO chốt 18/12/2026; chi phí, ví dụ "Miễn phí cho doanh nghiệp đăng ký trong tháng" hoặc "... triệu đồng, khấu trừ khi ký hợp đồng tư vấn"
 KHAM_FOR = "Chủ doanh nghiệp và Ban điều hành muốn biết doanh nghiệp nên bắt đầu từ đâu."
-KHAM_STEPS = ["Phiếu khám theo năm trụ.", "Phỏng vấn Ban điều hành.", "Chấm điểm từng trụ theo thang 1–5.", "Bản đồ ưu tiên: việc nào làm trước, việc nào để sau."]
-KHAM_GETS = ["Điểm của doanh nghiệp ở từng trụ trong năm trụ BGM-OS, theo thang 1–5.",
+KHAM_STEPS = ["Phiếu khám theo 5 trụ.", "Phỏng vấn Ban điều hành.", "Chấm điểm từng trụ theo thang 1–5.", "Bản đồ ưu tiên: việc nào làm trước, việc nào để sau."]
+KHAM_GETS = ["Điểm của doanh nghiệp ở từng trụ trong 5 trụ BGM-OS, theo thang 1–5.",
              "Bản đồ ưu tiên: việc nào làm trước, việc nào để sau, theo giai đoạn phát triển."]
 
 PHONE = "098 342 3822"; TEL = "+84983423822"; ZALO = "https://zalo.me/0983423822"; EMAIL = "phumanhbgm@gmail.com"  # CEO đổi số 18/12/2026
@@ -81,7 +81,7 @@ I = {
 # =============================================================================================
 # TRANG VÀ MENU
 # =============================================================================================
-# Bốn lĩnh vực (CEO chốt 14/12/2026): (khóa, tên đầy đủ, tên ngắn trên menu, đường dẫn)
+# 4 lĩnh vực (CEO chốt 14/12/2026): (khóa, tên đầy đủ, tên ngắn trên menu, đường dẫn)
 FIELDS_ALL = [
  ("tvqt", "Tư vấn quản trị", "Tư vấn quản trị", "/tu-van-quan-tri/"),
  ("dt", "Đào tạo quản lý, lãnh đạo và AI", "Đào tạo", "/dao-tao/"),

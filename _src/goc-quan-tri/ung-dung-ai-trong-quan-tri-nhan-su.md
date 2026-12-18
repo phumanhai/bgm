@@ -30,16 +30,16 @@ Những việc này có điểm chung: lặp lại, tốn thời gian, có khuô
 
 ## Nên bắt đầu từ việc nào?
 
-Đừng bắt đầu bằng câu hỏi "AI làm được gì". Hãy bắt đầu bằng câu hỏi "bộ phận nhân sự đang mất nhiều thời gian nhất vào việc gì". Một cách chọn đơn giản là chấm mỗi việc theo bốn tiêu chí:
+Đừng bắt đầu bằng câu hỏi "AI làm được gì". Hãy bắt đầu bằng câu hỏi "bộ phận nhân sự đang mất nhiều thời gian nhất vào việc gì". Một cách chọn đơn giản là chấm mỗi việc theo 4 tiêu chí:
 
 1. **Tần suất:** việc lặp lại hằng ngày, hằng tuần được ưu tiên hơn việc làm mỗi năm một lần.
 2. **Thời gian tiêu tốn:** việc chiếm nhiều giờ công nhất.
 3. **Mức rủi ro:** việc mà nếu AI làm sai thì dễ phát hiện và sửa, không gây hậu quả lớn.
 4. **Mức sẵn sàng:** đã có quy trình, mẫu biểu, tài liệu để AI dựa vào.
 
-Việc có điểm cao ở cả bốn tiêu chí là bài toán đầu tiên. Ở nhiều doanh nghiệp, đó thường là soạn mô tả công việc và tin tuyển dụng, hoặc trả lời câu hỏi chính sách của nhân viên.
+Việc có điểm cao ở cả 4 tiêu chí là bài toán đầu tiên. Ở nhiều doanh nghiệp, đó thường là soạn mô tả công việc và tin tuyển dụng, hoặc trả lời câu hỏi chính sách của nhân viên.
 
-## Lộ trình ba giai đoạn
+## Lộ trình 3 giai đoạn
 
 ### Giai đoạn 1: Dùng AI cá nhân có quy tắc
 
@@ -47,11 +47,11 @@ Nhân viên nhân sự dùng công cụ AI cho việc soạn thảo, với bộ 
 
 ### Giai đoạn 2: Chuẩn hóa thành quy trình có AI
 
-Chọn một đến hai quy trình cụ thể, ví dụ tuyển dụng hoặc hội nhập, và thiết kế lại để AI làm một số bước cố định. Xây kho tài liệu nội bộ (chính sách, quy trình, mẫu biểu) để AI trả lời dựa trên đó thay vì dựa trên kiến thức chung trên mạng. Đo thời gian trước và sau để biết hiệu quả.
+Chọn 1 đến 2 quy trình cụ thể, ví dụ tuyển dụng hoặc hội nhập, và thiết kế lại để AI làm một số bước cố định. Xây kho tài liệu nội bộ (chính sách, quy trình, mẫu biểu) để AI trả lời dựa trên đó thay vì dựa trên kiến thức chung trên mạng. Đo thời gian trước và sau để biết hiệu quả.
 
 ### Giai đoạn 3: Tự động hóa và trợ lý AI
 
-Khi quy trình đã ổn, có thể kết nối AI với các công cụ đang dùng để tự động hóa nhiều bước hơn, hoặc xây trợ lý AI (AI Agent) cho một chức năng cụ thể. Giai đoạn này cần đầu tư kỹ thuật, nên chỉ làm khi hai giai đoạn trước đã chứng minh được hiệu quả. Với tập đoàn nhiều đơn vị, nên thí điểm ở một đơn vị trước, và kho tài liệu cho AI cần thống nhất phiên bản chính sách giữa công ty mẹ và các công ty thành viên.
+Khi quy trình đã ổn, có thể kết nối AI với các công cụ đang dùng để tự động hóa nhiều bước hơn, hoặc xây trợ lý AI (AI Agent) cho một chức năng cụ thể. Giai đoạn này cần đầu tư kỹ thuật, nên chỉ làm khi 2 giai đoạn trước đã chứng minh được hiệu quả. Với tập đoàn nhiều đơn vị, nên thí điểm ở một đơn vị trước, và kho tài liệu cho AI cần thống nhất phiên bản chính sách giữa công ty mẹ và các công ty thành viên.
 
 ## Những điều kiện cần có trước
 
@@ -95,7 +95,7 @@ Mỗi bài toán AI nên có chỉ tiêu đo từ đầu, ví dụ:
 
 Không có chỉ tiêu đo thì rất khó biết AI có thật sự giúp được gì hay chỉ là thêm một công cụ.
 
-BGM tư vấn lộ trình AI bắt đầu từ bài toán kinh doanh, trong đó có nhóm ứng dụng AI HR; xem thêm ở trang [Giải pháp AI](/giai-phap-ai/#dich-vu). Nếu chưa rõ doanh nghiệp đã sẵn sàng cho AI hay cần làm nền quản trị trước, buổi [khám sức khỏe doanh nghiệp](/phuong-phap-bgm-os/#kham) đánh giá cả trụ Dữ liệu và AI cùng bốn trụ còn lại.
+BGM tư vấn lộ trình AI bắt đầu từ bài toán kinh doanh, trong đó có nhóm ứng dụng AI HR; xem thêm ở trang [Giải pháp AI](/giai-phap-ai/#dich-vu). Nếu chưa rõ doanh nghiệp đã sẵn sàng cho AI hay cần làm nền quản trị trước, buổi [khám sức khỏe doanh nghiệp](/phuong-phap-bgm-os/#kham) đánh giá cả trụ Dữ liệu và AI cùng 4 trụ còn lại.
 
 ## Câu hỏi thường gặp
 

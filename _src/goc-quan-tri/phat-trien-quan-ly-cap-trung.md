@@ -13,7 +13,7 @@ tom_tat:
 
 Quản lý cấp trung là nhóm người khó nhất trong mọi doanh nghiệp, từ công ty đang tăng trưởng đến tập đoàn nhiều đơn vị. Họ nhận mục tiêu từ Ban điều hành, giao việc cho nhân viên, giải quyết xung đột hằng ngày, và thường vẫn phải tự làm một phần chuyên môn. Khi nhóm này làm tốt, Ban điều hành có thời gian lo việc lớn. Khi nhóm này yếu, mọi việc lại dồn ngược về Ban điều hành.
 
-Nhiều doanh nghiệp đã đầu tư cho quản lý đi học: khóa giao việc, khóa lãnh đạo, khóa quản lý thời gian. Học viên thấy hay, chấm điểm hài lòng cao. Ba tháng sau, cách họ quản lý gần như không khác trước. Bài viết này giải thích vì sao, và cách thiết kế để việc đào tạo tạo ra thay đổi thật.
+Nhiều doanh nghiệp đã đầu tư cho quản lý đi học: khóa giao việc, khóa lãnh đạo, khóa quản lý thời gian. Học viên thấy hay, chấm điểm hài lòng cao. 3 tháng sau, cách họ quản lý gần như không khác trước. Bài viết này giải thích vì sao, và cách thiết kế để việc đào tạo tạo ra thay đổi thật.
 
 ## Quản lý cấp trung đang vướng ở đâu?
 
@@ -37,7 +37,7 @@ Khóa học dạy mô hình giao việc rất bài bản, nhưng ví dụ là do
 
 ### Học một lần rồi thôi
 
-Thay đổi thói quen quản lý cần thời gian và lặp lại. Một khóa hai ngày đủ để hiểu, nhưng không đủ để thay đổi cách làm đã quen nhiều năm. Không có bài tập sau khóa, không có ai hỏi lại, kiến thức mờ dần sau vài tuần.
+Thay đổi thói quen quản lý cần thời gian và lặp lại. Một khóa 2 ngày đủ để hiểu, nhưng không đủ để thay đổi cách làm đã quen nhiều năm. Không có bài tập sau khóa, không có ai hỏi lại, kiến thức mờ dần sau vài tuần.
 
 ### Cấp trên không tham gia
 
@@ -89,7 +89,7 @@ Những chỉ số này nên được thống nhất từ đầu chương trình
 
 > Đào tạo quản lý không thành công ở lớp học. Nó thành công khi thứ Hai tuần sau, người quản lý giao việc khác đi và đội ngũ nhận ra điều đó.
 
-BGM thiết kế chương trình đào tạo quản lý và lãnh đạo in-house theo vấn đề thực tế của từng doanh nghiệp, xem thêm ở trang [Đào tạo](/dao-tao/#chuong-trinh). Nếu chưa rõ vấn đề nằm ở năng lực quản lý hay ở cơ cấu và phân quyền, buổi [khám sức khỏe doanh nghiệp](/phuong-phap-bgm-os/#kham) sẽ giúp tách bạch hai việc này.
+BGM thiết kế chương trình đào tạo quản lý và lãnh đạo in-house theo vấn đề thực tế của từng doanh nghiệp, xem thêm ở trang [Đào tạo](/dao-tao/#chuong-trinh). Nếu chưa rõ vấn đề nằm ở năng lực quản lý hay ở cơ cấu và phân quyền, buổi [khám sức khỏe doanh nghiệp](/phuong-phap-bgm-os/#kham) sẽ giúp tách bạch 2 việc này.
 
 ## Câu hỏi thường gặp
 
