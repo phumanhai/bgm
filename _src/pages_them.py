@@ -79,7 +79,7 @@ gt_body = f'''
 
 <section class="section section--white" id="cam-ket" aria-labelledby="ck-title"><div class="container split">
   <div class="section-head"><div data-reveal><p class="eyebrow">Cam kết cách làm</p><h2 id="ck-title">BGM cam~kết với doanh~nghiệp</h2></div>
-    <figure class="pic split__img" data-unveil>{pic_img("tu-van-quan-tri", "", 1600, 1067, "(min-width:64em) 36rem, 100vw")}</figure></div>
+    <figure class="pic split__img" data-unveil>{pic_img("cam-ket", "", 1600, 1067, "(min-width:64em) 36rem, 100vw")}</figure></div>
   <ul class="rules">{com_html}</ul>
 </div></section>
 

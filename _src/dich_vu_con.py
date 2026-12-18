@@ -343,7 +343,7 @@ def sub_page(k, slug, d):
     track = "" if scls == "steps--6" else '<div class="steps__track" aria-hidden="true"><i></i></div>'
     body = f'''
 <main id="noi-dung" tabindex="-1">
-{page_hero(label, d["h1"], d["lead"], d.get("cta_btn", "Gửi yêu cầu tư vấn"), toc, eyebrow=full, parent=(full, href))}
+{page_hero(label, d["h1"], d["lead"], d.get("cta_btn", "Gửi yêu cầu tư vấn"), toc, eyebrow=full, parent=(full, href), img=SUB_HERO.get(slug))}
 
 <section class="section section--white" id="van-de" aria-labelledby="vd-title"><div class="container split">
   <div class="section-head" data-reveal><p class="eyebrow">{d.get("vd_eyebrow", "Vấn đề thường gặp")}</p><h2 id="vd-title">{d["vd_h2"]}</h2>{f'<p class="lead">{d["fit"]}</p>' if d.get("fit") else ""}</div>

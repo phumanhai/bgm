@@ -21,9 +21,11 @@ def pic_img(name, alt, w, h, sizes, lazy=True, prio=False, extra=""):
 # Ảnh đầu trang con (ảnh minh họa) theo nhãn lĩnh vực
 HERO_IMG = {"Tư vấn quản trị": "tu-van-quan-tri", "Đào tạo quản lý, lãnh đạo và AI": "dao-tao", "Tuyển dụng nhân sự cấp cao": "tuyen-dung-cap-cao",
             "Giải pháp AI": "giai-phap-ai", "Giới thiệu": "doi-ngu", "BGM-OS": "bgm-os"}
-HERO_TOP = {"tu-van-quan-tri"}  # ảnh có đầu người sát mép trên: canh theo mép trên để không cắt đầu
-def hero_bg(key):
-    n = HERO_IMG.get(key)
+HERO_TOP = {"tu-van-quan-tri", "tu-van-ke-hoach", "tu-van-chi-so", "ai-trao-doi"}  # ảnh có đầu người sát mép trên: canh theo mép trên để không cắt đầu
+# Ảnh đầu trang riêng cho một số trang con (ảnh CEO cung cấp 18/12/2026), để không lặp ảnh của trang mẹ
+SUB_HERO = {"chien-luoc-ke-hoach-nam": "tu-van-ke-hoach", "bsc-kpi-okr": "tu-van-chi-so", "dashboard-kho-tri-thuc": "ai-trao-doi"}
+def hero_bg(key, img=None):
+    n = img or HERO_IMG.get(key)
     cls = "page-hero__bg page-hero__bg--top" if n in HERO_TOP else "page-hero__bg"
     return f'<figure class="{cls}" aria-hidden="true">{pic_img(n, "", 1600, 1067, "100vw", lazy=False, extra=" data-parallax")}</figure>' if n else ""
 # Số lĩnh vực đang hiện: 4 khi có giấy phép dịch vụ việc làm, 3 khi ẩn Tuyển dụng cấp cao.
@@ -90,11 +92,11 @@ def page(title, desc, body, current="", cta=("Đăng ký tư vấn", "#dang-ky")
     if lastmod: LASTMOD[path] = lastmod
     return html
 
-def page_hero(field_label, h1, lead, cta_label, toc_items, extra="", eyebrow=None, ghost=None, parent=None):
+def page_hero(field_label, h1, lead, cta_label, toc_items, extra="", eyebrow=None, ghost=None, parent=None, img=None):
     """parent=(nhãn, đường dẫn) cho trang con: đường dẫn Trang chủ / Lĩnh vực / Gói; ảnh nền lấy theo lĩnh vực."""
     toc = "".join(f'<li><a href="#{a}"><b>{i+1:02d}</b>{t}</a></li>' for i, (a, t) in enumerate(toc_items))
     ghost = ghost or (ZALO, f'{I["chat"]} Nhắn Zalo', ' target="_blank" rel="noopener"')
-    bg = hero_bg(parent[0] if parent else field_label)
+    bg = hero_bg(parent[0] if parent else field_label, img)
     mid = f'<li><a href="{parent[1]}">{parent[0]}</a></li>' if parent else ""
     return f'''<section class="page-hero{" page-hero--img" if bg else ""}">{bg}<div class="container">
   <nav class="breadcrumb" aria-label="Đường dẫn"><ol><li><a href="/">Trang chủ</a></li>{mid}<li><span aria-current="page">{field_label}</span></li></ol></nav>
@@ -724,7 +726,7 @@ dt_body = f'''
 
 <section class="section" id="kinh-nghiem" aria-labelledby="kn-title"><div class="container split">
   <div class="section-head"><div data-reveal><p class="eyebrow">Chuyên gia sáng lập</p><h2 id="kn-title">Kinh~nghiệm của chuyên~gia sáng~lập</h2></div>
-    <figure class="pic split__img split__img--portrait" data-unveil><img src="{PHOTO}" alt="Chân dung chuyên gia Ngô Phú Mạnh (ảnh minh họa)" width="880" height="1100" loading="lazy"></figure></div>
+    <figure class="pic split__img split__img--portrait" data-unveil><img src="/assets/img/chan-dung-ban-lam-viec.webp" alt="Chuyên gia Ngô Phú Mạnh tại bàn làm việc (ảnh minh họa)" width="880" height="1100" loading="lazy"></figure></div>
   <div data-reveal style="--i:1">{founder_exp(False, "Chuyên gia sáng lập BGM có 20 năm kinh nghiệm trong quản trị nhân sự, đào tạo và phát triển tổ chức, trong đó 18 năm ở các vị trí quản lý tại doanh nghiệp, tập đoàn đa ngành quy mô từ 500 đến 24.000 nhân sự:")}</div>
 </div></section>
 
