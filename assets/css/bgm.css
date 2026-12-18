@@ -1196,10 +1196,11 @@ a:hover .pic img,.pic:hover img,.field-row:hover .pic img{transform:scale(1.05)}
 .scope__more .link-arrow{font-size:.9375rem}
 
 /* ===== Siết khoảng trắng toàn site (18/12/2026) ===== */
-:root{--sp-7:40px;--sp-8:56px;--sp-9:80px;--sp-10:104px;--section-y:clamp(40px,6vw,88px)}
-@media (max-width:47.9988em){:root{--sp-6:24px;--sp-7:32px;--sp-8:40px;--sp-9:56px;--sp-10:72px}}
-.section--tight{padding-block:clamp(28px,4.5vw,64px)}
-.page-hero{padding-block:clamp(24px,4vw,56px) clamp(36px,5vw,80px)}
+/* Lần 2 (CEO góp ý 18/12 tối: trang quá dài): khoảng giữa hai phần ~170px -> ~128px trên máy tính */
+:root{--sp-7:36px;--sp-8:48px;--sp-9:64px;--sp-10:88px;--section-y:clamp(32px,4.4vw,64px)}
+@media (max-width:47.9988em){:root{--sp-6:24px;--sp-7:28px;--sp-8:36px;--sp-9:48px;--sp-10:64px}}
+.section--tight{padding-block:clamp(24px,3.4vw,48px)}
+.page-hero{padding-block:clamp(24px,3.4vw,48px) clamp(32px,4.4vw,64px)}
 .section-head{margin-bottom:var(--sp-6)}
 .section-head h2{margin-bottom:var(--sp-3)}
 .eyebrow{margin-bottom:var(--sp-3)}
@@ -1262,3 +1263,7 @@ a:hover .pic img,.pic:hover img,.field-row:hover .pic img{transform:scale(1.05)}
 @media print{.float-contact{display:none!important}}
 .split__img--portrait{aspect-ratio:4/5;max-width:22rem}
 .split__img--portrait img{object-position:center top}
+/* Dòng lĩnh vực và dòng nguyên tắc/cam kết: đệm gọn hơn để danh sách không kéo dài trang */
+.field-row{padding-block:clamp(20px,2.2vw,30px)}
+.field-row__tags{margin-top:var(--sp-3)}
+@media (min-width:48em){.rule{padding-block:20px}}
