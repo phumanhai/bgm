@@ -998,3 +998,9 @@ a:hover .pic img,.pic:hover img,.field-row:hover .pic img{transform:scale(1.05)}
   .hero2__card--a .hero2__badge{width:38px;height:38px;border-radius:10px}
   .hero2__card--a .hero2__badge svg{width:20px;height:20px}
 }
+
+/* Khối kinh nghiệm chuyên gia: dòng vai trò và nhãn danh sách tập đoàn kèm lĩnh vực */
+.exp__roles{font-size:.9375rem;margin-bottom:var(--sp-4)}
+.exp__roles strong{color:var(--c-navy)}
+.exp__label{font-size:.8125rem;font-weight:700;letter-spacing:.04em;text-transform:uppercase;color:var(--c-muted);margin-bottom:var(--sp-3)}
+@media (min-width:48em){.exp dl div{grid-template-columns:170px 1fr}}

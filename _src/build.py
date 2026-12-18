@@ -116,13 +116,20 @@ def os_link(codes, text):
 
 def founder_exp(title=True, intro="18 năm ở các vị trí quản lý tại doanh nghiệp, tập đoàn đa ngành quy mô từ 500 đến 24.000 nhân sự."):
     t = '<div class="exp__title"><h3>Kinh nghiệm của chuyên gia sáng lập</h3></div>' if title else ""
-    # Theo lời CEO 18/12/2026: chỉ ghi vai trò và tên tập đoàn, không mô tả việc làm ở từng nơi, không gán vai trò cho từng công ty.
+    # Theo lời CEO 18/12/2026: chỉ ghi vai trò, tên tập đoàn và lĩnh vực kinh doanh (lấy từ ngophumanh.com/gioi-thieu); không mô tả việc làm ở từng nơi, không gán vai trò cho từng công ty.
     return f'''<div class="exp">
   {t}
   <p class="exp__intro">{intro}</p>
+  <p class="exp__roles"><strong>Vai trò đã đảm nhiệm:</strong> Quản lý Đào tạo, Giám đốc Nhân sự, Giám đốc Vận hành.</p>
+  <p class="exp__label">Các tập đoàn đã làm việc và lĩnh vực kinh doanh</p>
   <dl>
-    <div><dt>Vai trò đã đảm nhiệm</dt><dd>Quản lý Đào tạo, Giám đốc Nhân sự, Giám đốc Vận hành.</dd></div>
-    <div><dt>Tại các tập đoàn</dt><dd>IT Japan Academy, Trí Việt, THACO, Eurowindow, Mavin, Vinphaco, A&amp;T Group.</dd></div>
+    <div><dt>IT Japan Academy</dt><dd>Công nghệ thông tin, đào tạo.</dd></div>
+    <div><dt>Trí Việt</dt><dd>Tài chính, chứng khoán.</dd></div>
+    <div><dt>Thaco - Trường Hải</dt><dd>Sản xuất, kinh doanh và phân phối ô tô.</dd></div>
+    <div><dt>Eurowindow</dt><dd>Sản xuất, thi công hệ thống cửa và vách kính, bất động sản, trung tâm thương mại.</dd></div>
+    <div><dt>Mavin</dt><dd>Thức ăn chăn nuôi, chăn nuôi, thực phẩm, dược thú y.</dd></div>
+    <div><dt>Vinphaco</dt><dd>Sản xuất, phân phối dược phẩm kênh ETC, OTC và xuất khẩu.</dd></div>
+    <div><dt>A&amp;T Group</dt><dd>Bất động sản, dịch vụ phi hàng không, thương mại và dịch vụ.</dd></div>
   </dl>
   <p class="exp__note">Kinh nghiệm cá nhân của chuyên gia sáng lập khi làm việc tại các doanh nghiệp trên, không phải khách hàng của BGM.</p>
 </div>'''
@@ -585,7 +592,7 @@ tv_body = f'''
 <section class="section section--white" aria-labelledby="kn-title"><div class="container split">
   <div class="section-head" data-reveal><p class="eyebrow">Kinh nghiệm của chuyên gia sáng lập</p><h2 id="kn-title">Ngô~Phú~Mạnh</h2></div>
   <div data-reveal style="--i:1">
-    <p class="lead">Chuyên gia sáng lập BGM, ông Ngô Phú Mạnh, có 18 năm ở các vị trí quản lý, từng đảm nhiệm các vai trò Quản lý Đào tạo, Giám đốc Nhân sự, Giám đốc Vận hành tại các tập đoàn IT Japan Academy, Trí Việt, THACO, Eurowindow, Mavin, Vinphaco và A&amp;T Group.</p>
+    <p class="lead">Chuyên gia sáng lập BGM, ông Ngô Phú Mạnh, có 18 năm ở các vị trí quản lý, từng đảm nhiệm các vai trò Quản lý Đào tạo, Giám đốc Nhân sự, Giám đốc Vận hành tại các tập đoàn IT Japan Academy, Trí Việt, Thaco - Trường Hải, Eurowindow, Mavin, Vinphaco và A&amp;T Group.</p>
     <p class="exp__note" style="margin-top:var(--sp-4)">Đây là kinh nghiệm cá nhân của chuyên gia sáng lập, không phải khách hàng hay dự án của BGM.</p>
     <p style="margin-top:var(--sp-4)"><a class="link-arrow" href="https://ngophumanh.com" target="_blank" rel="noopener">Xem hồ sơ chuyên gia tại ngophumanh.com {A}<span class="visually-hidden">(mở tab mới)</span></a></p>
   </div>
