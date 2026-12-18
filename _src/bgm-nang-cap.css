@@ -351,3 +351,10 @@ a:hover .pic img,.pic:hover img,.field-row:hover .pic img{transform:scale(1.05)}
 .nw{white-space:nowrap}
 p,li,dd,figcaption,.lead{text-wrap:pretty}
 .footer-company{text-wrap:wrap}
+/* split--fill: ảnh cột trái co giãn để đáy ảnh thẳng hàng với đáy nội dung cột phải (CEO 18/12: "bị lệch") */
+@media (min-width:64em){
+  .split--fill{align-items:stretch}
+  .split--fill .section-head{position:static;display:flex;flex-direction:column}
+  .split--fill .split__img{flex:1 1 0;min-height:15rem;aspect-ratio:auto;max-width:none}
+  .split--fill .split__img img{width:100%;height:100%;object-fit:cover}
+}

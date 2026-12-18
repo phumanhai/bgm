@@ -323,7 +323,7 @@ home_body = f'''
   <div data-reveal style="--i:1">{kham_offer("#dang-ky", OS_PAGE + "#kham", heading_tag="h3")}</div>
 </div></section>
 
-<section class="section" id="nguyen-tac" aria-labelledby="nt-title"><div class="container split">
+<section class="section" id="nguyen-tac" aria-labelledby="nt-title"><div class="container split split--fill">
   <div class="section-head"><div data-reveal><p class="eyebrow">Nguyên tắc làm việc</p><h2 id="nt-title">Những điều BGM giữ trong mọi dự~án</h2></div>
     <figure class="pic split__img" data-unveil>{pic_img("doi-ngu", "", 1600, 1067, "(min-width:64em) 36rem, 100vw")}</figure></div>
   <ul class="rules">{pr}</ul>

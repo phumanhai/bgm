@@ -50,7 +50,7 @@ gt_body = f'''
   <ul class="mini-rules mini-rules--2">{who_html}</ul>
 </div></section>
 
-<section class="section" id="vi-sao" aria-labelledby="vs-title"><div class="container split">
+<section class="section" id="vi-sao" aria-labelledby="vs-title"><div class="container split split--fill">
   <div class="section-head"><div data-reveal><p class="eyebrow">Vì sao BGM ra đời</p><h2 id="vs-title">Khi doanh~nghiệp lớn nhanh hơn bộ~máy</h2></div>
     <figure class="pic split__img" data-unveil>{pic_img("vi-sao-ra-doi", "", 1600, 1067, "(min-width:64em) 36rem, 100vw")}</figure></div>
   <div data-reveal style="--i:1">
@@ -81,7 +81,7 @@ gt_body = f'''
   <p data-reveal><a class="btn btn--primary" href="{OS_PAGE}">Tìm hiểu BGM-OS {A}</a></p>
 </div></section>
 
-<section class="section section--white" id="cam-ket" aria-labelledby="ck-title"><div class="container split">
+<section class="section section--white" id="cam-ket" aria-labelledby="ck-title"><div class="container split split--fill">
   <div class="section-head"><div data-reveal><p class="eyebrow">Cam kết cách làm</p><h2 id="ck-title">BGM cam~kết với doanh~nghiệp</h2></div>
     <figure class="pic split__img" data-unveil>{pic_img("cam-ket", "", 1600, 1067, "(min-width:64em) 36rem, 100vw")}</figure></div>
   <ul class="rules">{com_html}</ul>
