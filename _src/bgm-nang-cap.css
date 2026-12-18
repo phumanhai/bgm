@@ -275,7 +275,7 @@ a:hover .pic img,.pic:hover img,.field-row:hover .pic img{transform:scale(1.05)}
 .scope__more .link-arrow{font-size:.9375rem}
 
 /* ===== Siết khoảng trắng toàn site (18/12/2026) ===== */
-:root{--sp-7:40px;--sp-8:56px;--sp-9:80px;--sp-10:104px;--section-y:clamp(40px,7vw,104px)}
+:root{--sp-7:40px;--sp-8:56px;--sp-9:80px;--sp-10:104px;--section-y:clamp(40px,6vw,88px)}
 @media (max-width:47.9988em){:root{--sp-6:24px;--sp-7:32px;--sp-8:40px;--sp-9:56px;--sp-10:72px}}
 .section--tight{padding-block:clamp(28px,4.5vw,64px)}
 .page-hero{padding-block:clamp(24px,4vw,56px) clamp(36px,5vw,80px)}
