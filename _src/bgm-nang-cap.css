@@ -357,3 +357,7 @@ p,li,dd,figcaption,.lead{text-wrap:pretty}
   .split--fill .split__img{flex:1 1 0;min-height:15rem;aspect-ratio:auto;max-width:none}
   .split--fill .split__img img{width:100%;height:100%;object-fit:cover;object-position:center top}
 }
+
+/* Tên khóa học: bỏ gạch chân (CEO 18/12), đổi màu khi rê chuột */
+.program h3 a{color:inherit;text-decoration:none;transition:color .2s}
+.program h3 a:hover{color:var(--c-orange-ink,var(--c-orange))}
