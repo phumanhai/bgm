@@ -228,6 +228,10 @@ _CUM = [
     ("Ngô Phú Mạnh", "Ngô&nbsp;Phú&nbsp;Mạnh"),
     ("098 342 3822", "098&nbsp;342&nbsp;3822"),
     ("BGM Việt&nbsp;Nam", "BGM&nbsp;Việt&nbsp;Nam"),
+    ("AI Automation", "AI&nbsp;Automation"),
+    ("AI Agent", "AI&nbsp;Agent"),
+    ("AI Architect", "AI&nbsp;Architect"),
+    ("lương 3P", "lương&nbsp;3P"),
 ]
 _TACH = re.compile(r'(<script\b.*?</script>|<style\b.*?</style>|<textarea\b.*?</textarea>|<[^>]+>)', re.S | re.I)
 def giu_cum(html):
