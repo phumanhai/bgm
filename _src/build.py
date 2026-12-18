@@ -640,43 +640,45 @@ who_dt = ["<strong>CEO, chủ doanh nghiệp và Ban điều hành</strong> — 
           "<strong>Trưởng, phó phòng, quản lý bộ phận và trưởng nhóm</strong> — người chuyển mục tiêu thành nhiệm vụ cụ thể cho từng nhân viên.",
           "<strong>HRD, HRM và người phụ trách hệ thống nhân sự</strong> — người xây dựng công cụ giúp quản lý giao việc, đánh giá và trả lương có căn cứ.",
           "<strong>Các phòng ban cần ứng dụng AI vào công việc hằng ngày</strong> — nhân sự, marketing, kinh doanh."]
-programs = [  # nhóm, nhãn, tên, phụ đề, đối tượng, giá trị, thêm
- ("quan-ly", "Quản lý", "Năng lực quản lý cấp trung", "Giao việc, dẫn dắt đội ngũ và quản trị hiệu suất", "trưởng, phó phòng, quản lý bộ phận.",
-  "Người quản lý học cách tách mục tiêu của phòng thành cam kết rõ ràng cho từng người, giao đủ quyền hạn và theo dõi tiến độ. Khi kết quả có dấu hiệu sai lệch, học viên biết phản hồi, hỗ trợ và điều chỉnh kịp thời thay vì chờ đến hạn.", ""),
- ("quan-ly", "Quản lý", "Xây dựng hệ thống quản trị nhân sự cho SME", "Cơ cấu tổ chức, KPI và lương 3P", "HRD, HRM và người phụ trách hệ thống nhân sự.",
-  "Học viên thực hành trên một vị trí điển hình: thiết kế đồng bộ từ chức năng, mô tả công việc, KPI đến nguyên tắc trả lương. Doanh nghiệp có một mẫu chuẩn để nhân rộng, giúp quản lý giao đúng trách nhiệm, đánh giá có căn cứ và giải thích được cách trả lương.", ""),
- ("lanh-dao", "Lãnh đạo", "Quản trị và điều hành doanh nghiệp dành cho CEO", "Thiết kế tổ chức, phân quyền và xây dựng đội ngũ kế cận", "CEO, chủ doanh nghiệp.",
-  "CEO xác định những quyết định đang tập trung ở mình, lựa chọn việc cần giao cho đội ngũ quản lý và thiết lập cơ chế kiểm soát sau khi phân quyền. Doanh nghiệp giảm phụ thuộc vào một cá nhân và chủ động chuẩn bị nhân sự cho các vị trí trọng yếu.", ""),
- ("ai", "Ứng dụng AI", "AI For CEO", "Chiến lược ứng dụng AI và AI Agent cho doanh nghiệp SME", "CEO, chủ doanh nghiệp và Ban điều hành.",
-  "Lãnh đạo học cách chọn bài toán AI đáng đầu tư dựa trên chi phí đang phải trả, giá trị kỳ vọng và mức sẵn sàng của dữ liệu. Kết thúc khóa là một kế hoạch thí điểm 90 ngày, có ngân sách, người chịu trách nhiệm và tiêu chí để quyết định mở rộng hay dừng.", ""),
- ("ai", "Ứng dụng AI", "AI cho nhà quản lý", "Giao việc và giám sát AI Agent trong phòng ban", "quản lý cấp trung, trưởng nhóm.",
-  "Quản lý biết giao cho AI Agent những việc lặp lại như tổng hợp báo cáo tuần, đối chiếu kế hoạch và đánh dấu việc chậm, đồng thời biết kiểm tra nguồn số liệu và chỗ cần xác minh. Thời gian tiết kiệm được dành cho việc giải quyết vấn đề phát sinh và hỗ trợ nhân viên.", ""),
- ("ai", "Ứng dụng AI", "AI HR Thực chiến", "Xây dựng và vận hành đội AI Agent cho phòng nhân sự", "HRD, quản lý và chuyên viên nhân sự.",
-  "Phòng nhân sự học cách chia một quy trình thành phần AI làm được và điểm bắt buộc người duyệt. Học viên thực hành dựng Agent kiểm tra hồ sơ, phát hiện thông tin thiếu, chuyển đúng người xử lý, rồi đo thời gian xử lý và số hồ sơ phải làm lại.",
+programs = [  # nhóm, nhãn, tên, phụ đề, đối tượng, giá trị, thêm. Lấy đúng từ ngophumanh.com/dao-tao (18/12/2026), không thêm nội dung.
+ ("quan-tri", "Chương trình quản trị", "Quản trị và điều hành doanh nghiệp dành cho CEO", "Thiết kế tổ chức, phân quyền và xây dựng đội ngũ kế cận", "CEO, chủ doanh nghiệp.",
+  "CEO xác định những quyết định đang dồn lên mình, phân quyền cho đội ngũ quản lý và thiết lập cơ chế kiểm soát sau phân quyền. Qua đó, doanh nghiệp giảm phụ thuộc vào người đứng đầu và chủ động chuẩn bị nhân sự cho các vị trí trọng yếu.", ""),
+ ("quan-tri", "Chương trình quản trị", "Năng lực quản lý cấp trung", "Giao việc, dẫn dắt đội ngũ và quản trị hiệu suất", "Trưởng, phó phòng và quản lý bộ phận.",
+  "Người quản lý biết chuyển mục tiêu của phòng thành cam kết cụ thể của từng nhân viên, giao rõ quyền hạn và theo dõi tiến độ. Khi kết quả lệch kế hoạch, quản lý biết cách phản hồi, hỗ trợ và điều chỉnh trước khi trễ hạn.", ""),
+ ("quan-tri", "Chương trình quản trị", "Xây dựng hệ thống quản trị nhân sự cho SME", "Cơ cấu tổ chức, KPI và lương 3P", "HRD, HRM và cán bộ phụ trách hệ thống.",
+  "Học viên thực hành thiết kế đồng bộ chức năng, mô tả công việc, KPI và nguyên tắc trả lương cho một vị trí điển hình. Doanh nghiệp có mẫu để nhân rộng, giúp quản lý giao đúng trách nhiệm, đánh giá có căn cứ và giải thích được cách trả lương.", ""),
+ ("ai", "Chương trình ứng dụng AI", "AI For CEO", "Chiến lược ứng dụng AI và AI Agent cho doanh nghiệp SME", "CEO, chủ doanh nghiệp và ban điều hành.",
+  "CEO biết chọn bài toán đáng đầu tư dựa trên chi phí hiện tại, giá trị kỳ vọng và mức độ sẵn sàng của dữ liệu. Đầu ra là kế hoạch thí điểm 90 ngày với ngân sách, người chịu trách nhiệm và tiêu chí để quyết định mở rộng hay dừng.", ""),
+ ("ai", "Chương trình ứng dụng AI", "AI cho nhà quản lý", "Giao việc và giám sát AI Agent trong phòng ban", "Quản lý cấp trung, trưởng nhóm.",
+  "Quản lý biết giao cho AI Agent một công việc lặp lại như tổng hợp báo cáo tuần, đối chiếu kế hoạch và đánh dấu việc chậm. Nhờ truy được nguồn số liệu và nhận diện điểm cần xác minh, quản lý có thêm thời gian xử lý vướng mắc và hỗ trợ nhân viên.", ""),
+ ("ai", "Chương trình ứng dụng AI", "AI HR Thực chiến", "Xây dựng và vận hành đội AI Agent cho phòng nhân sự", "HRD, quản lý và chuyên viên nhân sự.",
+  "Phòng HR biết chia một quy trình thành các bước AI có thể đảm nhiệm và các điểm cần người duyệt. Học viên thực hành xây Agent kiểm tra hồ sơ, phát hiện thông tin thiếu và bàn giao đúng người, sau đó đo thời gian xử lý và số hồ sơ phải làm lại.",
   f'<a class="link-arrow" href="https://www.aihr.com.vn" target="_blank" rel="noopener">Chương trình AI HR chuyên sâu tại aihr.com.vn {A}<span class="visually-hidden">(mở tab mới)</span></a>'),
- ("ai", "Ứng dụng AI", "AI cho Marketing", "Triển khai và tối ưu chiến dịch với AI Agent", "quản lý và đội ngũ marketing.",
-  "Đội marketing dùng Agent để phân tích phản hồi khách hàng, tìm căn cứ cho thông điệp và phát triển nội dung đúng định hướng thương hiệu; sau chiến dịch, đối chiếu kết quả từng thông điệp để quyết định đầu tư tiếp vào đâu.", ""),
- ("ai", "Ứng dụng AI", "AI cho Sales", "Quản lý cơ hội bán hàng và chăm sóc khách hàng với AI Agent", "quản lý kinh doanh và nhân viên bán hàng.",
-  "Sau mỗi cuộc gặp, nhân viên dùng Agent ghi nhận nhu cầu, theo dõi cam kết, soạn thư chăm sóc và nhắc bước tiếp theo. Quản lý kinh doanh theo dõi được cơ hội nào đang chậm tiến triển, nguyên nhân và hỗ trợ cần thiết.", ""),
+ ("ai", "Chương trình ứng dụng AI", "AI cho Marketing", "Triển khai và tối ưu chiến dịch với AI Agent", "Quản lý và đội ngũ Marketing.",
+  "Đội Marketing biết dùng Agent để phân tích phản hồi khách hàng, tìm căn cứ cho thông điệp và phát triển nội dung theo định hướng thương hiệu. Sau chiến dịch, đội ngũ có thể đối chiếu kết quả từng thông điệp để quyết định nội dung nào nên tiếp tục đầu tư.", ""),
+ ("ai", "Chương trình ứng dụng AI", "AI cho Sales", "Quản lý cơ hội bán hàng và chăm sóc khách hàng với AI Agent", "Quản lý kinh doanh và nhân viên bán hàng.",
+  "Sau mỗi cuộc gặp, nhân viên biết dùng Agent để ghi nhận nhu cầu, theo dõi cam kết, chuẩn bị thư chăm sóc và nhắc bước tiếp theo. Quản lý kinh doanh nhìn được cơ hội nào đang chững lại, vướng ở đâu và cần hỗ trợ việc gì.", ""),
 ]
-pg = ""
-for i, (g, gl, name, sub, who, val, more) in enumerate(programs):
-    pg += f'''<article class="program" data-group="{g}" data-reveal style="--i:{i % 2}">
+COURSE_SLUG = {"Quản trị và điều hành doanh nghiệp dành cho CEO": "quan-tri-dieu-hanh-cho-ceo", "Năng lực quản lý cấp trung": "nang-luc-quan-ly-cap-trung",
+               "Xây dựng hệ thống quản trị nhân sự cho SME": "he-thong-quan-tri-nhan-su-sme", "AI For CEO": "ai-for-ceo", "AI cho nhà quản lý": "ai-cho-nha-quan-ly",
+               "AI HR Thực chiến": "ai-hr-thuc-chien", "AI cho Marketing": "ai-cho-marketing", "AI cho Sales": "ai-cho-sales"}
+def course_href(name): return "/dao-tao/" + COURSE_SLUG[name] + "/"
+def program_card(i, g, gl, name, sub, who, val, more, filt=True):
+    return f'''<article class="program"{f' data-group="{g}"' if filt else ""} data-reveal style="--i:{i % 2}">
   <span class="program__group">{gl}</span>
-  <h3>{name}<span>{sub}</span></h3>
+  <h3><a href="{course_href(name)}">{name}</a><span>{sub}</span></h3>
   <p class="program__value">{val}</p>
   <p class="program__who"><b>Đối tượng:</b> {who}</p>
-  {more or f'<a class="link-arrow" href="#dang-ky">Hỏi về chương trình này {A}</a>'}
+  <a class="link-arrow" href="{course_href(name)}">Xem chi tiết khóa học {A}</a>
+  {more}
 </article>'''
-ext_ql = ["Kỹ năng nền tảng cho nhà quản lý mới", "Huấn luyện và kèm cặp nhân viên", "Xây dựng hệ thống quản trị hiệu suất BSC/KPI, OKR", "Xây dựng hệ thống đánh giá năng lực nhân sự", "Giảng viên nội bộ chuyên nghiệp", "Xây dựng hệ thống đào tạo theo khung năng lực"]
-ext_ld = ["Lãnh đạo truyền cảm hứng", "Lãnh đạo đổi mới và linh hoạt", "Phát triển đội ngũ quản lý kế cận (chương trình dài hạn)", "Xây dựng kế hoạch kinh doanh năm (AOP) cho Ban điều hành", "Xây dựng chiến lược nguồn nhân lực"]
+pg = "".join(program_card(i, *p) for i, p in enumerate(programs))
 dt_steps = [("Khảo sát nhu cầu", "Xác định học viên là ai, đang thiếu năng lực gì, doanh nghiệp mong đợi thay đổi gì."),
             ("Thiết kế chương trình", "Nội dung, bài tập, tình huống theo ngành nghề và công việc thực tế."),
             ("Tổ chức đào tạo", "In-house, workshop, chuyên đề thực hành hoặc huấn luyện."),
             ("Đánh giá", "Báo cáo đánh giá sau đào tạo khi nằm trong phạm vi đã thống nhất.")]
 faqs_dt = [("Có lịch khai giảng hoặc lớp mở sẵn không?", "Hiện các chương trình được thiết kế và tổ chức theo nhu cầu của từng doanh nghiệp; lịch học thống nhất khi chốt chương trình."),
-           ("Một chương trình kéo dài bao lâu?", "Tùy mục tiêu và nội dung chương trình; BGM đề xuất thời lượng sau bước khảo sát nhu cầu."),
-           ("Có thể ghép nhiều chương trình cho các cấp khác nhau không?", f"Có. Doanh nghiệp có thể kết hợp chương trình cho Ban điều hành, quản lý cấp trung và phòng nhân sự trong một lộ trình chung. {todo('XÁC NHẬN')}"),
+           ("Một khóa học kéo dài bao lâu?", "Thời lượng theo yêu cầu và nội dung chương trình; BGM đề xuất cụ thể sau bước khảo sát nhu cầu."),
            ("Chi phí được tính như thế nào?", "Báo giá theo chương trình, số lượng và đối tượng học viên, hình thức tổ chức."),
            ("BGM có tư vấn xây dựng hệ thống đào tạo nội bộ không?", "Có. Nội dung này thuộc dịch vụ Tư vấn quản trị, nhóm “Quản trị nguồn nhân lực và phát triển năng lực tổ chức”.")]
 dt_formats = [("Đào tạo nội bộ (in-house)", "cho đội ngũ của một doanh nghiệp"), ("Workshop", "giải quyết một bài toán cụ thể"),
@@ -687,37 +689,28 @@ dt_body = f'''
 <main id="noi-dung" tabindex="-1">
 {page_hero("Đào tạo quản lý, lãnh đạo và AI", "Đào~tạo quản~lý, lãnh~đạo và~AI gắn~với thực~tế công~việc",
   "Chương trình của BGM không xuất phát từ giáo trình có sẵn. BGM khảo sát trước để xác định đối tượng học viên, năng lực cần bổ sung và kết quả doanh nghiệp mong đợi sau khóa học. Nội dung được thiết kế theo ngành nghề, công việc và trình độ thực tế của học viên.",
-  "Gửi yêu cầu đào tạo", [("goi-dich-vu", "Ba nhóm đào tạo"), ("danh-cho-ai", "Dành cho ai"), ("chuong-trinh", "Ba nhóm chương trình"), ("cach-to-chuc", "Hình thức và quy trình"), ("kinh-nghiem", "Kinh nghiệm chuyên gia sáng lập"), ("hoi-dap", "Câu hỏi thường gặp")],
-  ghost=("#chuong-trinh", "Xem danh mục chương trình", ""))}
+  "Gửi yêu cầu đào tạo", [("chuong-trinh", "Tám khóa đào tạo"), ("danh-cho-ai", "Dành cho ai"), ("cach-to-chuc", "Hình thức và quy trình"), ("kinh-nghiem", "Kinh nghiệm chuyên gia sáng lập"), ("hoi-dap", "Câu hỏi thường gặp")],
+  ghost=("#chuong-trinh", "Xem danh mục khóa học", ""))}
 
-{pkg_section("dt", "Ba nhóm chương~trình đào~tạo", "Mỗi nhóm có trang riêng mô tả vấn đề, chương trình, cách tổ chức và câu hỏi thường gặp. Danh mục đầy đủ ở phần Danh mục chương trình bên dưới.")}
+<section class="section section--white" id="chuong-trinh" aria-labelledby="ct-title"><div class="container">
+  <div class="section-head" data-reveal><p class="eyebrow">Danh mục khóa học</p><h2 id="ct-title">Hai chương~trình, tám khóa đào~tạo</h2>
+    <p class="lead">Chương trình quản trị gồm 3 khóa; chương trình ứng dụng AI gồm 5 khóa. Mỗi khóa có trang riêng với giá trị, đối tượng và cách tổ chức.</p></div>
+  <div class="filter" data-filter role="group" aria-label="Lọc theo chương trình">
+    <button type="button" aria-pressed="true" data-value="all">Tất cả<span>8</span></button>
+    <button type="button" aria-pressed="false" data-value="quan-tri">Quản trị<span>3</span></button>
+    <button type="button" aria-pressed="false" data-value="ai">Ứng dụng AI<span>5</span></button>
+  </div>
+  <p class="visually-hidden" role="status" aria-live="polite" data-filter-status></p>
+  <div class="programs">{pg}</div>
+</div></section>
 
-<section class="section section--white" id="danh-cho-ai" aria-labelledby="dca-title"><div class="container split">
+<section class="section" id="danh-cho-ai" aria-labelledby="dca-title"><div class="container split">
   <div class="section-head" data-reveal><p class="eyebrow">Dành cho ai</p><h2 id="dca-title">Đội~ngũ dẫn~dắt doanh~nghiệp</h2></div>
   <div data-reveal style="--i:1"><ul class="check-list">{li(who_dt)}</ul></div>
 </div>
 <div class="container">{os_link(["G6"], "Đào tạo là công cụ <strong>G6 · Phát triển quản lý &amp; lãnh đạo</strong>, thuộc trụ Con người &amp; Lãnh đạo: đào tạo quản lý, lãnh đạo và AI; văn hóa và phong cách lãnh đạo; đội ngũ kế cận.")}</div></section>
 
-<section class="section" id="chuong-trinh" aria-labelledby="ct-title"><div class="container">
-  <div class="section-head" data-reveal><p class="eyebrow">Danh mục chương trình</p><h2 id="ct-title">Ba nhóm chương~trình</h2>
-    <p class="lead">Quản lý · Lãnh đạo · Ứng dụng AI. {todo("XÁC NHẬN", "cách chia nhóm")}</p></div>
-  <div class="filter" data-filter role="group" aria-label="Lọc theo nhóm chương trình">
-    <button type="button" aria-pressed="true" data-value="all">Tất cả<span>8</span></button>
-    <button type="button" aria-pressed="false" data-value="quan-ly">Quản lý<span>2</span></button>
-    <button type="button" aria-pressed="false" data-value="lanh-dao">Lãnh đạo<span>1</span></button>
-    <button type="button" aria-pressed="false" data-value="ai">Ứng dụng AI<span>5</span></button>
-  </div>
-  <p class="visually-hidden" role="status" aria-live="polite" data-filter-status></p>
-  <div class="programs">{pg}</div>
-  <div class="old-list" data-reveal>
-    <h3>Chuyên đề mở rộng</h3>
-    <p>{todo("XÁC NHẬN", "chuyên đề còn dạy và đề cương để làm trang riêng")}</p>
-    <div class="old-list__cols">
-      <div><h4>Quản lý</h4><ul>{"".join(f"<li>{x}</li>" for x in ext_ql)}</ul></div>
-      <div><h4>Lãnh đạo</h4><ul>{"".join(f"<li>{x}</li>" for x in ext_ld)}</ul></div>
-    </div>
-  </div>
-</div></section>
+
 
 <section class="section section--white" id="cach-to-chuc" aria-labelledby="tc-title"><div class="container">
   <div class="section-head" data-reveal><p class="eyebrow">Hình thức tổ chức</p><h2 id="tc-title">Tổ~chức theo nhu~cầu của doanh~nghiệp</h2></div>
@@ -861,7 +854,7 @@ faqs_ai = [("Thiết kế giải pháp AI khác gì việc chọn một công c�
 ai_courses = [("AI For CEO", "Chiến lược ứng dụng AI và AI Agent cho doanh nghiệp SME"), ("AI cho nhà quản lý", "Giao việc và giám sát AI Agent trong phòng ban"),
               ("AI HR Thực chiến", "Xây dựng và vận hành đội AI Agent cho phòng nhân sự"), ("AI cho Marketing", "Triển khai và tối ưu chiến dịch với AI Agent"),
               ("AI cho Sales", "Quản lý cơ hội bán hàng và chăm sóc khách hàng với AI Agent")]
-aic = "".join(f'<a href="/dao-tao/#chuong-trinh"><span><b>{c}</b> – {s}</span>{A}</a>' for c, s in ai_courses)
+aic = "".join(f'<a href="{course_href(c)}"><span><b>{c}</b> – {s}</span>{A}</a>' for c, s in ai_courses)
 
 ai_body = f'''
 <main id="noi-dung" tabindex="-1">

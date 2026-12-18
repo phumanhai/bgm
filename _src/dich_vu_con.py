@@ -12,29 +12,6 @@ DOC_NAMES = {
  "bang-cham-diem-bai-toan-ai": "Bảng chấm điểm chọn bài toán AI đầu tiên",
 }
 
-def _program_cards(group):
-    out = ""
-    for i, (g, gl, name, sub, who, val, more) in enumerate([p for p in programs if p[0] == group]):
-        out += f'''<article class="program" data-reveal style="--i:{i % 2}">
-  <span class="program__group">{gl}</span>
-  <h3>{name}<span>{sub}</span></h3>
-  <p class="program__value">{val}</p>
-  <p class="program__who"><b>Đối tượng:</b> {who}</p>
-  {more or f'<a class="link-arrow" href="#dang-ky">Hỏi về chương trình này {A}</a>'}
-</article>'''
-    return out
-
-def _programs_section(group, h2, lead, ext=None):
-    old = ""
-    if ext:
-        old = f'''<div class="old-list" data-reveal><h3>Chuyên đề mở rộng</h3>
-    <div class="old-list__cols"><div><ul>{"".join(f"<li>{x}</li>" for x in ext)}</ul></div></div></div>'''
-    return f'''<section class="section" id="chuong-trinh" aria-labelledby="ctr-title"><div class="container">
-  <div class="section-head" data-reveal><p class="eyebrow">Chương trình</p><h2 id="ctr-title">{h2}</h2><p class="lead">{lead}</p></div>
-  <div class="programs">{_program_cards(group)}</div>
-  {old}
-</div></section>'''
-
 SUBS = {}
 # ---------------------------------------------------------------- TƯ VẤN QUẢN TRỊ
 SUBS[("tvqt", "chien-luoc-ke-hoach-nam")] = dict(
@@ -211,83 +188,6 @@ SUBS[("tvqt", "quy-trinh-van-hanh")] = dict(
  cta_h="Trao~đổi về quy~trình vận~hành", cta_sub="Anh/chị cho biết khâu nào đang chậm hoặc hay sai. BGM sẽ trao đổi để xác định quy trình nên làm trước.")
 
 # ---------------------------------------------------------------- ĐÀO TẠO
-DT_HOW = [("Khảo sát trước khi dạy", "Xác định học viên là ai, đang thiếu năng lực gì và doanh nghiệp mong đợi thay đổi gì sau khóa học."),
-          ("Học trên việc thật", "Bài tập và tình huống lấy từ công việc, tài liệu và biểu mẫu của chính doanh nghiệp."),
-          ("Có việc làm sau khóa", "Mỗi học viên có kế hoạch áp dụng; quản lý trực tiếp biết cần theo dõi điều gì sau đào tạo.")]
-DT_OUT = ["Chương trình đào tạo thiết kế riêng", "Tài liệu học tập", "Bài tập tình huống", "Biểu mẫu để áp dụng ngay sau khóa", "Báo cáo đánh giá (nếu có trong phạm vi)"]
-DT_OS = (["G6"], "Đào tạo là công cụ <strong>G6 · Phát triển quản lý &amp; lãnh đạo</strong>, thuộc trụ Con người &amp; Lãnh đạo.")
-DT_COST = ("Chi phí được tính như thế nào?", "Báo giá theo chương trình, số lượng và đối tượng học viên, hình thức tổ chức.")
-
-SUBS[("dt", "quan-ly")] = dict(
- title="Đào tạo quản lý cấp trung và hệ thống nhân sự in-house | BGM",
- desc="Chương trình đào tạo quản lý của BGM: năng lực quản lý cấp trung (giao việc, dẫn dắt, quản trị hiệu suất) và xây dựng hệ thống quản trị nhân sự cho SME.",
- h1="Đào~tạo quản~lý gắn~với công~việc hằng~ngày",
- lead="Quản lý cấp trung là cầu nối giữa mục tiêu của Ban điều hành và kết quả của nhân viên. Chương trình đào tạo quản lý của BGM tập trung vào việc quản lý làm hằng ngày: giao việc, theo dõi, phản hồi và phát triển đội ngũ.",
- vd_h2="Khi quản~lý chưa được trang~bị để quản~lý",
- van_de=["Nhân viên giỏi được đề bạt lên quản lý nhưng chưa được trang bị kỹ năng quản lý.",
-         "Quản lý vẫn ôm việc chuyên môn, chưa giao việc và kèm cặp nhân viên.",
-         "Mục tiêu của phòng chưa được chia thành cam kết rõ ràng cho từng người.",
-         "Đánh giá cuối kỳ căng thẳng vì thiếu trao đổi trong kỳ.",
-         "Phòng nhân sự cần công cụ để quản lý giao việc, đánh giá và trả lương có căn cứ."],
- fit="Dành cho trưởng, phó phòng, quản lý bộ phận, trưởng nhóm và đội ngũ nhân sự (HRD, HRM).",
- how=DT_HOW, os=DT_OS,
- extra=lambda: _programs_section("quan-ly", "Hai chương~trình quản~lý", "Thời lượng và nội dung được điều chỉnh theo kết quả khảo sát nhu cầu.", ext_ql),
- out=DT_OUT, steps=dt_steps, steps_h2="Bốn bước thiết~kế chương~trình",
- faqs=[("Quản lý mới được đề bạt nên học gì trước?", "Thường là giao việc, theo dõi tiến độ và phản hồi cho nhân viên. Chuyên đề Kỹ năng nền tảng cho nhà quản lý mới được thiết kế cho nhóm này."),
-       ("Chương trình có tổ chức riêng cho một doanh nghiệp không?", "Có. Các chương trình được tổ chức in-house theo nhu cầu của từng doanh nghiệp; lịch học thống nhất khi chốt chương trình."),
-       ("Khóa Xây dựng hệ thống quản trị nhân sự cho SME khác gì dịch vụ tư vấn?", "Khóa học giúp đội ngũ nhân sự tự xây một mẫu chuẩn trên vị trí điển hình. Khi doanh nghiệp cần BGM cùng thiết kế toàn bộ hệ thống, nội dung đó thuộc dịch vụ Tư vấn quản trị."),
-       DT_COST],
- posts=["phat-trien-quan-ly-cap-trung", "dau-hieu-can-chuan-hoa-he-thong-nhan-su"], docs=["mau-mo-ta-cong-viec"],
- cta_h="Thiết~kế chương~trình cho đội~ngũ quản~lý", cta_sub="Anh/chị cho biết đối tượng học viên và thay đổi doanh nghiệp mong đợi. BGM sẽ đề xuất chương trình phù hợp.", cta_btn="Gửi yêu cầu đào tạo")
-
-SUBS[("dt", "lanh-dao")] = dict(
- title="Đào tạo lãnh đạo, quản trị điều hành cho CEO | BGM",
- desc="Chương trình đào tạo lãnh đạo của BGM cho CEO và Ban điều hành: thiết kế tổ chức, phân quyền, xây dựng đội ngũ kế cận và các chuyên đề lãnh đạo.",
- h1="Đào~tạo lãnh~đạo cho CEO và Ban~điều~hành",
- lead="Khi doanh nghiệp lớn lên, vai trò của người đứng đầu chuyển từ trực tiếp làm sang thiết kế cách bộ máy làm việc. Chương trình lãnh đạo của BGM giúp CEO và Ban điều hành chủ động phân quyền, xây đội ngũ kế cận và giảm phụ thuộc vào một cá nhân.",
- vd_h2="Khi doanh~nghiệp vẫn xoay quanh một người",
- van_de=["Phần lớn quyết định vẫn tập trung ở chủ doanh nghiệp.",
-         "Ban điều hành chưa có tiếng nói chung về ưu tiên và cách điều hành.",
-         "Chưa có người sẵn sàng đảm nhận khi một vị trí trọng yếu nghỉ.",
-         "Lãnh đạo dành phần lớn thời gian xử lý sự vụ thay vì định hướng."],
- fit="Dành cho CEO, chủ doanh nghiệp và Ban điều hành.",
- how=[("Làm trên bài toán của doanh nghiệp", "Học viên mang theo cơ cấu, quyết định và tình huống thật để phân tích và lập kế hoạch thay đổi."),
-      ("Gắn với hệ thống quản trị", "Nội dung kết nối với cơ cấu, phân quyền, kế hoạch năm và đội ngũ kế cận, không dừng ở kỹ năng cá nhân."),
-      ("Theo nhóm lãnh đạo", "Có thể tổ chức cho cả Ban điều hành để thống nhất cách nhìn và cách ra quyết định.")],
- os=DT_OS,
- extra=lambda: _programs_section("lanh-dao", "Chương~trình và chuyên~đề lãnh~đạo", "Chương trình chính dành cho CEO, kèm các chuyên đề mở rộng cho Ban điều hành.", ext_ld),
- out=DT_OUT, steps=dt_steps, steps_h2="Bốn bước thiết~kế chương~trình",
- faqs=[("Chương trình cho CEO có học chung với doanh nghiệp khác không?", "Các chương trình hiện được thiết kế và tổ chức theo nhu cầu của từng doanh nghiệp. Hình thức huấn luyện cho cá nhân hoặc nhóm lãnh đạo được thống nhất khi trao đổi."),
-       ("Có kết hợp được với tư vấn cơ cấu và phân quyền không?", "Có. Khi doanh nghiệp đồng thời thiết kế lại cơ cấu hoặc phân quyền, chương trình lãnh đạo giúp Ban điều hành vận hành cơ chế mới."),
-       ("Chương trình phát triển đội ngũ quản lý kế cận kéo dài bao lâu?", "Đây là chương trình dài hạn; thời lượng cụ thể được đề xuất sau bước khảo sát nhu cầu."),
-       DT_COST],
- posts=["phat-trien-quan-ly-cap-trung", "tai-cau-truc-to-chuc-khi-nao-va-lam-the-nao"], docs=[],
- cta_h="Trao~đổi về chương~trình lãnh~đạo", cta_sub="Anh/chị cho biết những quyết định đang tập trung ở người đứng đầu và kỳ vọng với đội ngũ. BGM sẽ đề xuất chương trình phù hợp.", cta_btn="Gửi yêu cầu đào tạo")
-
-SUBS[("dt", "ung-dung-ai")] = dict(
- title="Đào tạo ứng dụng AI và AI Agent theo vai trò | BGM",
- desc="Năm chương trình đào tạo ứng dụng AI và AI Agent của BGM theo vai trò: AI For CEO, AI cho nhà quản lý, AI HR Thực chiến, AI cho Marketing, AI cho Sales.",
- h1="Đào~tạo ứng~dụng AI theo~vai~trò",
- lead="Mỗi vai trò dùng AI cho một loại việc khác nhau. Năm chương trình của BGM được thiết kế theo vai trò, để học viên đưa AI Agent vào đúng công việc của mình và biết kiểm soát kết quả AI tạo ra.",
- vd_h2="Khi AI dùng nhiều nhưng chưa ra kết~quả",
- van_de=["Nhân viên tự học AI mỗi người một kiểu, doanh nghiệp không đánh giá được hiệu quả.",
-         "Lãnh đạo chưa biết nên đầu tư AI vào bài toán nào trước.",
-         "Dùng AI nhưng thiếu quy tắc về dữ liệu được đưa vào và người duyệt kết quả.",
-         "Học công cụ xong nhưng cách làm việc hằng ngày không thay đổi."],
- fit="Dành cho CEO, quản lý, phòng nhân sự, marketing và kinh doanh.",
- how=[("Theo vai trò, không theo công cụ", "Nội dung bắt đầu từ công việc của từng vai trò, rồi mới chọn cách dùng AI phù hợp."),
-      ("Thực hành có kiểm soát", "Học viên thực hành trên tình huống công việc, kèm nguyên tắc kiểm tra nguồn số liệu và điểm cần người duyệt."),
-      ("An toàn dữ liệu", "Không đưa dữ liệu định danh, dữ liệu nhạy cảm của nhân sự và khách hàng vào công cụ AI công cộng.")],
- os=DT_OS,
- extra=lambda: _programs_section("ai", "Năm chương~trình ứng~dụng AI", "Mỗi chương trình dành cho một vai trò; doanh nghiệp có thể kết hợp nhiều chương trình trong một lộ trình."),
- out=DT_OUT, steps=dt_steps, steps_h2="Bốn bước thiết~kế chương~trình",
- faqs=[("Học viên có cần biết lập trình không?", "Không. Các chương trình hướng đến người làm nghiệp vụ: lãnh đạo, quản lý, nhân sự, marketing, kinh doanh."),
-       ("Nên bắt đầu với chương trình nào?", "Nếu doanh nghiệp chưa có định hướng AI, nên bắt đầu với AI For CEO để Ban điều hành chọn bài toán ưu tiên, sau đó đào tạo theo từng vai trò."),
-       ("Có chương trình AI chuyên sâu cho phòng nhân sự không?", "Có. Ngoài khóa AI HR Thực chiến, chương trình chuyên sâu có tại aihr.com.vn."),
-       ("Đào tạo AI khác gì dịch vụ Giải pháp AI?", "Đào tạo giúp đội ngũ tự dùng AI trong công việc. Giải pháp AI là BGM cùng doanh nghiệp đánh giá, thiết kế và triển khai hệ thống AI cho một bài toán cụ thể."),
-       DT_COST],
- posts=["ung-dung-ai-trong-quan-tri-nhan-su"], docs=["bang-cham-diem-bai-toan-ai"],
- cta_h="Chọn chương~trình AI cho đội~ngũ", cta_sub="Anh/chị cho biết vai trò cần đào tạo và việc muốn AI hỗ trợ. BGM sẽ đề xuất chương trình phù hợp.", cta_btn="Gửi yêu cầu đào tạo")
 
 # ---------------------------------------------------------------- TUYỂN DỤNG CẤP CAO
 TD_OS = (["G7", "G3", "G5"], "Tuyển dụng nhân sự cấp cao là công cụ <strong>G7</strong>, thuộc trụ Con người &amp; Lãnh đạo. Vị trí cần tuyển được làm rõ cùng G3 (cơ cấu, chức năng nhiệm vụ) và G5 (năng lực, đãi ngộ).")
@@ -493,3 +393,76 @@ def sub_page(k, slug, d):
 for (k, slug), d in SUBS.items():
     if k in SUBNAV and any(sl == slug for sl, _, _ in SUBNAV[k]):
         sub_page(k, slug, d)
+
+
+# ---------------------------------------------------------------- KHÓA ĐÀO TẠO (8 trang, nội dung lấy đúng từ ngophumanh.com/dao-tao)
+COURSE_REL = {  # bài viết, tài liệu liên quan trên web BGM
+ "quan-tri-dieu-hanh-cho-ceo": (["tai-cau-truc-to-chuc-khi-nao-va-lam-the-nao", "phat-trien-quan-ly-cap-trung"], []),
+ "nang-luc-quan-ly-cap-trung": (["phat-trien-quan-ly-cap-trung"], ["mau-mo-ta-cong-viec"]),
+ "he-thong-quan-tri-nhan-su-sme": (["dau-hieu-can-chuan-hoa-he-thong-nhan-su", "luong-3p-bat-dau-tu-dau"], ["checklist-he-thong-nhan-su", "mau-mo-ta-cong-viec", "checklist-trien-khai-luong-3p"]),
+ "ai-for-ceo": (["ung-dung-ai-trong-quan-tri-nhan-su"], ["bang-cham-diem-bai-toan-ai"]),
+ "ai-cho-nha-quan-ly": (["ung-dung-ai-trong-quan-tri-nhan-su"], ["bang-cham-diem-bai-toan-ai"]),
+ "ai-hr-thuc-chien": (["ung-dung-ai-trong-quan-tri-nhan-su"], ["bang-cham-diem-bai-toan-ai"]),
+ "ai-cho-marketing": ([], ["bang-cham-diem-bai-toan-ai"]),
+ "ai-cho-sales": ([], ["bang-cham-diem-bai-toan-ai"]),
+}
+COURSE_FAQ = [faqs_dt[0], faqs_dt[1], next(x for x in faqs_dt if x[0].startswith("Chi phí"))]
+
+def course_page(i, g, gl, name, sub, who, val, more):
+    _, full, short, href = next(f for f in FIELDS if f[0] == "dt")
+    slug = COURSE_SLUG[name]; path = course_href(name)
+    posts, docs = COURSE_REL.get(slug, ([], []))
+    read = "".join(f'<a href="{POST_BY_SLUG[x]["path"]}"><span><b>Bài viết</b> – {POST_BY_SLUG[x]["title"]}</span>{A}</a>' for x in posts if x in POST_BY_SLUG)
+    read += "".join(f'<a href="{TN_PAGE}#{x}"><span><b>Tài liệu</b> – {DOC_NAMES[x]}</span>{A}</a>' for x in docs)
+    read_html = f'''<div class="read-more" data-reveal style="margin-top:var(--sp-8)"><h3 class="sub-h">Đọc thêm và tài~liệu liên~quan</h3>
+    <nav class="mini-links mini-links--1" aria-label="Đọc thêm">{read}</nav></div>''' if read else ""
+    sib = [p for p in programs if p[0] == g and p[2] != name]
+    sib_cards = "".join(f'<a class="pkg" href="{course_href(p[2])}" data-reveal style="--i:{j % 3}"><h3>{p[2]}</h3><p>{p[3]}</p><span class="link-arrow">Xem khóa này {A}</span></a>' for j, p in enumerate(sib))
+    toc = [("gia-tri", "Giá trị của khóa học"), ("to-chuc", "Hình thức và quy trình"), ("hoi-dap", "Câu hỏi thường gặp"), ("khoa-khac", "Các khóa khác")]
+    body = f'''
+<main id="noi-dung" tabindex="-1">
+{page_hero(name, name, sub + ".", "Gửi yêu cầu đào tạo", toc, eyebrow=gl, parent=(full, href))}
+
+<section class="section section--white" id="gia-tri" aria-labelledby="gt-title"><div class="container split">
+  <div class="section-head" data-reveal><p class="eyebrow">{gl}</p><h2 id="gt-title">Giá~trị của khóa~học</h2></div>
+  <div data-reveal style="--i:1">
+    <p class="lead">{val}</p>
+    <p class="program__who" style="margin-top:var(--sp-5)"><b>Đối tượng:</b> {who}</p>
+    <p class="program__who"><b>Thời lượng:</b> theo yêu cầu và nội dung chương trình.</p>
+    {more}
+  </div>
+</div></section>
+
+<section class="section" id="to-chuc" aria-labelledby="tc-title"><div class="container">
+  <div class="section-head" data-reveal><p class="eyebrow">Hình thức tổ chức</p><h2 id="tc-title">Thiết~kế theo nhu~cầu của doanh~nghiệp</h2>
+    <p class="lead">Mỗi chương trình bắt đầu bằng khảo sát nhu cầu và đối tượng học viên, rồi được thiết kế theo ngành nghề, công việc và trình độ thực tế.</p></div>
+  <ul class="formats" data-reveal>{"".join(f"<li><b>{t}</b> {d}</li>" for t, d in dt_formats)}</ul>
+  <h3 class="sub-h" data-reveal>Quy~trình thiết~kế chương~trình</h3>
+  <div class="steps steps--4"><div class="steps__track" aria-hidden="true"><i></i></div><ol>{steps_html(dt_steps)}</ol></div>
+  <h3 class="sub-h" data-reveal style="margin-top:var(--sp-8)">Doanh~nghiệp nhận được</h3>
+  <ul class="deliver" data-reveal>{dt_deliver}</ul>
+</div></section>
+
+<section class="section section--white" id="hoi-dap" aria-labelledby="faq-title"><div class="container">
+  <div class="section-head" data-reveal><p class="eyebrow">Câu hỏi thường gặp</p><h2 id="faq-title">Câu~hỏi về khóa~học</h2></div>
+  <div class="faq" data-reveal style="--i:1">{faq_html(COURSE_FAQ)}</div>
+  {read_html}
+</div></section>
+
+<section class="section" id="khoa-khac" aria-labelledby="kk-title"><div class="container">
+  <div class="section-head" data-reveal><p class="eyebrow">{gl}</p><h2 id="kk-title">Các khóa khác trong chương~trình</h2></div>
+  <div class="pkgs{" pkgs--3" if len(sib) >= 3 else ""}">{sib_cards}</div>
+  <p class="pkg-note"><a class="link-arrow" href="{href}#chuong-trinh">Xem cả tám khóa đào tạo {A}</a></p>
+</div></section>
+
+{consult("dt", f"Trao~đổi về khóa {name}", "Anh/chị cho biết đối tượng học viên và thay đổi doanh nghiệp mong đợi. BGM sẽ đề xuất nội dung và hình thức phù hợp.", btn="Gửi yêu cầu đào tạo")}
+</main>
+'''
+    ld = [{"@type": "Course", "@id": SITE + path + "#khoa-hoc", "name": name, "description": f"{sub}. {val}", "url": SITE + path, "inLanguage": "vi",
+           "provider": {"@type": "ProfessionalService", "@id": SITE + "/#org", "name": ORG_NAME, "url": SITE + "/"}}]
+    desc = f"{name}: {sub[0].lower() + sub[1:]}. Đối tượng: {who[0].lower() + who[1:] if not who.startswith(('CEO', 'HRD')) else who}"
+    return page(f"{name} | Đào tạo BGM", desc, body, "dt", ("Gửi yêu cầu", "#dang-ky"), "Gửi yêu cầu", path=path,
+                crumbs=[(full, href), (name, path)], faqs=COURSE_FAQ, ld=ld)
+
+for _i, _p in enumerate(programs):
+    course_page(_i, *_p)
