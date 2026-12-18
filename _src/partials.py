@@ -64,6 +64,7 @@ I = {
  "x": svg('<path d="M18 6 6 18M6 6l12 12"/>'),
  "plus": svg('<path d="M12 5v14M5 12h14"/>'),
  "shield": svg('<path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="m9 12 2 2 4-4"/>'),
+ "pulse": svg('<path d="M3 12h4l2.5-6 4 12 2.5-6H21"/>'),
  "target": svg('<circle cx="12" cy="12" r="10"/><circle cx="12" cy="12" r="6"/><circle cx="12" cy="12" r="2"/>'),
  "ruler": svg('<path d="M3 3v18h18"/><path d="m7 15 4-4 3 3 5-6"/>'),
  "transfer": svg('<path d="M17 3l4 4-4 4"/><path d="M3 7h18"/><path d="M7 21l-4-4 4-4"/><path d="M21 17H3"/>'),

@@ -248,7 +248,7 @@ home_body = f'''
       <a class="btn btn--ghost" href="{ZALO}" target="_blank" rel="noopener">{I["chat"]} Nhắn Zalo</a>
     </div>
     <dl class="hero2__facts hx" style="--i:4" aria-label="Phương pháp BGM-OS">
-      <div><dt>bước khám sức khỏe</dt><dd><span data-count="1">01</span></dd></div>
+      <div><dt>buổi khám sức khỏe</dt><dd><span data-count="1">01</span></dd></div>
       <div><dt>trụ quản trị</dt><dd><span data-count="5">05</span></dd></div>
       <div><dt>công cụ triển khai</dt><dd><span data-count="10">10</span></dd></div>
       <div><dt>giai đoạn phát triển</dt><dd><span data-count="4">04</span></dd></div>
@@ -256,7 +256,7 @@ home_body = f'''
   </div>
   <figure class="hero2__media">
     <div class="hero2__frame">{pic_img("trang-chu", "Chuyên gia Ngô Phú Mạnh trình bày ứng dụng AI trong quản trị với Ban lãnh đạo doanh nghiệp (ảnh minh họa)", 1600, 1200, "(min-width:64em) 50vw, 100vw", lazy=False, prio=True)}</div>
-    <div class="hero2__card hero2__card--a"><span class="hero2__badge" aria-hidden="true">G0</span><span><b>Khám sức khỏe doanh nghiệp</b><small>Điểm bắt đầu của mọi dự án</small></span></div>
+    <div class="hero2__card hero2__card--a"><span class="hero2__badge" aria-hidden="true">{I["pulse"]}</span><span><b>Khám sức khỏe doanh nghiệp</b><small>Điểm bắt đầu của mọi dự án</small></span></div>
     <div class="hero2__card hero2__card--b">{I["spark"]}<span><b>AI ở mọi giai đoạn</b></span></div>
   </figure>
 </div></section>
