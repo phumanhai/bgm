@@ -89,7 +89,7 @@ gt_body = f'''
       <p class="eyebrow">Chuyên gia sáng lập</p>
       <div class="founder-id"><div class="founder-id__img"><img src="{PHOTO}" alt="" width="88" height="88" loading="lazy"></div>
         <div><h2 id="cg-title">Ngô~Phú~Mạnh</h2><p class="founder__role">Chuyên gia Tư vấn Quản trị · AI Architect</p></div></div>
-      <p class="lead">Ngô Phú Mạnh có 20 năm kinh nghiệm trong quản trị nhân sự, đào tạo và phát triển tổ chức, trong đó 18 năm ở các vị trí quản lý tại các doanh nghiệp và tập đoàn đa ngành có quy mô từ 500 đến 24.000 nhân sự. Ông từng đảm nhiệm vai trò quản lý tại THACO Group, Eurowindow, Mavin Group, Vinphaco và A&amp;T Group, với công việc trải từ tái cơ cấu tổ chức, phân quyền và quản trị hiệu suất đến xây dựng chương trình đào tạo, phát triển quản lý cấp trung và đội ngũ kế nhiệm.</p>
+      <p class="lead">Ngô Phú Mạnh có 20 năm kinh nghiệm trong quản trị nhân sự, đào tạo và phát triển tổ chức, trong đó 18 năm ở các vị trí quản lý tại các doanh nghiệp và tập đoàn đa ngành có quy mô từ 500 đến 24.000 nhân sự. Ông từng đảm nhiệm các vai trò Quản lý Đào tạo, Giám đốc Nhân sự, Giám đốc Vận hành tại các tập đoàn IT Japan Academy, Trí Việt, THACO, Eurowindow, Mavin, Vinphaco và A&amp;T Group.</p>
       <h3 class="sub-h" style="margin-top:var(--sp-6)">Lĩnh vực chuyên môn</h3>
       <ul class="expertise">{exp_html}</ul>
       <h3 class="sub-h" style="margin-top:var(--sp-6)">Học vấn</h3>
