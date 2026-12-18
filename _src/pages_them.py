@@ -28,7 +28,7 @@ expertise = ["Quản trị doanh nghiệp và thực thi chiến lược.",
              "Thiết kế tổ chức, phân quyền và phát triển đội ngũ.",
              "Đào tạo doanh nghiệp theo tình huống công việc.",
              "Thiết kế quy trình ứng dụng AI, tự động hóa và kiểm duyệt đầu ra."]
-education = ["Thạc sĩ Quản trị Kinh doanh, Đại học Kinh doanh &amp; Công nghệ Hà Nội.",
+education = ["Thạc sỹ Quản trị kinh doanh, Học viện Quản trị AGMA.",
              "Cử nhân Luật Kinh tế, Viện Đại học Mở Hà Nội.",
              "Cử nhân Sư phạm, Đại học Giáo dục, ĐHQG Hà Nội."]
 edu_html = "".join(f"<li>{C}<span>{x}</span></li>" for x in education)
