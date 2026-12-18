@@ -193,7 +193,7 @@ def consult(preselect="tvqt", heading="Trao~đổi về bài~toán của doanh~n
       <a href="tel:{TEL}">{I["phone"]} Gọi hotline: {PHONE}</a>
       <a href="mailto:{EMAIL}">{I["mail"]} {EMAIL}</a>
     </div>
-    <figure class="zalo-qr"><img src="{ZALO_QR}" width="485" height="480" alt="Mã QR Zalo của BGM, số {PHONE}" loading="lazy"><figcaption>Quét mã bằng Zalo để nhắn BGM.</figcaption></figure>
+    <figure class="zalo-qr"><img src="{ZALO_QR}" width="485" height="480" alt="Mã QR Zalo số {PHONE}" loading="lazy"><figcaption>Quét mã bằng Zalo để nhắn BGM.</figcaption></figure>
   </div>
   <form class="form-card" novalidate data-reveal style="--i:1" aria-labelledby="form-title" data-lead-form data-kind="{variant}" data-thanks="{THANKS}">
     <h3 id="form-title">{title}</h3>
