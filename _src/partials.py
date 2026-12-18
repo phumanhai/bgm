@@ -107,9 +107,9 @@ def header(current="", cta=("Đăng ký tư vấn", "#dang-ky")):
     return f'''<a class="skip-link" href="#noi-dung">Bỏ qua tới nội dung</a>
 <aside class="topbar on-dark" aria-label="Liên hệ nhanh"><div class="container">
   <ul>
-    <li><a href="tel:{TEL}">{I["phone"]} Hotline {PHONE}</a></li>
+    <li><a href="tel:{TEL}">{I["phone"]} Hotline: {PHONE}</a></li>
     <li><a href="{ZALO}" target="_blank" rel="noopener">{I["chat"]} Zalo</a></li>
-    <li><a href="mailto:{EMAIL}">{I["mail"]} {EMAIL}</a></li>
+    <li><a href="mailto:{EMAIL}">{I["mail"]} Email: {EMAIL}</a></li>
   </ul>
   <span>Management &amp; AI Consulting</span>
 </div></aside>
@@ -127,7 +127,7 @@ def header(current="", cta=("Đăng ký tư vấn", "#dang-ky")):
   <nav aria-label="Menu chính (điện thoại)"><ul>{mitems}</ul></nav>
   <div class="mobile-menu__cta"><a class="btn btn--primary btn--block" href="{cta[1]}" data-menu-close>{cta[0]}</a>
   <a class="btn btn--ghost btn--block" href="{ZALO}" target="_blank" rel="noopener">{I["chat"]} Nhắn Zalo</a></div>
-  <div class="mobile-menu__contact"><span>Hotline: {PHONE}</span><span>{EMAIL}</span></div>
+  <div class="mobile-menu__contact"><span>Hotline: {PHONE}</span><span>Email: {EMAIL}</span></div>
 </div>'''
 
 def cta_bar(label="Đăng ký tư vấn", href="#dang-ky"):
@@ -190,7 +190,7 @@ def consult(preselect="tvqt", heading="Trao~đổi về bài~toán của doanh~n
     <div class="contact-lines">
       <a href="{ZALO}" target="_blank" rel="noopener">{I["chat"]} Nhắn Zalo: {PHONE}</a>
       <a href="tel:{TEL}">{I["phone"]} Gọi hotline: {PHONE}</a>
-      <a href="mailto:{EMAIL}">{I["mail"]} {EMAIL}</a>
+      <a href="mailto:{EMAIL}">{I["mail"]} Email: {EMAIL}</a>
     </div>
     <figure class="zalo-qr"><img src="{ZALO_QR}" width="485" height="480" alt="Mã QR Zalo số {PHONE}" loading="lazy"><figcaption>Quét mã bằng Zalo để nhắn BGM.</figcaption></figure>
   </div>
@@ -251,7 +251,7 @@ def footer():
     <div>{brand(dark=True)}<p>Tư vấn quản trị, đào tạo quản lý – lãnh đạo – AI{", tuyển dụng nhân sự cấp cao" if SHOW_RECRUIT else ""} và giải pháp AI cho doanh nghiệp Việt Nam.</p>{lic}</div>
     <div><h2>Lĩnh vực</h2><ul>{fl}</ul></div>
     <div><h2>BGM</h2><ul><li><a href="{GT_PAGE}">Giới thiệu</a></li><li><a href="{OS_PAGE}">Phương pháp BGM-OS</a></li>{news}<li><a href="#dang-ky">Liên hệ</a></li><li><a href="{CS_PAGE}">Chính sách bảo mật</a></li></ul></div>
-    <div><h2>Liên hệ</h2><ul><li><a href="tel:{TEL}">Hotline {PHONE}</a></li><li><a href="{ZALO}" target="_blank" rel="noopener">Zalo {PHONE}</a></li><li><a href="mailto:{EMAIL}">{EMAIL}</a></li><li><span style="display:inline-block;padding:9px 0;line-height:1.5">{ADDRESS}</span></li></ul></div>
+    <div><h2>Liên hệ</h2><ul class="footer-contact"><li><span class="footer-contact__k">Hotline:</span><a href="tel:{TEL}">{PHONE}</a></li><li><span class="footer-contact__k">Zalo:</span><a href="{ZALO}" target="_blank" rel="noopener">{PHONE}</a></li><li><span class="footer-contact__k">Email:</span><a href="mailto:{EMAIL}">{EMAIL}</a></li><li><span class="footer-contact__k">Địa chỉ:</span><span class="footer-contact__v">{ADDRESS}</span></li></ul></div>
   </div>
   <p class="footer-company">{LEGAL_NAME}</p>
   <div class="footer-bottom"><span>© 2026 {ORG_NAME.replace("&", "&amp;")}</span><span>Hệ sinh thái: <a href="https://aibiz.com.vn" target="_blank" rel="noopener">aibiz.com.vn</a> · <a href="https://www.aihr.com.vn" target="_blank" rel="noopener">aihr.com.vn</a> · <a href="https://ngophumanh.com" target="_blank" rel="noopener">ngophumanh.com</a></span></div>

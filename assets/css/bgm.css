@@ -984,3 +984,9 @@ a:hover .pic img,.pic:hover img,.field-row:hover .pic img{transform:scale(1.05)}
 @keyframes floaty{from{translate:0 0}to{translate:0 -10px}}
 @keyframes drift{from{translate:0 0}to{translate:6vw -4vw}}
 @keyframes ping{0%{box-shadow:0 0 0 0 rgba(232,116,42,.6)}80%,100%{box-shadow:0 0 0 10px rgba(232,116,42,0)}}
+
+/* Chân trang: mục Liên hệ có nhãn (Hotline:, Zalo:, Email:, Địa chỉ:) */
+.footer-contact li{display:grid;grid-template-columns:4.75em 1fr;column-gap:.5em;align-items:baseline}
+.footer-contact__k{color:var(--c-on-dark);font-weight:600;padding:9px 0;line-height:1.5}
+.footer-contact a{min-height:0;padding:9px 0;line-height:1.5;word-break:break-word}
+.footer-contact__v{padding:9px 0;line-height:1.5}
