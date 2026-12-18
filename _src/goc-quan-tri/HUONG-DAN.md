@@ -54,7 +54,7 @@ Bài không ghi `anh:` thì tự dùng ảnh của chuyên mục. Ảnh này hi�
 | Lương 3P & KPI | `bai-viet-luong-3p-kpi` | Hai lãnh đạo xem bảng biểu đồ |
 | Đào tạo lãnh đạo | `bai-viet-dao-tao-lanh-dao` | Chuyên gia đứng lớp |
 | AI cho doanh nghiệp | `bai-viet-ai-cho-doanh-nghiep` | Nhóm bốn người quanh máy tính xách tay |
-| Tái cấu trúc tổ chức | `bai-viet-tai-cau-truc-to-chuc` | Tạm dùng, gần giống ảnh Quản trị nhân sự. **Nên thay sau** |
+| Tái cấu trúc tổ chức | `bai-viet-tai-cau-truc-to-chuc` | Ban lãnh đạo sắp xếp thẻ ghi chú trên bảng trắng |
 
 Đổi ảnh một chuyên mục: chạy lệnh ở bước 3 bên dưới với đúng tên bộ ảnh của chuyên mục đó, file cũ sẽ được ghi đè. Mô tả ảnh mặc định nằm ở `CAT_IMG` trong `_src/goc_quan_tri.py`.
 
