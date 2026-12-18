@@ -19,7 +19,8 @@ FAQ_HEADING = "câu hỏi thường gặp"
 AUTHOR = {"name": "Ngô Phú Mạnh", "role": "Chuyên gia Tư vấn Quản trị · AI Architect",
           "bio": "Chuyên gia sáng lập BGM, 20 năm kinh nghiệm trong quản trị nhân sự, đào tạo và phát triển tổ chức, trong đó 18 năm ở các vị trí quản lý tại doanh nghiệp, tập đoàn đa ngành."}
 PERSON_LD = {"@type": "Person", "@id": SITE + "/#ngo-phu-manh", "name": AUTHOR["name"], "jobTitle": "Chuyên gia Tư vấn Quản trị, AI Architect",
-             "url": SITE + GT_PAGE + "#chuyen-gia", "image": SITE + PHOTO, "sameAs": ["https://ngophumanh.com"], "worksFor": {"@id": SITE + "/#org"}}
+             "url": SITE + GT_PAGE + "#chuyen-gia", "image": SITE + PHOTO, "sameAs": ["https://ngophumanh.com"], "worksFor": {"@id": SITE + "/#org"},
+             "knowsAbout": ["Chiến lược nhân sự", "Tái cấu trúc tổ chức", "Lương 3P", "BSC/KPI", "OKR", "Khung năng lực", "Đào tạo và phát triển lãnh đạo, quản lý", "Tuyển dụng nhân sự cấp cao", "Văn hóa doanh nghiệp", "Quản trị thay đổi", "AI HR", "AI Automation", "AI Agent"]}
 
 def slugify(t):
     t = _ud.normalize("NFD", t.replace("đ", "d").replace("Đ", "D"))

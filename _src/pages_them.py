@@ -24,10 +24,12 @@ commits = [("shield", "Bảo mật thông tin", "Thông tin về hoạt động,
            ("transfer", "Chuyển giao đầy đủ", "Bàn giao phương pháp, công cụ, tài liệu và hướng dẫn đội ngũ thực hành để doanh nghiệp tự vận hành sau dự án."),
            ("target", "Giải pháp triển khai được", "Chương trình tư vấn và đào tạo được thiết kế theo tư duy hệ thống, bám sát thực tế và giải quyết trực tiếp bài toán kinh doanh.")]
 com_html = "".join(f'<li class="rule" data-reveal style="--i:{i}">{I[ic]}<h3>{t}</h3><p>{b}</p></li>' for i, (ic, t, b) in enumerate(commits))
-expertise = ["Quản trị doanh nghiệp và thực thi chiến lược.",
-             "Thiết kế tổ chức, phân quyền và phát triển đội ngũ.",
-             "Đào tạo doanh nghiệp theo tình huống công việc.",
-             "Thiết kế quy trình ứng dụng AI, tự động hóa và kiểm duyệt đầu ra."]
+expertise = ["Chiến lược nhân sự và tái cấu trúc tổ chức.",
+             "Hệ thống lương 3P, BSC/KPI, OKR và khung năng lực.",
+             "Đào tạo và phát triển đội ngũ lãnh đạo, quản lý.",
+             "Tuyển dụng và thu hút nhân sự cấp cao.",
+             "Văn hóa doanh nghiệp và quản trị thay đổi.",
+             "AI HR, AI Automation và AI Agent cho quản trị doanh nghiệp."]
 education = ["Thạc sỹ Quản trị kinh doanh.",
              "Cử nhân Luật Kinh tế.",
              "Cử nhân Sư phạm."]
@@ -91,7 +93,7 @@ gt_body = f'''
       <p class="eyebrow">Chuyên gia sáng lập</p>
       <div class="founder-id"><div class="founder-id__img"><img src="{PHOTO}" alt="" width="88" height="88" loading="lazy"></div>
         <div><h2 id="cg-title">Ngô~Phú~Mạnh</h2><p class="founder__role">Chuyên gia Tư vấn Quản trị · AI Architect</p></div></div>
-      <p class="lead">Ngô Phú Mạnh là chuyên gia tư vấn quản trị và ứng dụng AI, với 20 năm kinh nghiệm trong quản trị nhân sự, đào tạo và phát triển tổ chức. Ông tiếp cận bài toán doanh nghiệp từ góc nhìn của người từng trực tiếp quản lý và điều hành, gắn chiến lược với cơ cấu, con người và quy trình.</p>
+      <p class="lead">Ngô Phú Mạnh là chuyên gia quản trị nhân sự và tổ chức, đồng thời là AI Architect, với 20 năm kinh nghiệm thực chiến. Ông tiếp cận bài toán doanh nghiệp từ góc nhìn của người từng trực tiếp quản lý và điều hành, kết nối hệ thống con người, tổ chức với ứng dụng AI.</p>
       <h3 class="sub-h" style="margin-top:var(--sp-6)">Lĩnh vực chuyên môn</h3>
       <ul class="expertise">{exp_html}</ul>
       <h3 class="sub-h" style="margin-top:var(--sp-6)">Học vấn</h3>

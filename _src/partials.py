@@ -343,7 +343,8 @@ ORG_LD = {
     "address": {"@type": "PostalAddress", "streetAddress": "Khu đô thị Việt Hưng, Phường Việt Hưng", "addressLocality": "Hà Nội", "addressCountry": "VN"},
     "description": "Tư vấn quản trị, đào tạo quản lý, lãnh đạo và AI, tuyển dụng nhân sự cấp cao và giải pháp AI cho doanh nghiệp Việt Nam, theo phương pháp BGM-OS.",
     "knowsAbout": ["Tư vấn quản trị doanh nghiệp", "Đào tạo quản lý và lãnh đạo", "Ứng dụng AI trong doanh nghiệp", "Tuyển dụng nhân sự cấp cao", "KPI, OKR, BSC", "Lương 3P"],
-    "founder": {"@type": "Person", "name": "Ngô Phú Mạnh", "url": "https://ngophumanh.com"},
+    "founder": {"@type": "Person", "name": "Ngô Phú Mạnh", "url": "https://ngophumanh.com", "jobTitle": "Chuyên gia Tư vấn Quản trị, AI Architect",
+                "knowsAbout": ["Chiến lược nhân sự", "Tái cấu trúc tổ chức", "Lương 3P", "BSC/KPI", "OKR", "Khung năng lực", "Đào tạo và phát triển lãnh đạo, quản lý", "Tuyển dụng nhân sự cấp cao", "Văn hóa doanh nghiệp", "Quản trị thay đổi", "AI HR", "AI Automation", "AI Agent"]},
     "sameAs": ["https://aibiz.com.vn", "https://www.aihr.com.vn"],
 }
 
