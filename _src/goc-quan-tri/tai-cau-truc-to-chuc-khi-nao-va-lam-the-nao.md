@@ -11,7 +11,7 @@ tom_tat:
   - Rủi ro lớn nhất không nằm ở sơ đồ mới mà ở con người. Cần truyền thông sớm, giữ người chủ chốt và tuân thủ quy định lao động khi thay đổi cơ cấu.
 ---
 
-Nhiều chủ doanh nghiệp nghĩ đến tái cấu trúc khi thấy công ty "không chạy" như trước. Doanh thu tăng nhưng lợi nhuận không tăng, mở thêm phòng ban nhưng việc vẫn dồn về Giám đốc, các bộ phận đổ lỗi cho nhau. Phản ứng thường gặp là vẽ lại sơ đồ tổ chức, đổi tên vài phòng, điều chuyển vài người. Ba tháng sau, các vấn đề cũ quay lại dưới hình thức mới.
+Nhiều lãnh đạo doanh nghiệp nghĩ đến tái cấu trúc khi thấy công ty "không chạy" như trước. Doanh thu tăng nhưng lợi nhuận không tăng, mở thêm phòng ban nhưng việc vẫn dồn về Giám đốc, các bộ phận đổ lỗi cho nhau. Phản ứng thường gặp là vẽ lại sơ đồ tổ chức, đổi tên vài phòng, điều chuyển vài người. Ba tháng sau, các vấn đề cũ quay lại dưới hình thức mới.
 
 Tái cấu trúc tổ chức là thay đổi cách doanh nghiệp phân chia công việc, trách nhiệm và quyền quyết định để phục vụ chiến lược. Sơ đồ chỉ là phần nhìn thấy. Bài viết này giúp anh/chị nhận ra khi nào thật sự cần tái cấu trúc và làm thế nào để thay đổi an toàn.
 
@@ -72,7 +72,7 @@ Sau khi chuyển đổi, cần một giai đoạn theo dõi để điều chỉn
 - **Mất người giỏi.** Tin đồn lan nhanh hơn thông báo chính thức. Người giỏi có nhiều lựa chọn sẽ rời đi trước khi biết vị trí của mình. Cách giảm: trao đổi riêng với người chủ chốt sớm, nói rõ vai trò của họ trong cơ cấu mới.
 - **Vận hành bị gián đoạn.** Trong giai đoạn chuyển đổi, trách nhiệm cũ đã bỏ mà trách nhiệm mới chưa rõ. Cách giảm: có lịch bàn giao cụ thể, ai giữ việc gì đến ngày nào.
 - **Quản lý mới chưa đủ năng lực.** Cơ cấu mới đòi hỏi quản lý làm việc khác trước. Cách giảm: đào tạo và kèm cặp ngay từ đầu, xem thêm bài [phát triển quản lý cấp trung](/goc-quan-tri/phat-trien-quan-ly-cap-trung/).
-- **Hệ thống lương và đánh giá không đổi theo.** Vị trí đã đổi nhưng lương, KPI vẫn theo cách cũ. Cách giảm: rà soát lại [lương và KPI](/goc-quan-tri/luong-3p-cho-doanh-nghiep-vua-va-nho/) cùng lúc với cơ cấu.
+- **Hệ thống lương và đánh giá không đổi theo.** Vị trí đã đổi nhưng lương, KPI vẫn theo cách cũ. Cách giảm: rà soát lại [lương và KPI](/goc-quan-tri/luong-3p-bat-dau-tu-dau/) cùng lúc với cơ cấu.
 
 > Một sơ đồ tổ chức mới có thể vẽ trong một buổi chiều. Để đội ngũ thật sự làm việc theo sơ đồ đó, doanh nghiệp cần vài tháng và một kế hoạch cho con người.
 
@@ -92,9 +92,9 @@ Nên rà soát mỗi khi doanh nghiệp điều chỉnh chiến lược, thườ
 
 Không. Tái cấu trúc là sắp xếp lại công việc và trách nhiệm, có thể dẫn đến tăng, giữ nguyên hoặc giảm nhân sự tùy chiến lược. Khi có thay đổi ảnh hưởng đến việc làm, doanh nghiệp cần tuân thủ quy định của Bộ luật Lao động.
 
-### Doanh nghiệp nhỏ có cần tái cấu trúc không?
+### Quy mô doanh nghiệp ảnh hưởng thế nào đến cách tái cấu trúc?
 
-Có thể cần, nhất là ở giai đoạn chuyển từ quản lý trực tiếp sang quản lý qua trưởng bộ phận. Với doanh nghiệp nhỏ, tái cấu trúc thường gọn hơn: làm rõ chức năng, phân quyền và mô tả công việc, chưa cần thay đổi lớn về số bộ phận.
+Doanh nghiệp đang tăng trưởng thường cần tái cấu trúc ở giai đoạn chuyển từ quản lý trực tiếp sang quản lý qua trưởng bộ phận. Lúc đó việc chính là làm rõ chức năng, phân quyền và mô tả công việc, chưa cần thay đổi lớn về số bộ phận. Ở tập đoàn, tái cấu trúc thường chạm tới quan hệ giữa công ty mẹ và công ty thành viên, các khối dùng chung và phân quyền nhiều tầng, nên cần lộ trình dài hơn và thường thí điểm ở từng đơn vị trước.
 
 ### Tái cấu trúc mất bao lâu?
 

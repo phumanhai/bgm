@@ -2,9 +2,18 @@
 
 Mỗi bài viết là **một file `.md`** trong thư mục `_src/goc-quan-tri/`. Web tự sinh trang bài, cập nhật trang danh sách, khối "Bài viết mới" trên trang chủ, sitemap, RSS và llms.txt.
 
+## Định hướng nội dung
+
+Góc quản trị là **kiến thức quản trị chung cho mọi doanh nghiệp**, không riêng doanh nghiệp vừa và nhỏ (SME).
+
+- Viết cho người đọc là lãnh đạo, Ban điều hành, quản lý và người làm nhân sự ở doanh nghiệp nói chung. Dùng "doanh nghiệp", "tổ chức", "lãnh đạo", "Ban điều hành"; không dùng "SME", "doanh nghiệp vừa và nhỏ", "chủ doanh nghiệp nhỏ" trong tiêu đề, mô tả, tóm tắt và đường dẫn.
+- Khi cách làm khác nhau theo quy mô, nêu cả hai phía: doanh nghiệp đang tăng trưởng (ít cấp, ít đơn vị) và tập đoàn hay doanh nghiệp nhiều đơn vị (công ty mẹ, công ty thành viên, khối dùng chung).
+- Câu hỏi thường gặp không đặt theo quy mô kiểu "doanh nghiệp nhỏ có nên…"; nếu cần, hỏi "quy mô doanh nghiệp ảnh hưởng thế nào đến…".
+- Định vị SME ở các trang dịch vụ (Tư vấn quản trị, Đào tạo, Giải pháp AI…) giữ nguyên; quy định này chỉ áp dụng cho bài viết Góc quản trị.
+
 ## Các bước
 
-1. Sao chép một bài có sẵn, ví dụ `luong-3p-cho-doanh-nghiep-vua-va-nho.md`, đổi tên theo nội dung, viết không dấu, nối bằng gạch ngang. Tên file là đường dẫn của bài, ví dụ `ke-hoach-kinh-doanh-nam.md` thành `bgm.com.vn/goc-quan-tri/ke-hoach-kinh-doanh-nam/`.
+1. Sao chép một bài có sẵn, ví dụ `luong-3p-bat-dau-tu-dau.md`, đổi tên theo nội dung, viết không dấu, nối bằng gạch ngang. Tên file là đường dẫn của bài, ví dụ `ke-hoach-kinh-doanh-nam.md` thành `bgm.com.vn/goc-quan-tri/ke-hoach-kinh-doanh-nam/`.
 2. Sửa phần khai báo ở đầu file (giữa hai dòng `---`) và viết nội dung.
 3. Chạy `python _src/build.py` ở thư mục repo, xem thử bằng `python -m http.server 8080`.
 4. Commit và push lên `main`. GitHub Pages cập nhật sau khoảng 1 phút.
@@ -40,6 +49,7 @@ tom_tat:
 | `anh_mo_ta` | Không | Mô tả ảnh, chỉ cần khi có `anh` riêng. Ảnh tạo bằng AI thì ghi "(ảnh minh họa)" |
 | `tom_tat` | Không | 3–5 ý, hiện thành khung "Tóm tắt nhanh" đầu bài |
 | `duong_dan` | Không | Đặt đường dẫn khác tên file |
+| `duong_dan_cu` | Không | Khi đổi tên file (đổi đường dẫn) của bài đã đăng, ghi đường dẫn cũ ở đây, vd. `luong-3p-cho-doanh-nghiep-vua-va-nho`. Web tự tạo trang chuyển hướng để link cũ không gãy. Nhiều đường dẫn cũ thì cách nhau bằng dấu phẩy |
 | `bai_mau` | Không | `co` = bài mẫu: hiện nhãn "Bài mẫu", không vào sitemap, RSS và không cho Google lập chỉ mục. Bài thật bỏ dòng này |
 
 ## Ảnh bìa

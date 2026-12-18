@@ -106,7 +106,9 @@ def parse_post(fname):
             "img": meta.get("anh") or CAT_IMG.get(cat[0], ("", ""))[0],
             "img_alt": meta.get("anh_mo_ta") or ("" if meta.get("anh") else CAT_IMG.get(cat[0], ("", ""))[1]), "summary": meta.get("tom_tat") or [],
             "sample": str(meta.get("bai_mau", "")).lower() in ("co", "có", "true", "1"), "content": content, "toc": toc,
-            "faqs": faqs, "words": words, "minutes": max(1, _math.ceil(words / 200))}
+            "faqs": faqs, "words": words, "minutes": max(1, _math.ceil(words / 200)),
+            # Đường dẫn cũ (khi đổi tên bài): build tạo trang chuyển hướng để link cũ không gãy
+            "old": [x.strip() for x in str(meta.get("duong_dan_cu") or "").split(",") if x.strip()]}
 
 def post_img(p, sizes, lazy=True):
     """Ảnh bìa: "ten-anh" = assets/img/ten-anh-800.webp và -1600.webp; hoặc đường dẫn một file ảnh."""
@@ -137,6 +139,12 @@ _seen = {}
 for _p in POSTS:
     if _p["slug"] in _seen: raise SystemExit(f"Hai bài trùng đường dẫn '{_p['slug']}': {_seen[_p['slug']]} và {_p['file']}")
     _seen[_p["slug"]] = _p["file"]
+_redirects = {}  # đường dẫn cũ -> bài
+for _p in POSTS:
+    for _o in _p["old"]:
+        if _o in _seen or _o in _redirects: raise SystemExit(f"Đường dẫn cũ '{_o}' trong {_p['file']} trùng với một bài khác")
+        _redirects[_o] = _p
+_seen.update({k: v["file"] for k, v in _redirects.items()})
 PUBLIC_POSTS = [p for p in POSTS if not p["sample"]]  # bài mẫu không vào sitemap, RSS, llms.txt
 
 SAMPLE_TAG = '<span class="post-tag">Bài mẫu</span>'
@@ -176,8 +184,8 @@ if SHOW_BLOG:
 <section class="page-hero page-hero--stub"><div class="container">
   <nav class="breadcrumb" aria-label="Đường dẫn"><ol><li><a href="/">Trang chủ</a></li><li><span aria-current="page">{BLOG_NAME}</span></li></ol></nav>
   <p class="eyebrow">{BLOG_NAME}</p>
-  <h1>Kiến~thức quản~trị cho doanh~nghiệp vừa và~nhỏ</h1>
-  <p class="lead">Bài viết của chuyên gia sáng lập BGM về quản trị nhân sự, lương 3P và KPI, đào tạo lãnh đạo, AI cho doanh nghiệp và tái cấu trúc tổ chức. Mỗi bài đi thẳng vào cách làm, kèm câu hỏi thường gặp.</p>
+  <h1>Kiến~thức quản~trị cho doanh~nghiệp</h1>
+  <p class="lead">Kiến thức quản trị cho lãnh đạo, quản lý và người làm nhân sự, từ doanh nghiệp đang tăng trưởng đến tập đoàn. Chuyên gia sáng lập BGM viết về quản trị nhân sự, lương 3P và KPI, đào tạo lãnh đạo, AI cho doanh nghiệp và tái cấu trúc tổ chức, mỗi bài đi thẳng vào cách làm.</p>
 </div></section>
 <section class="section section--white"><div class="container">
   <div class="filter" data-filter role="group" aria-label="Lọc theo chuyên mục">{filt}</div>
@@ -189,7 +197,7 @@ if SHOW_BLOG:
 </main>
 '''
     page(f"{BLOG_NAME}: kiến thức quản trị cho doanh nghiệp | BGM",
-         "Bài viết về quản trị nhân sự, lương 3P và KPI, đào tạo lãnh đạo, AI cho doanh nghiệp và tái cấu trúc tổ chức, từ chuyên gia sáng lập BGM Ngô Phú Mạnh.",
+         "Kiến thức quản trị cho mọi doanh nghiệp: quản trị nhân sự, lương 3P và KPI, đào tạo lãnh đạo, AI cho doanh nghiệp và tái cấu trúc tổ chức, từ chuyên gia sáng lập BGM Ngô Phú Mạnh.",
          list_body, "gqt", path=BLOG_PAGE, crumbs=[(BLOG_NAME, BLOG_PAGE)], ld=list_ld,
          lastmod=max([p["updated"] for p in PUBLIC_POSTS], default=None))
 
@@ -263,6 +271,19 @@ if SHOW_BLOG:
         page(_html.escape(p["title"]) + " | BGM", _html.escape(p["desc"]), body, "gqt", path=p["path"],
              crumbs=[(BLOG_NAME, BLOG_PAGE), (p["title"], p["path"])], faqs=p["faqs"], noindex=p["sample"],
              ld=[ORG_LD, PERSON_LD, art], og_type="article", og_image=img, extra_meta=meta_extra, lastmod=p["updated"])
+
+    # Trang chuyển hướng cho đường dẫn cũ: không vào sitemap, không cho Google lập chỉ mục
+    for _o, _p in _redirects.items():
+        _rd = os.path.join(OUT, BLOG_PAGE.strip("/"), _o); os.makedirs(_rd, exist_ok=True)
+        _t = _html.escape(_p["title"])
+        open(os.path.join(_rd, "index.html"), "w", encoding="utf-8", newline="\n").write(f'''<!doctype html>
+<html lang="vi"><head><meta charset="utf-8"><title>{_t} | BGM</title>
+<meta name="robots" content="noindex"><link rel="canonical" href="{SITE}{_p["path"]}">
+<meta http-equiv="refresh" content="0; url=../{_p["slug"]}/">
+<script>location.replace("../{_p["slug"]}/"+location.hash)</script></head>
+<body><p>Bài viết đã chuyển sang địa chỉ mới: <a href="../{_p["slug"]}/">{_t}</a></p></body></html>
+''')
+        print("redirect", BLOG_PAGE.strip("/") + "/" + _o, "->", _p["slug"])
 
     # -----------------------------------------------------------------------------------------
     # RSS, dọn thư mục bài đã xóa, dòng cho llms.txt
