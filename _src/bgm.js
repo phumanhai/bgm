@@ -173,7 +173,7 @@
           document.body.appendChild(t); t.select(); var r = document.execCommand('copy'); document.body.removeChild(t); r ? ok() : bad(); } catch (_) { bad(); } }
       };
       altTitle.textContent = title; altMsg.textContent = msg; copyStatus.textContent = '';
-      alt.hidden = false; status.textContent = title;
+      alt.hidden = false; status.textContent = ''; // hộp dự phòng đã có tiêu đề và được focus, không lặp lại dòng trạng thái
       alt.scrollIntoView({ behavior: reduce ? 'auto' : 'smooth', block: 'nearest' });
       try { alt.focus({ preventScroll: true }); } catch (_) { alt.focus(); }
       track('lead_fallback', { form: form.getAttribute('data-kind'), reason: ENDPOINT ? 'error' : 'no_endpoint' });

@@ -21,9 +21,11 @@ def pic_img(name, alt, w, h, sizes, lazy=True, prio=False, extra=""):
 # Ảnh đầu trang con (ảnh minh họa) theo nhãn lĩnh vực
 HERO_IMG = {"Tư vấn quản trị": "tu-van-quan-tri", "Đào tạo quản lý, lãnh đạo và AI": "dao-tao", "Tuyển dụng nhân sự cấp cao": "tuyen-dung-cap-cao",
             "Giải pháp AI": "giai-phap-ai", "Giới thiệu": "doi-ngu", "BGM-OS": "bgm-os"}
+HERO_TOP = {"tu-van-quan-tri"}  # ảnh có đầu người sát mép trên: canh theo mép trên để không cắt đầu
 def hero_bg(key):
     n = HERO_IMG.get(key)
-    return f'<figure class="page-hero__bg" aria-hidden="true">{pic_img(n, "", 1600, 1067, "100vw", lazy=False, extra=" data-parallax")}</figure>' if n else ""
+    cls = "page-hero__bg page-hero__bg--top" if n in HERO_TOP else "page-hero__bg"
+    return f'<figure class="{cls}" aria-hidden="true">{pic_img(n, "", 1600, 1067, "100vw", lazy=False, extra=" data-parallax")}</figure>' if n else ""
 # Số lĩnh vực đang hiện: 4 khi có giấy phép dịch vụ việc làm, 3 khi ẩn Tuyển dụng cấp cao.
 N = "bốn" if SHOW_RECRUIT else "ba"; NC = N.capitalize()
 NREST = "ba" if SHOW_RECRUIT else "hai"  # bộ chân dung của chuyên gia, CEO chốt 17/12/2026
