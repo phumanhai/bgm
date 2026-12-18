@@ -301,7 +301,7 @@ a:hover .pic img,.pic:hover img,.field-row:hover .pic img{transform:scale(1.05)}
   .footer-grid > div:first-child,.footer-grid > div:last-child{grid-column:1/-1}
   .site-footer{padding-bottom:calc(var(--sp-5) + var(--bar-h) + 16px + env(safe-area-inset-bottom))}
 }
-@media (max-width:22.5em){.footer-contact li{grid-template-columns:1fr}.footer-contact__k{padding-bottom:0}}
+@media (max-width:20em){.footer-contact li{grid-template-columns:1fr}.footer-contact__k{padding-bottom:0}}
 @media (min-width:64em){
   .footer-grid{grid-template-columns:1.25fr 1fr 1fr minmax(min-content,1.5fr);gap:var(--sp-6)}
   .site-footer a{min-height:32px}
@@ -350,4 +350,4 @@ a:hover .pic img,.pic:hover img,.field-row:hover .pic img{transform:scale(1.05)}
 /* ===== Không để chữ mồ côi, giữ tên riêng đi liền (18/12/2026) ===== */
 .nw{white-space:nowrap}
 p,li,dd,figcaption,.lead{text-wrap:pretty}
-.footer-company{text-wrap:balance}
+.footer-company{text-wrap:wrap}

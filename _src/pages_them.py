@@ -216,11 +216,14 @@ page("Không tìm thấy trang | BGM", "Trang không tồn tại.", nf_body, "",
 # Giữ các cụm tên riêng đi liền một dòng (chỉ sửa chữ hiển thị trong <body>,
 # không đụng thẻ, thuộc tính, <script>, <style>).
 _CUM = [
-    ("BGM-OS", '<span class="nw">BGM-OS</span>'),
+    ("BGM-OS", "BGM-&#8288;OS"),   # dấu nối từ vô hình: không ngắt sau gạch nối
+    ("Việt Hưng", "Việt&nbsp;Hưng"),
+    ("Tư vấn Quản trị BGM", "Tư&nbsp;vấn Quản&nbsp;trị BGM"),
     ("Việt Nam", "Việt&nbsp;Nam"),
     ("Hà Nội", "Hà&nbsp;Nội"),
     ("Ngô Phú Mạnh", "Ngô&nbsp;Phú&nbsp;Mạnh"),
     ("098 342 3822", "098&nbsp;342&nbsp;3822"),
+    ("BGM Việt&nbsp;Nam", "BGM&nbsp;Việt&nbsp;Nam"),
 ]
 _TACH = re.compile(r'(<script\b.*?</script>|<style\b.*?</style>|<textarea\b.*?</textarea>|<[^>]+>)', re.S | re.I)
 def giu_cum(html):
