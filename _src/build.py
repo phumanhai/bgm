@@ -10,7 +10,7 @@ OUT = os.path.dirname(HERE)
 CSS = "".join(open(os.path.join(HERE, f), encoding="utf-8").read() for f in ("bgm.css", "bgm-them.css", "bgm-nang-cap.css"))
 JSRC = open(os.path.join(HERE, "bgm.js"), encoding="utf-8").read()
 CSS_V = hashlib.sha1(CSS.encode()).hexdigest()[:8]; JS_V = hashlib.sha1(JSRC.encode()).hexdigest()[:8]
-PHOTO = "/assets/img/chan-dung-trang-chu.webp"
+PHOTO = "/assets/img/ngo-phu-manh.webp"  # ảnh thật, lấy từ ngophumanh.com (367x534)
 
 def pic_img(name, alt, w, h, sizes, lazy=True, prio=False, extra=""):
     """Ảnh responsive: /assets/img/<name>-800.webp và -1600.webp (tạo bằng Canva AI, chỉ để minh họa)."""
@@ -112,15 +112,17 @@ def os_link(codes, text):
   <a class="link-arrow" href="{OS_PAGE}">Tìm hiểu BGM-OS {A}</a>
 </aside>'''
 
-def founder_exp(title=True, intro="Kinh nghiệm xây dựng và vận hành đào tạo tại doanh nghiệp, tập đoàn quy mô từ 500 đến 24.000 nhân sự."):
+def founder_exp(title=True, intro="Hơn 15 năm ở các vị trí quản lý tại doanh nghiệp, tập đoàn đa ngành quy mô từ 500 đến 24.000 nhân sự."):
     t = '<div class="exp__title"><h3>Kinh nghiệm của chuyên gia sáng lập</h3></div>' if title else ""
+    # Nguồn duy nhất: trang Giới thiệu tại ngophumanh.com. Không thêm số liệu ngoài trang đó.
     return f'''<div class="exp">
   {t}
   <p class="exp__intro">{intro}</p>
   <dl>
-    <div><dt>Thaco – Trường Hải</dt><dd>Xây dựng và triển khai hệ thống hơn 4.000 khóa học mỗi năm; phát triển hơn 600 giảng viên nội bộ.</dd></div>
-    <div><dt>Eurowindow</dt><dd>Triển khai hơn 300 chương trình đào tạo mỗi năm; phát triển hơn 100 quản lý cấp trung qua chương trình cán bộ nguồn.</dd></div>
-    <div><dt>Mavin</dt><dd>Xây dựng hệ thống đào tạo cấp tập đoàn, triển khai eLearning.</dd></div>
+    <div><dt>THACO Group</dt><dd>Phụ trách đào tạo khối ô tô và tham gia phát triển giảng viên nội bộ.</dd></div>
+    <div><dt>Mavin Group</dt><dd>Xây dựng hệ thống đào tạo cấp tập đoàn và triển khai eLearning.</dd></div>
+    <div><dt>A&amp;T Group</dt><dd>Trực tiếp đào tạo Ban Tổng giám đốc ứng dụng AI trong công việc quản trị.</dd></div>
+    <div><dt>Eurowindow, Vinphaco</dt><dd>Đảm nhiệm vai trò quản lý.</dd></div>
   </dl>
   <p class="exp__note">Kinh nghiệm cá nhân của chuyên gia sáng lập khi làm việc tại các doanh nghiệp trên, không phải khách hàng của BGM.</p>
 </div>'''
@@ -296,12 +298,12 @@ home_body = f'''
 
 <section class="section section--white" id="chuyen-gia" aria-labelledby="cg-title"><div class="container">
   <div class="founder">
-    <figure class="founder__photo" data-reveal data-desktop-photo><img src="{PHOTO}" alt="Chân dung chuyên gia Ngô Phú Mạnh" width="800" height="1000" loading="lazy"></figure>
+    <figure class="founder__photo" data-reveal data-desktop-photo><img src="{PHOTO}" alt="Chân dung chuyên gia Ngô Phú Mạnh" width="367" height="534" loading="lazy"></figure>
     <div data-reveal style="--i:1">
       <p class="eyebrow">Chuyên gia sáng lập</p>
       <div class="founder-id"><div class="founder-id__img"><img src="{PHOTO}" alt="" width="88" height="88" loading="lazy"></div>
         <div><h2 id="cg-title">Ngô~Phú~Mạnh</h2><p class="founder__role">Chuyên gia Tư vấn Quản trị · AI Architect</p></div></div>
-      <p class="lead">BGM được sáng lập bởi chuyên gia Ngô Phú Mạnh, người từng làm quản lý, Giám đốc Đào tạo và Giám đốc Nhân sự tại nhiều doanh nghiệp, tập đoàn đa ngành, và tham gia các dự án tư vấn quản trị, chuyển đổi số. {todo("XÁC NHẬN", "đoạn tiểu sử (#25)")}</p>
+      <p class="lead">BGM được sáng lập bởi Ngô Phú Mạnh, chuyên gia tư vấn và đào tạo quản trị, phát triển tổ chức và ứng dụng AI, với gần 20 năm kinh nghiệm trong quản trị nhân sự, đào tạo và phát triển tổ chức.</p>
       {FOUNDER_EXP}
       <p style="margin-top:var(--sp-5)"><a class="link-arrow" href="https://ngophumanh.com" target="_blank" rel="noopener">Xem hồ sơ chuyên gia tại ngophumanh.com {A}<span class="visually-hidden">(mở tab mới)</span></a></p>
     </div>
@@ -583,7 +585,7 @@ tv_body = f'''
 <section class="section section--white" aria-labelledby="kn-title"><div class="container split">
   <div class="section-head" data-reveal><p class="eyebrow">Kinh nghiệm của chuyên gia sáng lập</p><h2 id="kn-title">Ngô~Phú~Mạnh</h2></div>
   <div data-reveal style="--i:1">
-    <p class="lead">Chuyên gia sáng lập BGM, ông Ngô Phú Mạnh, từng làm quản lý, Giám đốc Đào tạo và Giám đốc Nhân sự tại các doanh nghiệp, tập đoàn đa ngành như Thaco – Trường Hải, Eurowindow và Mavin; tham gia các dự án tư vấn quản trị (thiết kế cơ cấu, phân quyền, BSC/KPI) và chuyển đổi số. {todo("XÁC NHẬN", "đoạn tiểu sử (#25)")}</p>
+    <p class="lead">Chuyên gia sáng lập BGM, ông Ngô Phú Mạnh, có hơn 15 năm ở các vị trí quản lý tại THACO Group, Eurowindow, Mavin Group, Vinphaco và A&amp;T Group, với công việc trải từ tái cơ cấu tổ chức, phân quyền và quản trị hiệu suất đến phát triển quản lý cấp trung và đội ngũ kế nhiệm.</p>
     <p class="exp__note" style="margin-top:var(--sp-4)">Đây là kinh nghiệm cá nhân của chuyên gia sáng lập, không phải khách hàng hay dự án của BGM.</p>
     <p style="margin-top:var(--sp-4)"><a class="link-arrow" href="https://ngophumanh.com" target="_blank" rel="noopener">Xem hồ sơ chuyên gia tại ngophumanh.com {A}<span class="visually-hidden">(mở tab mới)</span></a></p>
   </div>
@@ -695,7 +697,7 @@ dt_body = f'''
 
 <section class="section" id="kinh-nghiem" aria-labelledby="kn-title"><div class="container split">
   <div class="section-head" data-reveal><p class="eyebrow">Chuyên gia sáng lập</p><h2 id="kn-title">Kinh~nghiệm của chuyên~gia sáng~lập</h2></div>
-  <div data-reveal style="--i:1">{founder_exp(False, "Chuyên gia sáng lập BGM có kinh nghiệm xây dựng và vận hành đào tạo tại các doanh nghiệp, tập đoàn quy mô từ 500 đến 24.000 nhân sự:")}</div>
+  <div data-reveal style="--i:1">{founder_exp(False, "Chuyên gia sáng lập BGM có gần 20 năm kinh nghiệm trong quản trị nhân sự, đào tạo và phát triển tổ chức, trong đó hơn 15 năm ở các vị trí quản lý tại doanh nghiệp, tập đoàn đa ngành quy mô từ 500 đến 24.000 nhân sự:")}</div>
 </div></section>
 
 <section class="section section--white" id="hoi-dap" aria-labelledby="faq-title"><div class="container">

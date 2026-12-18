@@ -24,9 +24,14 @@ commits = [("shield", "Bảo mật thông tin", "Thông tin về hoạt động,
            ("transfer", "Chuyển giao đầy đủ", "Bàn giao phương pháp, công cụ, tài liệu và hướng dẫn đội ngũ thực hành để doanh nghiệp tự vận hành sau dự án."),
            ("target", "Giải pháp triển khai được", "Chương trình tư vấn và đào tạo được thiết kế theo tư duy hệ thống, bám sát thực tế và giải quyết trực tiếp bài toán kinh doanh.")]
 com_html = "".join(f'<li class="rule" data-reveal style="--i:{i}">{I[ic]}<h3>{t}</h3><p>{b}</p></li>' for i, (ic, t, b) in enumerate(commits))
-expertise = ["Quản trị và phát triển tổ chức: cơ cấu tổ chức, phân quyền, quy trình, BSC/KPI, quản trị hiệu suất, quản trị thay đổi.",
-             "Xây dựng hệ thống nhân sự và đào tạo theo năng lực.",
-             "AI Architect: tư vấn chiến lược ứng dụng AI, thiết kế AI Agent, AI Automation và luồng công việc phục vụ kinh doanh, quản trị."]
+expertise = ["Quản trị doanh nghiệp và thực thi chiến lược.",
+             "Thiết kế tổ chức, phân quyền và phát triển đội ngũ.",
+             "Đào tạo doanh nghiệp theo tình huống công việc.",
+             "Thiết kế quy trình ứng dụng AI, tự động hóa và kiểm duyệt đầu ra."]
+education = ["Thạc sĩ Quản trị Kinh doanh, Đại học Kinh doanh &amp; Công nghệ Hà Nội.",
+             "Cử nhân Luật Kinh tế, Viện Đại học Mở Hà Nội.",
+             "Cử nhân Sư phạm, Đại học Giáo dục, ĐHQG Hà Nội."]
+edu_html = "".join(f"<li>{C}<span>{x}</span></li>" for x in education)
 exp_html = "".join(f"<li>{C}<span>{x}</span></li>" for x in expertise)
 
 gt_body = f'''
@@ -79,14 +84,16 @@ gt_body = f'''
 
 <section class="section" id="chuyen-gia" aria-labelledby="cg-title"><div class="container">
   <div class="founder">
-    <figure class="founder__photo" data-reveal data-desktop-photo><img src="/assets/img/chan-dung-gioi-thieu.webp" alt="Chân dung chuyên gia Ngô Phú Mạnh" width="800" height="1000" loading="lazy"></figure>
+    <figure class="founder__photo" data-reveal data-desktop-photo><img src="{PHOTO}" alt="Chân dung chuyên gia Ngô Phú Mạnh" width="367" height="534" loading="lazy"></figure>
     <div data-reveal style="--i:1">
       <p class="eyebrow">Chuyên gia sáng lập</p>
       <div class="founder-id"><div class="founder-id__img"><img src="{PHOTO}" alt="" width="88" height="88" loading="lazy"></div>
         <div><h2 id="cg-title">Ngô~Phú~Mạnh</h2><p class="founder__role">Chuyên gia Tư vấn Quản trị · AI Architect</p></div></div>
-      <p class="lead">Ngô Phú Mạnh có gần 20 năm làm việc, trong đó 18 năm ở các vị trí quản lý và điều hành tại nhiều doanh nghiệp, tập đoàn đa ngành. Ông từng là Quản lý, Giám đốc Đào tạo và Giám đốc Nhân sự tại các doanh nghiệp như Thaco – Trường Hải, Eurowindow và Mavin; tham gia các dự án tư vấn quản trị do công ty thuộc nhóm Big4 thực hiện, dự án SAP S/4HANA và chuyển đổi số.</p>
-      <h3 class="sub-h" style="margin-top:var(--sp-6)">Hướng chuyên môn</h3>
+      <p class="lead">Ngô Phú Mạnh có gần 20 năm kinh nghiệm trong quản trị nhân sự, đào tạo và phát triển tổ chức, trong đó hơn 15 năm ở các vị trí quản lý tại các doanh nghiệp và tập đoàn đa ngành có quy mô từ 500 đến 24.000 nhân sự. Ông từng đảm nhiệm vai trò quản lý tại THACO Group, Eurowindow, Mavin Group, Vinphaco và A&amp;T Group, với công việc trải từ tái cơ cấu tổ chức, phân quyền và quản trị hiệu suất đến xây dựng chương trình đào tạo, phát triển quản lý cấp trung và đội ngũ kế nhiệm.</p>
+      <h3 class="sub-h" style="margin-top:var(--sp-6)">Lĩnh vực chuyên môn</h3>
       <ul class="expertise">{exp_html}</ul>
+      <h3 class="sub-h" style="margin-top:var(--sp-6)">Học vấn</h3>
+      <ul class="expertise">{edu_html}</ul>
       {FOUNDER_EXP}
       <p style="margin-top:var(--sp-5)"><a class="link-arrow" href="https://ngophumanh.com" target="_blank" rel="noopener">Xem hồ sơ đầy đủ tại ngophumanh.com {A}<span class="visually-hidden">(mở tab mới)</span></a></p>
     </div>
