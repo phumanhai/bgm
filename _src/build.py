@@ -112,7 +112,7 @@ def os_link(codes, text):
   <a class="link-arrow" href="{OS_PAGE}">Tìm hiểu BGM-OS {A}</a>
 </aside>'''
 
-def founder_exp(title=True, intro="Hơn 15 năm ở các vị trí quản lý tại doanh nghiệp, tập đoàn đa ngành quy mô từ 500 đến 24.000 nhân sự."):
+def founder_exp(title=True, intro="18 năm ở các vị trí quản lý tại doanh nghiệp, tập đoàn đa ngành quy mô từ 500 đến 24.000 nhân sự."):
     t = '<div class="exp__title"><h3>Kinh nghiệm của chuyên gia sáng lập</h3></div>' if title else ""
     # Nguồn duy nhất: trang Giới thiệu tại ngophumanh.com. Không thêm số liệu ngoài trang đó.
     return f'''<div class="exp">
@@ -303,7 +303,7 @@ home_body = f'''
       <p class="eyebrow">Chuyên gia sáng lập</p>
       <div class="founder-id"><div class="founder-id__img"><img src="{PHOTO}" alt="" width="88" height="88" loading="lazy"></div>
         <div><h2 id="cg-title">Ngô~Phú~Mạnh</h2><p class="founder__role">Chuyên gia Tư vấn Quản trị · AI Architect</p></div></div>
-      <p class="lead">BGM được sáng lập bởi Ngô Phú Mạnh, chuyên gia tư vấn và đào tạo quản trị, phát triển tổ chức và ứng dụng AI, với gần 20 năm kinh nghiệm trong quản trị nhân sự, đào tạo và phát triển tổ chức.</p>
+      <p class="lead">BGM được sáng lập bởi Ngô Phú Mạnh, chuyên gia tư vấn và đào tạo quản trị, phát triển tổ chức và ứng dụng AI, với 20 năm kinh nghiệm trong quản trị nhân sự, đào tạo và phát triển tổ chức.</p>
       {FOUNDER_EXP}
       <p style="margin-top:var(--sp-5)"><a class="link-arrow" href="https://ngophumanh.com" target="_blank" rel="noopener">Xem hồ sơ chuyên gia tại ngophumanh.com {A}<span class="visually-hidden">(mở tab mới)</span></a></p>
     </div>
@@ -585,7 +585,7 @@ tv_body = f'''
 <section class="section section--white" aria-labelledby="kn-title"><div class="container split">
   <div class="section-head" data-reveal><p class="eyebrow">Kinh nghiệm của chuyên gia sáng lập</p><h2 id="kn-title">Ngô~Phú~Mạnh</h2></div>
   <div data-reveal style="--i:1">
-    <p class="lead">Chuyên gia sáng lập BGM, ông Ngô Phú Mạnh, có hơn 15 năm ở các vị trí quản lý tại THACO Group, Eurowindow, Mavin Group, Vinphaco và A&amp;T Group, với công việc trải từ tái cơ cấu tổ chức, phân quyền và quản trị hiệu suất đến phát triển quản lý cấp trung và đội ngũ kế nhiệm.</p>
+    <p class="lead">Chuyên gia sáng lập BGM, ông Ngô Phú Mạnh, có 18 năm ở các vị trí quản lý tại THACO Group, Eurowindow, Mavin Group, Vinphaco và A&amp;T Group, với công việc trải từ tái cơ cấu tổ chức, phân quyền và quản trị hiệu suất đến phát triển quản lý cấp trung và đội ngũ kế nhiệm.</p>
     <p class="exp__note" style="margin-top:var(--sp-4)">Đây là kinh nghiệm cá nhân của chuyên gia sáng lập, không phải khách hàng hay dự án của BGM.</p>
     <p style="margin-top:var(--sp-4)"><a class="link-arrow" href="https://ngophumanh.com" target="_blank" rel="noopener">Xem hồ sơ chuyên gia tại ngophumanh.com {A}<span class="visually-hidden">(mở tab mới)</span></a></p>
   </div>
@@ -697,7 +697,7 @@ dt_body = f'''
 
 <section class="section" id="kinh-nghiem" aria-labelledby="kn-title"><div class="container split">
   <div class="section-head" data-reveal><p class="eyebrow">Chuyên gia sáng lập</p><h2 id="kn-title">Kinh~nghiệm của chuyên~gia sáng~lập</h2></div>
-  <div data-reveal style="--i:1">{founder_exp(False, "Chuyên gia sáng lập BGM có gần 20 năm kinh nghiệm trong quản trị nhân sự, đào tạo và phát triển tổ chức, trong đó hơn 15 năm ở các vị trí quản lý tại doanh nghiệp, tập đoàn đa ngành quy mô từ 500 đến 24.000 nhân sự:")}</div>
+  <div data-reveal style="--i:1">{founder_exp(False, "Chuyên gia sáng lập BGM có 20 năm kinh nghiệm trong quản trị nhân sự, đào tạo và phát triển tổ chức, trong đó 18 năm ở các vị trí quản lý tại doanh nghiệp, tập đoàn đa ngành quy mô từ 500 đến 24.000 nhân sự:")}</div>
 </div></section>
 
 <section class="section section--white" id="hoi-dap" aria-labelledby="faq-title"><div class="container">
