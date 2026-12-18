@@ -84,7 +84,7 @@ gt_body = f'''
 
 <section class="section" id="chuyen-gia" aria-labelledby="cg-title"><div class="container">
   <div class="founder">
-    <figure class="founder__photo" data-reveal data-desktop-photo><img src="{PHOTO}" alt="Chân dung chuyên gia Ngô Phú Mạnh" width="367" height="534" loading="lazy"></figure>
+    <figure class="founder__photo" data-reveal data-desktop-photo><img src="{PHOTO}" alt="Chân dung chuyên gia Ngô Phú Mạnh (ảnh minh họa)" width="880" height="1100" loading="lazy"></figure>
     <div data-reveal style="--i:1">
       <p class="eyebrow">Chuyên gia sáng lập</p>
       <div class="founder-id"><div class="founder-id__img"><img src="{PHOTO}" alt="" width="88" height="88" loading="lazy"></div>

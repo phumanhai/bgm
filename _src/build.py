@@ -10,10 +10,10 @@ OUT = os.path.dirname(HERE)
 CSS = "".join(open(os.path.join(HERE, f), encoding="utf-8").read() for f in ("bgm.css", "bgm-them.css", "bgm-nang-cap.css"))
 JSRC = open(os.path.join(HERE, "bgm.js"), encoding="utf-8").read()
 CSS_V = hashlib.sha1(CSS.encode()).hexdigest()[:8]; JS_V = hashlib.sha1(JSRC.encode()).hexdigest()[:8]
-PHOTO = "/assets/img/ngo-phu-manh.webp"  # ảnh thật, lấy từ ngophumanh.com (367x534)
+PHOTO = "/assets/img/chan-dung-ngo-phu-manh.webp"  # ảnh minh họa AI mang hình ảnh anh Mạnh, anh tự tạo (880x1100)
 
 def pic_img(name, alt, w, h, sizes, lazy=True, prio=False, extra=""):
-    """Ảnh responsive: /assets/img/<name>-800.webp và -1600.webp (tạo bằng Canva AI, chỉ để minh họa)."""
+    """Ảnh responsive: /assets/img/<name>-800.webp và -1600.webp. Ảnh minh họa tạo bằng AI (xem README, mục Nguồn ảnh)."""
     load = ' loading="lazy" decoding="async"' if lazy else (' fetchpriority="high"' if prio else "")
     return (f'<img src="/assets/img/{name}-1600.webp" srcset="/assets/img/{name}-800.webp 800w, /assets/img/{name}-1600.webp 1600w" '
             f'sizes="{sizes}" width="{w}" height="{h}" alt="{alt}"{load}{extra}>')
@@ -253,7 +253,7 @@ home_body = f'''
     </dl>
   </div>
   <figure class="hero2__media">
-    <div class="hero2__frame">{pic_img("trang-chu", "Ban lãnh đạo doanh nghiệp họp chiến lược (ảnh minh họa)", 1600, 1067, "(min-width:64em) 50vw, 100vw", lazy=False, prio=True)}</div>
+    <div class="hero2__frame">{pic_img("trang-chu", "Chuyên gia Ngô Phú Mạnh trình bày ứng dụng AI trong quản trị với Ban lãnh đạo doanh nghiệp (ảnh minh họa)", 1600, 1200, "(min-width:64em) 50vw, 100vw", lazy=False, prio=True)}</div>
     <div class="hero2__card hero2__card--a"><span class="hero2__badge" aria-hidden="true">G0</span><span><b>Khám sức khỏe doanh nghiệp</b><small>Điểm bắt đầu của mọi dự án</small></span></div>
     <div class="hero2__card hero2__card--b">{I["spark"]}<span><b>AI ở mọi giai đoạn</b></span></div>
   </figure>
@@ -298,7 +298,7 @@ home_body = f'''
 
 <section class="section section--white" id="chuyen-gia" aria-labelledby="cg-title"><div class="container">
   <div class="founder">
-    <figure class="founder__photo" data-reveal data-desktop-photo><img src="{PHOTO}" alt="Chân dung chuyên gia Ngô Phú Mạnh" width="367" height="534" loading="lazy"></figure>
+    <figure class="founder__photo" data-reveal data-desktop-photo><img src="{PHOTO}" alt="Chân dung chuyên gia Ngô Phú Mạnh (ảnh minh họa)" width="880" height="1100" loading="lazy"></figure>
     <div data-reveal style="--i:1">
       <p class="eyebrow">Chuyên gia sáng lập</p>
       <div class="founder-id"><div class="founder-id__img"><img src="{PHOTO}" alt="" width="88" height="88" loading="lazy"></div>

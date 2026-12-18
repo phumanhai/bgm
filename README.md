@@ -9,7 +9,7 @@ Web tĩnh nhiều trang chạy trên GitHub Pages. Không có máy chủ, cơ s�
 | `index.html`, `*/index.html`, `404.html` | Trang đã sinh. **Không sửa tay**: sửa ở `_src/` rồi build lại |
 | `assets/css/bgm.css`, `assets/js/bgm.js` | CSS và JS (do build chép từ `_src/`) |
 | `assets/brand/` | Logo, favicon, ảnh chia sẻ (bộ nhận diện chốt 11/12/2026) |
-| `assets/img/` | Ảnh chân dung chuyên gia sáng lập |
+| `assets/img/` | Ảnh minh họa và chân dung chuyên gia sáng lập (xem Nguồn ảnh) |
 | `sitemap.xml`, `robots.txt`, `CNAME` | Do build sinh theo cờ `LAUNCH` |
 | `_src/` | Mã nguồn sinh trang. GitHub Pages không đăng thư mục bắt đầu bằng `_` |
 
@@ -69,3 +69,11 @@ Cách cài đặt có ở đầu file `.gs`. Gửi thành công thì trang chuy�
 2. Đặt `LAUNCH = True`, build, commit, push.
 3. Settings → Pages: bật **Enforce HTTPS**.
 4. Gửi `sitemap.xml` lên Google Search Console.
+
+## Nguồn ảnh
+
+Mọi ảnh trong `assets/img/` là ảnh minh họa tạo bằng AI, không phải ảnh chụp thật.
+
+- `trang-chu`, `tu-van-quan-tri`, `dao-tao`, `tuyen-dung-cap-cao`, `giai-phap-ai`, `bgm-os`, `chan-dung-ngo-phu-manh`: ảnh minh họa mang hình ảnh anh Ngô Phú Mạnh, do anh tự tạo bằng ChatGPT (gửi ngày 18/12/2026). Người khác trong ảnh là nhân vật do AI tạo, không phải khách hàng hay nhân sự thật.
+- `tu-van-quan-tri`: chữ trên sơ đồ tổ chức đã làm mờ vì AI vẽ chữ lỗi. `giai-phap-ai`: màn hình laptop đã làm mờ để số liệu không bị hiểu là dữ liệu thật của khách hàng.
+- `doi-ngu`: ảnh minh họa tạo bằng Canva AI từ bản trước.
