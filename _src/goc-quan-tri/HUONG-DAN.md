@@ -20,7 +20,7 @@ mo_ta: Một đến hai câu tóm tắt, khoảng 120–160 ký tự. Dùng cho 
 chuyen_muc: Lương 3P & KPI
 ngay_dang: 2026-12-18
 ngay_cap_nhat: 2026-12-18
-anh: tu-van-quan-tri
+anh: bai-viet-ke-hoach-nam
 anh_mo_ta: Mô tả ảnh cho người dùng trình đọc màn hình
 tom_tat:
   - Ý chính 1
@@ -36,22 +36,38 @@ tom_tat:
 | `chuyen_muc` | Có | Một trong: Quản trị nhân sự · Lương 3P & KPI · Đào tạo lãnh đạo · AI cho doanh nghiệp · Tái cấu trúc tổ chức. Thêm chuyên mục ở `BLOG_CATS` trong `_src/goc_quan_tri.py` |
 | `ngay_dang` | Có | Dạng `năm-tháng-ngày` |
 | `ngay_cap_nhat` | Không | Sửa ngày này mỗi khi cập nhật nội dung đáng kể |
-| `anh` | Không | Ảnh bìa, tỷ lệ 16:9. Ghi tên bộ ảnh trong `assets/img/`, vd. `bai-viet-ke-hoach-nam` (dùng file `-800.webp` và `-1600.webp`). Cách tạo ảnh: xem mục "Ảnh bìa bằng Canva AI" bên dưới |
-| `anh_mo_ta` | Không | Mô tả ảnh. Ảnh tạo bằng AI thì ghi "(ảnh minh họa)" |
+| `anh` | Không | Ảnh bìa riêng, tỷ lệ 16:9. Ghi tên bộ ảnh trong `assets/img/`, vd. `bai-viet-ke-hoach-nam` (dùng file `-800.webp` và `-1600.webp`). **Bỏ trống thì bài tự dùng ảnh mặc định của chuyên mục** (xem mục "Ảnh bìa" bên dưới) |
+| `anh_mo_ta` | Không | Mô tả ảnh, chỉ cần khi có `anh` riêng. Ảnh tạo bằng AI thì ghi "(ảnh minh họa)" |
 | `tom_tat` | Không | 3–5 ý, hiện thành khung "Tóm tắt nhanh" đầu bài |
 | `duong_dan` | Không | Đặt đường dẫn khác tên file |
 | `bai_mau` | Không | `co` = bài mẫu: hiện nhãn "Bài mẫu", không vào sitemap, RSS và không cho Google lập chỉ mục. Bài thật bỏ dòng này |
 
-## Ảnh bìa bằng Canva AI
+## Ảnh bìa
 
-Ảnh bìa bài mới tạo bằng **Canva AI** (công cụ tạo ảnh trong Canva), không tự vẽ.
+### Ảnh mặc định theo chuyên mục
 
-1. Trong Canva, mở công cụ tạo ảnh AI, chọn tỷ lệ **16:9**, dán prompt mẫu dưới đây và sửa phần trong ngoặc vuông theo nội dung bài.
+Bài không ghi `anh:` thì tự dùng ảnh của chuyên mục. Ảnh này hiện ở đầu bài, thẻ bài trong trang danh sách, khối "Bài viết mới" trên trang chủ và khi chia sẻ lên Facebook/Zalo.
+
+| Chuyên mục | Bộ ảnh | Cảnh |
+|---|---|---|
+| Quản trị nhân sự | `bai-viet-quan-tri-nhan-su` | Cán bộ nhân sự trao đổi với hai nhân viên |
+| Lương 3P & KPI | `bai-viet-luong-3p-kpi` | Hai lãnh đạo xem bảng biểu đồ |
+| Đào tạo lãnh đạo | `bai-viet-dao-tao-lanh-dao` | Chuyên gia đứng lớp |
+| AI cho doanh nghiệp | `bai-viet-ai-cho-doanh-nghiep` | Nhóm bốn người quanh máy tính xách tay |
+| Tái cấu trúc tổ chức | `bai-viet-tai-cau-truc-to-chuc` | Tạm dùng, gần giống ảnh Quản trị nhân sự. **Nên thay sau** |
+
+Đổi ảnh một chuyên mục: chạy lệnh ở bước 3 bên dưới với đúng tên bộ ảnh của chuyên mục đó, file cũ sẽ được ghi đè. Mô tả ảnh mặc định nằm ở `CAT_IMG` trong `_src/goc_quan_tri.py`.
+
+### Ảnh riêng cho một bài
+
+Tạo ảnh bằng ChatGPT hoặc Canva AI, không tự vẽ.
+
+1. Mở công cụ tạo ảnh, chọn tỷ lệ **16:9**, dán prompt mẫu dưới đây và sửa phần trong ngoặc vuông theo nội dung bài.
 2. Chọn ảnh ưng ý nhất, tải về dạng JPG hoặc PNG, độ phân giải lớn nhất.
 3. Chạy lệnh (thay tên file và tên ảnh):
 
 ```
-python3 _src/anh_bai_viet.py ~/Downloads/anh-canva.jpg bai-viet-ke-hoach-nam
+python3 _src/anh_bai_viet.py ~/Downloads/anh-tai-ve.png bai-viet-ke-hoach-nam
 ```
 
 Lệnh tự cắt đúng 16:9 và xuất hai file webp nhẹ (800 và 1600 px) vào `assets/img/`.

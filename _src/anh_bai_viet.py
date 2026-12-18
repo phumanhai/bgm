@@ -1,4 +1,4 @@
-"""Chuyển ảnh tải từ Canva thành ảnh bìa bài viết: cắt 16:9, xuất webp 800 và 1600.
+"""Chuyển ảnh tải về (ChatGPT, Canva...) thành ảnh bìa bài viết: cắt 16:9, xuất webp 800 và 1600.
 Cách dùng:  python3 _src/anh_bai_viet.py <file-anh-tai-ve> <ten-anh>
 Ví dụ:      python3 _src/anh_bai_viet.py ~/Downloads/canva.jpg bai-viet-ke-hoach-nam
 Kết quả:    assets/img/bai-viet-ke-hoach-nam-800.webp và -1600.webp; trong bài ghi  anh: bai-viet-ke-hoach-nam

@@ -8,6 +8,13 @@ BLOG_DIR = os.path.join(HERE, "goc-quan-tri")
 BLOG_CATS = [("quan-tri-nhan-su", "Quản trị nhân sự"), ("luong-3p-kpi", "Lương 3P & KPI"), ("dao-tao-lanh-dao", "Đào tạo lãnh đạo"),
              ("ai-cho-doanh-nghiep", "AI cho doanh nghiệp"), ("tai-cau-truc-to-chuc", "Tái cấu trúc tổ chức")]
 CAT_BY_NAME = {n.lower(): (k, n) for k, n in BLOG_CATS}
+# Ảnh bìa mặc định của từng chuyên mục (assets/img/<tên>-800.webp và -1600.webp).
+# Bài không ghi "anh:" thì dùng ảnh của chuyên mục. Ảnh Tái cấu trúc đang tạm dùng, gần giống ảnh Quản trị nhân sự: nên thay sau.
+CAT_IMG = {"quan-tri-nhan-su": ("bai-viet-quan-tri-nhan-su", "Cán bộ nhân sự trao đổi với hai nhân viên trong văn phòng (ảnh minh họa)"),
+           "luong-3p-kpi": ("bai-viet-luong-3p-kpi", "Hai lãnh đạo doanh nghiệp cùng xem bảng biểu đồ tại bàn họp (ảnh minh họa)"),
+           "dao-tao-lanh-dao": ("bai-viet-dao-tao-lanh-dao", "Chuyên gia đứng lớp đào tạo cho đội ngũ quản lý (ảnh minh họa)"),
+           "ai-cho-doanh-nghiep": ("bai-viet-ai-cho-doanh-nghiep", "Nhóm bốn người cùng làm việc quanh máy tính xách tay (ảnh minh họa)"),
+           "tai-cau-truc-to-chuc": ("bai-viet-tai-cau-truc-to-chuc", "Lãnh đạo trao đổi với hai thành viên trong buổi họp (ảnh minh họa)")}
 FAQ_HEADING = "câu hỏi thường gặp"
 AUTHOR = {"name": "Ngô Phú Mạnh", "role": "Chuyên gia Tư vấn Quản trị · AI Architect",
           "bio": "Chuyên gia sáng lập BGM, 20 năm kinh nghiệm trong quản trị nhân sự, đào tạo và phát triển tổ chức, trong đó 18 năm ở các vị trí quản lý tại doanh nghiệp, tập đoàn đa ngành."}
@@ -96,7 +103,8 @@ def parse_post(fname):
     slug = meta.get("duong_dan") or slugify(os.path.splitext(fname)[0])
     return {"file": fname, "slug": slug, "path": f"{BLOG_PAGE}{slug}/", "title": meta["tieu_de"], "desc": meta["mo_ta"],
             "cat": cat, "date": meta["ngay_dang"], "updated": meta.get("ngay_cap_nhat") or meta["ngay_dang"],
-            "img": meta.get("anh") or "", "img_alt": meta.get("anh_mo_ta") or "", "summary": meta.get("tom_tat") or [],
+            "img": meta.get("anh") or CAT_IMG.get(cat[0], ("", ""))[0],
+            "img_alt": meta.get("anh_mo_ta") or ("" if meta.get("anh") else CAT_IMG.get(cat[0], ("", ""))[1]), "summary": meta.get("tom_tat") or [],
             "sample": str(meta.get("bai_mau", "")).lower() in ("co", "có", "true", "1"), "content": content, "toc": toc,
             "faqs": faqs, "words": words, "minutes": max(1, _math.ceil(words / 200))}
 

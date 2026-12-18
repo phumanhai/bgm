@@ -4,8 +4,6 @@ mo_ta: Lương 3P trả lương theo vị trí, năng lực và kết quả. Bà
 chuyen_muc: Lương 3P & KPI
 ngay_dang: 2026-12-18
 ngay_cap_nhat: 2026-12-18
-anh: tu-van-quan-tri
-anh_mo_ta: Chuyên gia trao đổi về hệ thống quản trị với Ban điều hành doanh nghiệp (ảnh minh họa)
 bai_mau: co
 tom_tat:
   - Lương 3P chia thu nhập thành ba phần: P1 trả cho vị trí, P2 trả cho năng lực của người đảm nhiệm, P3 trả cho kết quả công việc.
