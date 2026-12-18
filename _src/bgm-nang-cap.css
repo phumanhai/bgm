@@ -113,15 +113,12 @@ a:hover .pic img,.pic:hover img,.field-row:hover .pic img{transform:scale(1.05)}
   html.js [data-reveal="right"]{transform:translateX(32px)}
   html.js [data-reveal="zoom"]{transform:scale(.94)}
   html.js [data-reveal].is-in{transform:none}
-  /* Ảnh mở dần từ dưới lên */
-  /* (che ảnh bên trong, không che khung: IntersectionObserver bỏ qua phần tử bị che hoàn toàn) */
-  html.js [data-unveil] img{clip-path:inset(100% 0 0 0);transform:scale(1.15);transition:clip-path 1100ms var(--ease-out),transform 1400ms var(--ease-out)}
-  html.js [data-unveil].is-in img{clip-path:inset(0 0 0 0);transform:none}
+  /* Ảnh: chỉ mờ dần nhẹ 0,3 giây, kích hoạt sớm trước khi cuộn tới (18/12: ảnh hiện chậm) */
+  html.js [data-unveil] img{opacity:0;transition:opacity 300ms ease-out,transform 600ms var(--ease-out)}
+  html.js [data-unveil].is-in img{opacity:1}
   html.js [data-unveil].is-in:hover img,html.js .field-row:hover [data-unveil].is-in img{transform:scale(1.05)}
   /* Hero: vào trang */
   html.js .hx{animation:hx-in 900ms var(--ease-out) both;animation-delay:calc(120ms + var(--i,0)*110ms)}
-  html.js .hero2__frame{animation:hx-unveil 1300ms var(--ease-out) both;animation-delay:200ms}
-  html.js .hero2__frame img{animation:hx-zoom 2200ms var(--ease-out) both;animation-delay:200ms}
   html.js .hero2__card--a{animation:hx-in 900ms var(--ease-out) 900ms both,floaty 7s ease-in-out 1.8s infinite alternate}
   html.js .hero2__card--b{animation:hx-in 900ms var(--ease-out) 1100ms both,floaty 8s ease-in-out 2s infinite alternate-reverse}
   html.js .hero2__glow--a{animation:drift 16s ease-in-out infinite alternate}

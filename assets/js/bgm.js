@@ -101,7 +101,13 @@
   });
 
   // Xuất hiện khi cuộn — mỗi phần tử một lần
-  var els = document.querySelectorAll('[data-reveal], [data-unveil], .steps, .system-map, .osmap');
+  var els = document.querySelectorAll('[data-reveal], .steps, .system-map, .osmap');
+  // Ảnh: kích hoạt sớm (trước khi vào khung nhìn ~300px) để không phải chờ khi cuộn tới
+  var pics = document.querySelectorAll('[data-unveil]');
+  if (reduce || !('IntersectionObserver' in window)) { pics.forEach(function(el){ el.classList.add('is-in'); }); }
+  else { var io2 = new IntersectionObserver(function(entries){ entries.forEach(function(en){
+      if (en.isIntersecting){ en.target.classList.add('is-in'); io2.unobserve(en.target); } }); }, {rootMargin:'0px 0px 300px 0px', threshold:0});
+    pics.forEach(function(el){ io2.observe(el); }); }
   if (reduce || !('IntersectionObserver' in window)) { els.forEach(function(el){ el.classList.add('is-in'); }); }
   else { var io = new IntersectionObserver(function(entries){ entries.forEach(function(en){
       if (en.isIntersecting){ en.target.classList.add('is-in'); io.unobserve(en.target); } }); }, {rootMargin:'0px 0px -8% 0px', threshold:.12});

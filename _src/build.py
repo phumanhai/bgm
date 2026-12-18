@@ -15,7 +15,7 @@ PHOTO = "/assets/img/chan-dung-ngo-phu-manh.webp"  # ảnh minh họa AI mang h�
 def pic_img(name, alt, w, h, sizes, lazy=True, prio=False, extra=""):
     """Ảnh responsive: /assets/img/<name>-800.webp và -1600.webp. Ảnh minh họa tạo bằng AI (xem README, mục Nguồn ảnh)."""
     load = ' loading="lazy" decoding="async"' if lazy else (' fetchpriority="high"' if prio else "")
-    return (f'<img src="/assets/img/{name}-1600.webp" srcset="/assets/img/{name}-800.webp 800w, /assets/img/{name}-1600.webp 1600w" '
+    return (f'<img src="/assets/img/{name}-1600.webp" srcset="/assets/img/{name}-800.webp 800w, /assets/img/{name}-1200.webp 1200w, /assets/img/{name}-1600.webp 1600w" '
             f'sizes="{sizes}" width="{w}" height="{h}" alt="{alt}"{load}{extra}>')
 
 # Ảnh đầu trang con (ảnh minh họa) theo nhãn lĩnh vực
@@ -29,7 +29,7 @@ SUB_HERO = {"chien-luoc-ke-hoach-nam": "tu-van-ke-hoach", "bsc-kpi-okr": "tu-van
 def hero_bg(key, img=None):
     n = img or HERO_IMG.get(key)
     cls = "page-hero__bg page-hero__bg--top" if n in HERO_TOP else "page-hero__bg"
-    return f'<figure class="{cls}" aria-hidden="true">{pic_img(n, "", 1600, 1067, "100vw", lazy=False, extra=" data-parallax")}</figure>' if n else ""
+    return f'<figure class="{cls}" aria-hidden="true">{pic_img(n, "", 1600, 1067, "100vw", lazy=False, prio=True, extra=" data-parallax")}</figure>' if n else ""
 # Số lĩnh vực đang hiện: 4 khi có giấy phép dịch vụ việc làm, 3 khi ẩn Tuyển dụng cấp cao.
 N = "4" if SHOW_RECRUIT else "3"; NC = N  # CEO 18/12/2026: số đếm viết bằng chữ số, cả trong tiêu đề
 NREST = "3" if SHOW_RECRUIT else "2"  # bộ chân dung của chuyên gia, CEO chốt 17/12/2026
