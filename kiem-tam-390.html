@@ -1,0 +1,13 @@
+<!doctype html><html lang="vi"><head><meta charset="utf-8"><meta name="robots" content="noindex,nofollow"><title>kiem tam</title>
+<style>body{margin:0;padding:8px;background:#ccc;font:12px sans-serif}.r{display:flex;gap:12px}.r div{display:flex;flex-direction:column;gap:4px}iframe{width:390px;height:844px;border:0;background:#fff}</style></head><body>
+<div class="r">
+<div><b id="t1">Trang chủ</b><iframe id="f1" src="./"></iframe></div>
+<div><b id="t2">Trang dịch vụ</b><iframe id="f2" src="tu-van-quan-tri/luong-3p/"></iframe></div>
+<div><b id="t3">Chân trang</b><iframe id="f3" src="./"></iframe></div>
+</div>
+<script>
+var q=new URLSearchParams(location.search);
+var y1=+(q.get('y1')||0),y2=+(q.get('y2')||0);
+function go(id,y){var f=document.getElementById(id);f.addEventListener('load',function(){setTimeout(function(){var w=f.contentWindow;w.document.documentElement.style.scrollBehavior='auto';w.scrollTo(0,y<0?w.document.documentElement.scrollHeight:y);},800)});}
+go('f1',y1);go('f2',y2);go('f3',-1);
+</script></body></html>
