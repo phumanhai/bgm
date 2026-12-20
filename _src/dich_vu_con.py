@@ -325,6 +325,10 @@ SUBS[("ai", "dashboard-kho-tri-thuc")] = dict(
 
 # Infographic Canva cho từng trang con (CEO 20/12): slug -> (tên ảnh, alt)
 INFOG = {
+  "he-thong-quan-tri-nhan-su-sme": ("nhan-su-vi-tri-mau", "4 mảnh ghép cho một vị trí mẫu: chức năng, mô tả công việc, KPI, nguyên tắc trả lương; sau đó nhân rộng toàn công ty"),
+  "nang-luc-quan-ly-cap-trung": ("quan-ly-muc-tieu-phong", "Vòng lặp 4 phần: chuyển mục tiêu thành cam kết, giao rõ quyền hạn, theo dõi tiến độ, phản hồi và điều chỉnh"),
+  "quan-tri-dieu-hanh-cho-ceo": ("ceo-giam-phu-thuoc", "4 bậc giảm phụ thuộc vào người đứng đầu: xác định quyết định đang dồn lên CEO, phân quyền cho quản lý, kiểm soát sau phân quyền, chuẩn bị đội ngũ kế cận"),
+  "ai-cho-sales": ("sales-khong-bo-sot", "Quy trình 4 bước sau cuộc gặp: ghi nhận nhu cầu, theo dõi cam kết, chuẩn bị thư chăm sóc, nhắc bước tiếp theo; quản lý thấy cơ hội đang chững lại"),
   "ai-cho-marketing": ("marketing-phan-hoi-noi-dung", "Quy trình 4 bước: phân tích phản hồi, tìm căn cứ cho thông điệp, phát triển nội dung, đối chiếu kết quả"),
   "ai-hr-thuc-chien": ("hr-chia-viec-ai", "Phân chia công việc: AI Agent kiểm tra hồ sơ, phát hiện thông tin thiếu, bàn giao đúng người; phòng nhân sự duyệt kết quả và đo thời gian xử lý"),
   "ai-cho-nha-quan-ly": ("quan-ly-giam-sat-agent", "Vòng lặp 4 bước giao việc cho AI Agent: giao việc lặp lại, AI tổng hợp và đối chiếu, kiểm tra nguồn số liệu, xử lý việc chậm"),
