@@ -1314,3 +1314,4 @@ p,li,dd,figcaption,.lead{text-wrap:pretty}
 /* Infographic Canva trong trang chi tiết (CEO 20/12) */
 .infographic__fig{margin:0;border-radius:var(--r-lg);overflow:hidden;box-shadow:0 24px 48px -28px rgba(10,34,64,.35);aspect-ratio:16/9}
 .infographic__fig img{width:100%;height:100%;object-fit:cover;display:block}
+.infographic__fig--in{margin-bottom:var(--sp-8)}

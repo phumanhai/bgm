@@ -323,6 +323,15 @@ SUBS[("ai", "dashboard-kho-tri-thuc")] = dict(
  posts=["ung-dung-ai-trong-quan-tri-nhan-su"], docs=[],
  cta_h="Trao~đổi về dashboard và kho~tri~thức", cta_sub="Anh/chị cho biết lãnh đạo đang cần theo dõi số liệu gì, hoặc tài liệu nào cần tra cứu. BGM sẽ trao đổi để xác định phạm vi.")
 
+# Infographic Canva cho từng trang con (CEO 20/12): slug -> (tên ảnh, alt)
+INFOG = {
+  "bsc-kpi-okr": ("kpi-phan-bo", "Sơ đồ phân bổ mục tiêu: chiến lược và mục tiêu năm, bản đồ chiến lược BSC với 4 góc nhìn tài chính, khách hàng, quy trình nội bộ, học hỏi và phát triển, rồi KPI cấp doanh nghiệp, KPI phòng ban, KPI cá nhân; song song là OKR cho mục tiêu đột phá theo quý, theo dõi và rà soát định kỳ"),
+}
+def infog_html(slug):
+    if slug not in INFOG: return ""
+    n, alt = INFOG[slug]
+    return f'<figure class="infographic__fig infographic__fig--in" data-unveil>{pic_img(n, alt, 1600, 900, "(min-width:80em) 75rem, 100vw")}</figure>'
+
 # ---------------------------------------------------------------- DỰNG TRANG
 def sub_page(k, slug, d):
     _, full, short, href = next(f for f in FIELDS if f[0] == k)
@@ -352,6 +361,7 @@ def sub_page(k, slug, d):
 
 <section class="section" id="cach-lam" aria-labelledby="cl-title"><div class="container">
   <div class="section-head" data-reveal><p class="eyebrow">Cách BGM làm</p><h2 id="cl-title">Cách BGM triển~khai gói này</h2></div>
+  {infog_html(slug)}
   <ul class="mini-rules">{"".join(f'<li class="mini-rule" data-reveal style="--i:{i}"><h3>{t}</h3><p>{b}</p></li>' for i, (t, b) in enumerate(d["how"]))}</ul>
   {os_html}
 </div></section>
