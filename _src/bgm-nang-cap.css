@@ -367,3 +367,6 @@ p,li,dd,figcaption,.lead{text-wrap:pretty}
   .split--align .section-head{position:static;display:flex;flex-direction:column;gap:var(--sp-6)}
   .split--align .split__img{margin-top:auto}
 }
+
+/* Giới thiệu, BGM là ai: tiêu đề trái, đoạn giới thiệu phải để không trống một bên (CEO 20/12) */
+.la-split{margin-bottom:var(--sp-8)}.la-split .section-head{margin-bottom:0}.la-split .lead{max-width:none}

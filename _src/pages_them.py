@@ -44,9 +44,9 @@ gt_body = f'''
                      ("cam-ket", "Cam kết"), ("chuyen-gia", "Chuyên gia sáng lập"), ("he-sinh-thai", "Hệ sinh thái")])}
 
 <section class="section section--white" id="bgm-la-ai" aria-labelledby="la-title"><div class="container">
-  <div class="section-head" data-reveal><p class="eyebrow">BGM là ai</p><h2 id="la-title">Đơn~vị tư~vấn quản~trị và AI cho doanh~nghiệp</h2>
-    <p class="lead">BGM là viết tắt của <strong>Business Growth Model</strong>, mô hình tăng trưởng doanh nghiệp. Tên gọi nói lên điều BGM theo đuổi: giúp doanh nghiệp xây nền tảng quản trị vững từ bên trong, có hệ thống nhưng vừa với sức khỏe của từng doanh nghiệp, và đưa AI vào quản trị để tạo hiệu quả thật.</p>
-    <p class="lead" style="margin-top:var(--sp-4)">Cách làm của BGM gồm 4 điểm:</p></div>
+  <div class="split la-split"><div class="section-head" data-reveal><p class="eyebrow">BGM là ai</p><h2 id="la-title">Đơn~vị tư~vấn quản~trị và AI cho doanh~nghiệp</h2></div>
+    <div data-reveal style="--i:1"><p class="lead">BGM là viết tắt của <strong>Business Growth Model</strong>, mô hình tăng trưởng doanh nghiệp. Tên gọi nói lên điều BGM theo đuổi: giúp doanh nghiệp xây nền tảng quản trị vững từ bên trong, có hệ thống nhưng vừa với sức khỏe của từng doanh nghiệp, và đưa AI vào quản trị để tạo hiệu quả thật.</p>
+    <p class="lead" style="margin-top:var(--sp-4)">Cách làm của BGM gồm 4 điểm:</p></div></div>
   <ul class="mini-rules mini-rules--2">{who_html}</ul>
 </div></section>
 
