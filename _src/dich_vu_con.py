@@ -325,6 +325,7 @@ SUBS[("ai", "dashboard-kho-tri-thuc")] = dict(
 
 # Infographic Canva cho từng trang con (CEO 20/12): slug -> (tên ảnh, alt)
 INFOG = {
+  "co-cau-to-chuc-phan-quyen": ("co-cau-raci-doa", "Sơ đồ cơ cấu rõ, trách nhiệm rõ, phân quyền rõ: sơ đồ tổ chức; ma trận RACI gồm R người thực hiện, A người chịu trách nhiệm cuối cùng, C người được tham vấn, I người được thông báo; phân cấp phê duyệt DOA theo các cấp trưởng phòng, giám đốc, tổng giám đốc"),
   "chien-luoc-ke-hoach-nam": ("ogsm-ke-hoach", "Sơ đồ từ định hướng đến kế hoạch năm: mô hình OGSM gồm O mục tiêu tổng, G mục tiêu cụ thể, S chiến lược, M thước đo; dẫn tới kế hoạch hành động và ngân sách năm (AOP); rồi nhịp theo dõi tháng, quý"),
   "bsc-kpi-okr": ("kpi-phan-bo", "Sơ đồ phân bổ mục tiêu: chiến lược và mục tiêu năm, bản đồ chiến lược BSC với 4 góc nhìn tài chính, khách hàng, quy trình nội bộ, học hỏi và phát triển, rồi KPI cấp doanh nghiệp, KPI phòng ban, KPI cá nhân; song song là OKR cho mục tiêu đột phá theo quý, theo dõi và rà soát định kỳ"),
 }
