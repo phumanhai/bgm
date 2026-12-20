@@ -379,7 +379,7 @@ tools = [  # (trụ, [(mã, tên, nội dung, AI)])
  ("S · Chiến lược &amp; Mục tiêu", [("G1", "Chiến lược &amp; kế hoạch năm", "OGSM, kế hoạch kinh doanh năm (AOP)", "Phân tích thị trường, dựng kịch bản kế hoạch"),
                                    ("G2", "Hệ thống mục tiêu", "BSC, KPI, OKR cấp doanh nghiệp và phân bổ xuống đơn vị", "Theo dõi tiến độ mục tiêu")]),
  ("O · Tổ chức &amp; Phân quyền", [("G3", "Cơ cấu &amp; chức năng nhiệm vụ", "Cơ cấu tổ chức, ma trận trách nhiệm RACI, mô tả công việc", "Soạn mô tả công việc, rà soát chồng chéo"),
-                                  ("G4", "Phân quyền &amp; ra quyết định", "Phân cấp phê duyệt (DOA), cơ chế ra quyết định", None)]),
+                                  ("G4", "Phân quyền &amp; ra quyết định", "Phân cấp phê duyệt (DOA), cơ chế ra quyết định", "Soạn dự thảo DOA, rà soát hạn mức phê duyệt")]),
  ("P · Con người &amp; Lãnh đạo", [("G5", "Năng lực &amp; đãi ngộ", "Khung năng lực, lương 3P, đánh giá hiệu suất", "Hỗ trợ đánh giá, phân tích quỹ lương"),
                                   ("G6", "Phát triển quản lý &amp; lãnh đạo", "Đào tạo quản lý, lãnh đạo và AI; văn hóa và phong cách lãnh đạo; kế nhiệm", "Cá nhân hóa lộ trình học"),
                                   (("G7", "Tuyển dụng nhân sự cấp cao", "Tìm kiếm và đánh giá quản lý cấp trung trở lên", "Sàng lọc hồ sơ") if SHOW_RECRUIT else ("G7", "Nhân sự quản lý then chốt", "Xác định vị trí then chốt, chân dung và tiêu chí đánh giá quản lý cấp trung trở lên", "Hỗ trợ xây dựng tiêu chí đánh giá"))]),
