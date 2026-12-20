@@ -325,12 +325,13 @@ SUBS[("ai", "dashboard-kho-tri-thuc")] = dict(
 
 # Infographic Canva cho từng trang con (CEO 20/12): slug -> (tên ảnh, alt)
 INFOG = {
-  "quy-trinh-van-hanh": ("quy-trinh-chuan", "Sơ đồ quy trình chuẩn: đầu vào, các bước thực hiện, điểm kiểm soát, bàn giao giữa bộ phận, đầu ra; bên dưới là chỉ số đo hiệu quả vận hành và vòng cải tiến liên tục"),
-  "khung-nang-luc": ("khung-nang-luc-mo-hinh", "Sơ đồ khung năng lực: 3 nhóm năng lực cốt lõi, quản lý, chuyên môn; cấp độ thành thạo tăng dần; ứng dụng vào tuyển dụng, đánh giá, đào tạo và kế nhiệm"),
-  "luong-3p": ("luong-3p-mo-hinh", "Sơ đồ lương 3P: P1 vị trí, giá trị công việc; cộng P2 năng lực, năng lực người đảm nhận; cộng P3 kết quả, kết quả đạt được theo KPI; bằng thu nhập công bằng, có căn cứ"),
-  "co-cau-to-chuc-phan-quyen": ("co-cau-raci-doa", "Sơ đồ cơ cấu rõ, trách nhiệm rõ, phân quyền rõ: sơ đồ tổ chức; ma trận RACI gồm R người thực hiện, A người chịu trách nhiệm cuối cùng, C người được tham vấn, I người được thông báo; phân cấp phê duyệt DOA theo các cấp trưởng phòng, giám đốc, tổng giám đốc"),
-  "chien-luoc-ke-hoach-nam": ("ogsm-ke-hoach", "Sơ đồ từ định hướng đến kế hoạch năm: mô hình OGSM gồm O mục tiêu tổng, G mục tiêu cụ thể, S chiến lược, M thước đo; dẫn tới kế hoạch hành động và ngân sách năm (AOP); rồi nhịp theo dõi tháng, quý"),
-  "bsc-kpi-okr": ("kpi-phan-bo", "Sơ đồ phân bổ mục tiêu: chiến lược và mục tiêu năm, bản đồ chiến lược BSC với 4 góc nhìn tài chính, khách hàng, quy trình nội bộ, học hỏi và phát triển, rồi KPI cấp doanh nghiệp, KPI phòng ban, KPI cá nhân; song song là OKR cho mục tiêu đột phá theo quý, theo dõi và rà soát định kỳ"),
+  "quan-ly-cap-cao": ("tuyen-dung-6-buoc-v2", "Sơ đồ 6 bước tuyển dụng quản lý cấp cao: tiếp nhận yêu cầu; phân tích vị trí và chân dung ứng viên; tìm kiếm và tiếp cận; sàng lọc và đánh giá; giới thiệu danh sách ngắn; hỗ trợ phỏng vấn và nhận việc"),
+  "quy-trinh-van-hanh": ("quy-trinh-chuan-v2", "Sơ đồ quy trình chuẩn: đầu vào, các bước thực hiện, điểm kiểm soát, bàn giao giữa bộ phận, đầu ra; bên dưới là chỉ số đo hiệu quả vận hành và vòng cải tiến liên tục"),
+  "khung-nang-luc": ("khung-nang-luc-mo-hinh-v2", "Sơ đồ khung năng lực: 3 nhóm năng lực cốt lõi, quản lý, chuyên môn; cấp độ thành thạo tăng dần; ứng dụng vào tuyển dụng, đánh giá, đào tạo và kế nhiệm"),
+  "luong-3p": ("luong-3p-mo-hinh-v2", "Sơ đồ lương 3P: P1 vị trí, giá trị công việc; cộng P2 năng lực, năng lực người đảm nhận; cộng P3 kết quả, kết quả đạt được theo KPI; bằng thu nhập công bằng, có căn cứ"),
+  "co-cau-to-chuc-phan-quyen": ("co-cau-raci-doa-v2", "Sơ đồ cơ cấu rõ, trách nhiệm rõ, phân quyền rõ: sơ đồ tổ chức; ma trận RACI gồm R người thực hiện, A người chịu trách nhiệm cuối cùng, C người được tham vấn, I người được thông báo; phân cấp phê duyệt DOA theo các cấp trưởng phòng, giám đốc, tổng giám đốc"),
+  "chien-luoc-ke-hoach-nam": ("ogsm-ke-hoach-v2", "Sơ đồ từ định hướng đến kế hoạch năm: mô hình OGSM gồm O mục tiêu tổng, G mục tiêu cụ thể, S chiến lược, M thước đo; dẫn tới kế hoạch hành động và ngân sách năm (AOP); rồi nhịp theo dõi tháng, quý"),
+  "bsc-kpi-okr": ("kpi-phan-bo-v2", "Sơ đồ phân bổ mục tiêu: chiến lược và mục tiêu năm, bản đồ chiến lược BSC với 4 góc nhìn tài chính, khách hàng, quy trình nội bộ, học hỏi và phát triển, rồi KPI cấp doanh nghiệp, KPI phòng ban, KPI cá nhân; song song là OKR cho mục tiêu đột phá theo quý, theo dõi và rà soát định kỳ"),
 }
 def infog_html(slug):
     if slug not in INFOG: return ""

@@ -459,7 +459,7 @@ os_body = f'''
 </div></section>
 
 <section class="section section--tight infographic" id="toan-canh" aria-label="Toàn cảnh phương pháp BGM-OS"><div class="container">
-  <figure class="infographic__fig" data-unveil>{pic_img("bgm-os-mo-hinh", "Sơ đồ phương pháp BGM-OS: G0 Khám sức khỏe doanh nghiệp, chấm điểm 5 trụ và lập bản đồ ưu tiên; 5 trụ S Chiến lược và Mục tiêu, O Tổ chức và Phân quyền, P Con người và Lãnh đạo, R Quy trình và Vận hành, A Dữ liệu và AI với 10 công cụ G1 đến G10; 4 giai đoạn phát triển: Khởi lập, Tăng tốc, Mở rộng, Hệ thống hóa", 1600, 900, "(min-width:80em) 75rem, 100vw")}</figure>
+  <figure class="infographic__fig" data-unveil>{pic_img("bgm-os-mo-hinh-v2", "Sơ đồ phương pháp BGM-OS: G0 Khám sức khỏe doanh nghiệp, chấm điểm 5 trụ và lập bản đồ ưu tiên; 5 trụ S Chiến lược và Mục tiêu, O Tổ chức và Phân quyền, P Con người và Lãnh đạo, R Quy trình và Vận hành, A Dữ liệu và AI với 10 công cụ G1 đến G10; 4 giai đoạn phát triển: Khởi lập, Tăng tốc, Mở rộng, Hệ thống hóa", 1600, 900, "(min-width:80em) 75rem, 100vw")}</figure>
 </div></section>
 
 <section class="section section--white" id="nguyen-ly" aria-labelledby="nl-title"><div class="container">
