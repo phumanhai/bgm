@@ -1291,3 +1291,12 @@ p,li,dd,figcaption,.lead{text-wrap:pretty}
 
 /* Giới thiệu, BGM là ai: tiêu đề trái, đoạn giới thiệu phải để không trống một bên (CEO 20/12) */
 .la-split{margin-bottom:var(--sp-8)}.la-split .section-head{margin-bottom:0}.la-split .lead{max-width:none}
+/* Tiêu đề mục đứng riêng (eyebrow + h2 + lead): tiêu đề trái, đoạn dẫn phải, hết trống nửa phải (CEO 20/12) */
+@media (min-width:64em){
+  .container:not(.split):not(.offer-home) > .section-head:has(> .eyebrow + h2 + .lead:last-child){
+    max-width:none;display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);column-gap:var(--sp-12,4rem);align-items:start}
+  .container:not(.split):not(.offer-home) > .section-head:has(> .eyebrow + h2 + .lead:last-child) > .eyebrow{grid-column:1;grid-row:1}
+  .container:not(.split):not(.offer-home) > .section-head:has(> .eyebrow + h2 + .lead:last-child) > h2{grid-column:1;grid-row:2}
+  .container:not(.split):not(.offer-home) > .section-head:has(> .eyebrow + h2 + .lead:last-child) > .lead{grid-column:2;grid-row:1 / span 2;align-self:start;margin-top:0;max-width:none}
+  .offer-home{align-items:center}
+}
