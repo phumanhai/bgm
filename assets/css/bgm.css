@@ -1300,3 +1300,6 @@ p,li,dd,figcaption,.lead{text-wrap:pretty}
   .section-head--duo > .lead{grid-column:2;grid-row:1 / span 2;align-self:start;margin-top:0;max-width:none}
   .offer-home{align-items:center}
 }
+
+/* Ảnh vuông trên điện thoại: thu còn 70% bề ngang, đặt giữa, giữ trọn cảnh (CEO 20/12) */
+@media (max-width:63.9988em){.split__img--square{width:70%;margin-inline:auto}}
