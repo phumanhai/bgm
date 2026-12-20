@@ -21,7 +21,7 @@ def pic_img(name, alt, w, h, sizes, lazy=True, prio=False, extra=""):
 # Infographic: bản ngang cho máy tính, bản dọc (<tên>-doc-*.webp, rộng 1080) cho điện thoại. Số = chiều cao bản dọc.
 INFOG_DOC = {"ai-agent-nguoi-duyet": 1928, "bgm-os-mo-hinh-v2": 2859, "ceo-chon-bai-toan-ai": 1838, "ceo-giam-phu-thuoc": 1808, "co-cau-raci-doa-v2": 2688, "hr-chia-viec-ai": 1932, "kho-tri-thuc": 1377, "khung-nang-luc-mo-hinh-v2": 1767, "kpi-phan-bo-v2": 2613, "lo-trinh-ai": 1715, "luong-3p-mo-hinh-v2": 1721, "marketing-phan-hoi-noi-dung": 1724, "nhan-su-vi-tri-mau": 1563, "ogsm-ke-hoach-v2": 1853, "quan-ly-giam-sat-agent": 1661, "quan-ly-muc-tieu-phong": 1352, "quy-trinh-chuan-v2": 2330, "sales-khong-bo-sot": 2007, "tuyen-dung-4-buoc": 1580, "tuyen-dung-6-buoc-v2": 2336}
 def infog_pic(name, alt):
-    img = pic_img(name, alt, 1600, 900, "(min-width:80em) 75rem, 100vw")
+    img = pic_img(name, alt, 1600, 900, "(min-width:61em) 56rem, 92vw")
     if name not in INFOG_DOC: return img
     u = f"/assets/img/{name}-doc-"
     return (f'<picture><source media="(max-width:37.5em)" srcset="{u}720.webp 720w, {u}1080.webp 1080w" sizes="92vw" '
