@@ -1303,3 +1303,10 @@ p,li,dd,figcaption,.lead{text-wrap:pretty}
 
 /* Ảnh vuông trên điện thoại: thu còn 70% bề ngang, đặt giữa, giữ trọn cảnh (CEO 20/12) */
 @media (max-width:63.9988em){.split__img--square{width:70%;margin-inline:auto}}
+
+/* Thẻ "AI ở mọi giai đoạn" treo lên mép trên khung ảnh, không che mặt người (CEO 20/12) */
+.hero2__card--b{top:-18px}
+@media (min-width:64em){.hero2__card--b{right:-20px;top:-24px}}
+
+/* Đầu trang không có ảnh/mục lục bên phải (Góc quản trị…): đoạn dẫn dàn rộng bằng tiêu đề, bớt trống bên phải (CEO 20/12) */
+@media (min-width:64em){.page-hero--stub .lead{max-width:66rem}}
