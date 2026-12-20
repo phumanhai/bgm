@@ -493,7 +493,7 @@ os_body = f'''
 </div></section>
 
 <section class="section" id="giai-doan" aria-labelledby="gd-title"><div class="container">
-  <div class="section-head" data-reveal><p class="eyebrow">Lộ trình theo giai đoạn</p><h2 id="gd-title">4 giai~đoạn phát~triển</h2>
+  <div class="section-head section-head--duo" data-reveal><p class="eyebrow">Lộ trình theo giai đoạn</p><h2 id="gd-title">4 giai~đoạn phát~triển</h2>
     <p class="lead">Giai đoạn phát triển không quyết định mức độ sử dụng AI, mà quyết định bài toán AI cần giải. Doanh nghiệp nhỏ ứng dụng AI rộng và nhanh ở bán hàng, marketing, báo cáo, thay cho tuyển thêm nhân sự. Doanh nghiệp lớn ứng dụng AI chuyên sâu và có kiểm soát.</p></div>
   <ol class="stages">{sg}</ol>
   <p class="note">Mốc quy mô chỉ mang tính tham khảo. Giai đoạn và ưu tiên của từng doanh nghiệp được xác định sau bước khám.</p>
@@ -590,7 +590,7 @@ tv_body = f'''
 </div></section>
 
 <section class="section" id="cach-nhin" aria-labelledby="cn-title"><div class="container">
-  <div class="section-head" data-reveal><p class="eyebrow">Cách BGM nhìn doanh nghiệp</p><h2 id="cn-title">Đánh giá hiện~trạng trước khi đề~xuất giải~pháp</h2>
+  <div class="section-head section-head--duo" data-reveal><p class="eyebrow">Cách BGM nhìn doanh nghiệp</p><h2 id="cn-title">Đánh giá hiện~trạng trước khi đề~xuất giải~pháp</h2>
     <p class="lead">Mỗi doanh nghiệp có quy mô, nguồn lực, năng lực đội ngũ và giai đoạn phát triển khác nhau. Một hệ thống hiệu quả ở tập đoàn có thể trở thành gánh nặng thủ tục với doanh nghiệp vừa và nhỏ. Vì vậy, BGM làm việc theo 3 nguyên tắc:</p></div>
   <ul class="mini-rules">{tvr}</ul>
   {os_link(["G1", "G2", "G3", "G4", "G5", "G8"], "Tư vấn quản trị gồm 6 công cụ: G1 Chiến lược &amp; kế hoạch năm · G2 Hệ thống mục tiêu · G3 Cơ cấu &amp; chức năng nhiệm vụ · G4 Phân quyền &amp; ra quyết định · G5 Năng lực &amp; đãi ngộ · G8 Quy trình &amp; kiểm soát.")}
