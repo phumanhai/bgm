@@ -389,3 +389,7 @@ p,li,dd,figcaption,.lead{text-wrap:pretty}
 
 /* Đầu trang không có ảnh/mục lục bên phải (Góc quản trị…): đoạn dẫn dàn rộng bằng tiêu đề, bớt trống bên phải (CEO 20/12) */
 @media (min-width:64em){.page-hero--stub .lead{max-width:66rem}}
+
+/* Infographic Canva trong trang chi tiết (CEO 20/12) */
+.infographic__fig{margin:0;border-radius:var(--r-lg);overflow:hidden;box-shadow:0 24px 48px -28px rgba(10,34,64,.35);aspect-ratio:16/9}
+.infographic__fig img{width:100%;height:100%;object-fit:cover;display:block}
