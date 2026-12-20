@@ -325,6 +325,7 @@ SUBS[("ai", "dashboard-kho-tri-thuc")] = dict(
 
 # Infographic Canva cho từng trang con (CEO 20/12): slug -> (tên ảnh, alt)
 INFOG = {
+  "ai-agent-tu-dong-hoa": ("ai-agent-nguoi-duyet", "Sơ đồ AI Agent: nhận dữ liệu từ phần mềm, bảng tính và email; AI Agent xử lý phần lặp lại; người duyệt kiểm tra; rồi ra kết quả"),
   "audit-lo-trinh-ai": ("lo-trinh-ai", "Lộ trình 4 bước từ khảo sát đến lộ trình AI: khảo sát; đánh giá mức sẵn sàng; chọn bài toán ưu tiên; lập lộ trình"),
   "quan-ly-cap-trung": ("tuyen-dung-4-buoc", "Sơ đồ 4 bước tuyển dụng quản lý cấp trung: phân tích vị trí; tìm kiếm và tiếp cận; sàng lọc và đánh giá; giới thiệu và hỗ trợ nhận việc"),
   "quan-ly-cap-cao": ("tuyen-dung-6-buoc-v2", "Sơ đồ 6 bước tuyển dụng quản lý cấp cao: tiếp nhận yêu cầu; phân tích vị trí và chân dung ứng viên; tìm kiếm và tiếp cận; sàng lọc và đánh giá; giới thiệu danh sách ngắn; hỗ trợ phỏng vấn và nhận việc"),
