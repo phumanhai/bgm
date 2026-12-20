@@ -325,6 +325,11 @@ SUBS[("ai", "dashboard-kho-tri-thuc")] = dict(
 
 # Infographic Canva cho từng trang con (CEO 20/12): slug -> (tên ảnh, alt)
 INFOG = {
+  "ai-cho-marketing": ("marketing-phan-hoi-noi-dung", "Quy trình 4 bước: phân tích phản hồi, tìm căn cứ cho thông điệp, phát triển nội dung, đối chiếu kết quả"),
+  "ai-hr-thuc-chien": ("hr-chia-viec-ai", "Phân chia công việc: AI Agent kiểm tra hồ sơ, phát hiện thông tin thiếu, bàn giao đúng người; phòng nhân sự duyệt kết quả và đo thời gian xử lý"),
+  "ai-cho-nha-quan-ly": ("quan-ly-giam-sat-agent", "Vòng lặp 4 bước giao việc cho AI Agent: giao việc lặp lại, AI tổng hợp và đối chiếu, kiểm tra nguồn số liệu, xử lý việc chậm"),
+  "ai-for-ceo": ("ceo-chon-bai-toan-ai", "Sơ đồ chọn bài toán AI: xét chi phí hiện tại, giá trị kỳ vọng và mức sẵn sàng của dữ liệu, lập kế hoạch thí điểm 90 ngày, rồi quyết định mở rộng hoặc dừng"),
+  "dashboard-kho-tri-thuc": ("kho-tri-thuc", "Mô hình 3 tầng: dữ liệu và tài liệu sẵn có ở dưới, phân quyền theo vai trò ở giữa, Dashboard quản trị và Kho tri thức ở trên"),
   "ai-agent-tu-dong-hoa": ("ai-agent-nguoi-duyet", "Sơ đồ AI Agent: nhận dữ liệu từ phần mềm, bảng tính và email; AI Agent xử lý phần lặp lại; người duyệt kiểm tra; rồi ra kết quả"),
   "audit-lo-trinh-ai": ("lo-trinh-ai", "Lộ trình 4 bước từ khảo sát đến lộ trình AI: khảo sát; đánh giá mức sẵn sàng; chọn bài toán ưu tiên; lập lộ trình"),
   "quan-ly-cap-trung": ("tuyen-dung-4-buoc", "Sơ đồ 4 bước tuyển dụng quản lý cấp trung: phân tích vị trí; tìm kiếm và tiếp cận; sàng lọc và đánh giá; giới thiệu và hỗ trợ nhận việc"),
