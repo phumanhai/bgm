@@ -78,8 +78,8 @@ a:hover .pic img,.pic:hover img,.field-row:hover .pic img{transform:scale(1.05)}
 .prob:hover::after{transform:scaleX(1)}
 
 /* ===== Nguyên tắc: ảnh dưới tiêu đề ===== */
-.split__img{margin-top:var(--sp-6);aspect-ratio:3/2;max-width:36rem;display:none}
-@media (min-width:64em){.split__img{display:block}}
+.split__img{margin-top:var(--sp-6);aspect-ratio:3/2;max-width:36rem}
+/* Ảnh cạnh chữ hiện cả trên điện thoại (CEO 20/12) */
 
 /* ===== BGM-OS trang chủ: ảnh nền mờ ===== */
 .os-home{position:relative;isolation:isolate;overflow:hidden}
