@@ -325,6 +325,7 @@ SUBS[("ai", "dashboard-kho-tri-thuc")] = dict(
 
 # Infographic Canva cho từng trang con (CEO 20/12): slug -> (tên ảnh, alt)
 INFOG = {
+  "quy-trinh-van-hanh": ("quy-trinh-chuan", "Sơ đồ quy trình chuẩn: đầu vào, các bước thực hiện, điểm kiểm soát, bàn giao giữa bộ phận, đầu ra; bên dưới là chỉ số đo hiệu quả vận hành và vòng cải tiến liên tục"),
   "khung-nang-luc": ("khung-nang-luc-mo-hinh", "Sơ đồ khung năng lực: 3 nhóm năng lực cốt lõi, quản lý, chuyên môn; cấp độ thành thạo tăng dần; ứng dụng vào tuyển dụng, đánh giá, đào tạo và kế nhiệm"),
   "luong-3p": ("luong-3p-mo-hinh", "Sơ đồ lương 3P: P1 vị trí, giá trị công việc; cộng P2 năng lực, năng lực người đảm nhận; cộng P3 kết quả, kết quả đạt được theo KPI; bằng thu nhập công bằng, có căn cứ"),
   "co-cau-to-chuc-phan-quyen": ("co-cau-raci-doa", "Sơ đồ cơ cấu rõ, trách nhiệm rõ, phân quyền rõ: sơ đồ tổ chức; ma trận RACI gồm R người thực hiện, A người chịu trách nhiệm cuối cùng, C người được tham vấn, I người được thông báo; phân cấp phê duyệt DOA theo các cấp trưởng phòng, giám đốc, tổng giám đốc"),
@@ -422,6 +423,10 @@ COURSE_REL = {  # bài viết, tài liệu liên quan trên web BGM
 }
 COURSE_FAQ = [faqs_dt[0], faqs_dt[1], next(x for x in faqs_dt if x[0].startswith("Chi phí"))]
 
+def infog_khoa(slug):
+    h = infog_html(slug)
+    return f'<div class="container" style="margin-top:var(--sp-8)">{h}</div>' if h else ""
+
 def course_page(i, g, gl, name, sub, who, val, more):
     _, full, short, href = next(f for f in FIELDS if f[0] == "dt")
     slug = COURSE_SLUG[name]; path = course_href(name)
@@ -445,7 +450,7 @@ def course_page(i, g, gl, name, sub, who, val, more):
     <p class="program__who"><b>Thời lượng:</b> theo yêu cầu và nội dung chương trình.</p>
     {more}
   </div>
-</div></section>
+</div>{infog_khoa(slug)}</section>
 
 <section class="section" id="to-chuc" aria-labelledby="tc-title"><div class="container">
   <div class="section-head" data-reveal><p class="eyebrow">Hình thức tổ chức</p><h2 id="tc-title">Thiết~kế theo nhu~cầu của doanh~nghiệp</h2>
