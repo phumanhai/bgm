@@ -18,6 +18,15 @@ def pic_img(name, alt, w, h, sizes, lazy=True, prio=False, extra=""):
     return (f'<img src="/assets/img/{name}-1600.webp" srcset="/assets/img/{name}-800.webp 800w, /assets/img/{name}-1200.webp 1200w, /assets/img/{name}-1600.webp 1600w" '
             f'sizes="{sizes}" width="{w}" height="{h}" alt="{alt}"{load}{extra}>')
 
+# Infographic: bản ngang cho máy tính, bản dọc (<tên>-doc-*.webp, rộng 1080) cho điện thoại. Số = chiều cao bản dọc.
+INFOG_DOC = {"ai-agent-nguoi-duyet": 1928, "bgm-os-mo-hinh-v2": 2859, "ceo-chon-bai-toan-ai": 1838, "ceo-giam-phu-thuoc": 1808, "co-cau-raci-doa-v2": 2688, "hr-chia-viec-ai": 1932, "kho-tri-thuc": 1377, "khung-nang-luc-mo-hinh-v2": 1767, "kpi-phan-bo-v2": 2613, "lo-trinh-ai": 1715, "luong-3p-mo-hinh-v2": 1721, "marketing-phan-hoi-noi-dung": 1724, "nhan-su-vi-tri-mau": 1563, "ogsm-ke-hoach-v2": 1853, "quan-ly-giam-sat-agent": 1661, "quan-ly-muc-tieu-phong": 1352, "quy-trinh-chuan-v2": 2330, "sales-khong-bo-sot": 2007, "tuyen-dung-4-buoc": 1580, "tuyen-dung-6-buoc-v2": 2336}
+def infog_pic(name, alt):
+    img = pic_img(name, alt, 1600, 900, "(min-width:80em) 75rem, 100vw")
+    if name not in INFOG_DOC: return img
+    u = f"/assets/img/{name}-doc-"
+    return (f'<picture><source media="(max-width:37.5em)" srcset="{u}720.webp 720w, {u}1080.webp 1080w" sizes="92vw" '
+            f'width="1080" height="{INFOG_DOC[name]}" type="image/webp">{img}</picture>')
+
 # Ảnh đầu trang con (ảnh minh họa) theo nhãn lĩnh vực
 HERO_IMG = {"Tư vấn quản trị": "tu-van-quan-tri", "Đào tạo quản lý, lãnh đạo và AI": "dao-tao", "Tuyển dụng nhân sự cấp cao": "tuyen-dung-cap-cao",
             "Giải pháp AI": "giai-phap-ai", "Giới thiệu": "gioi-thieu-doi-ngu", "BGM-OS": "bgm-os"}
@@ -459,7 +468,7 @@ os_body = f'''
 </div></section>
 
 <section class="section section--tight infographic" id="toan-canh" aria-label="Toàn cảnh phương pháp BGM-OS"><div class="container">
-  <figure class="infographic__fig" data-unveil>{pic_img("bgm-os-mo-hinh-v2", "Sơ đồ phương pháp BGM-OS: G0 Khám sức khỏe doanh nghiệp, chấm điểm 5 trụ và lập bản đồ ưu tiên; 5 trụ S Chiến lược và Mục tiêu, O Tổ chức và Phân quyền, P Con người và Lãnh đạo, R Quy trình và Vận hành, A Dữ liệu và AI với 10 công cụ G1 đến G10; 4 giai đoạn phát triển: Khởi lập, Tăng tốc, Mở rộng, Hệ thống hóa", 1600, 900, "(min-width:80em) 75rem, 100vw")}</figure>
+  <figure class="infographic__fig" data-unveil>{infog_pic("bgm-os-mo-hinh-v2", "Sơ đồ phương pháp BGM-OS: G0 Khám sức khỏe doanh nghiệp, chấm điểm 5 trụ và lập bản đồ ưu tiên; 5 trụ S Chiến lược và Mục tiêu, O Tổ chức và Phân quyền, P Con người và Lãnh đạo, R Quy trình và Vận hành, A Dữ liệu và AI với 10 công cụ G1 đến G10; 4 giai đoạn phát triển: Khởi lập, Tăng tốc, Mở rộng, Hệ thống hóa")}</figure>
 </div></section>
 
 <section class="section section--white" id="nguyen-ly" aria-labelledby="nl-title"><div class="container">

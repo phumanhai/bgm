@@ -348,7 +348,7 @@ INFOG = {
 def infog_html(slug):
     if slug not in INFOG: return ""
     n, alt = INFOG[slug]
-    return f'<figure class="infographic__fig infographic__fig--in" data-unveil>{pic_img(n, alt, 1600, 900, "(min-width:80em) 75rem, 100vw")}</figure>'
+    return f'<figure class="infographic__fig infographic__fig--in" data-unveil>{infog_pic(n, alt)}</figure>'
 
 # ---------------------------------------------------------------- DỰNG TRANG
 def sub_page(k, slug, d):
